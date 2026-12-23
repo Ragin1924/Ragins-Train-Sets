@@ -1,7 +1,7 @@
 ##grflangid 0x0
 
-STR_GRF_NAME:Misc Metro Set v1
-STR_GRF_DESCRIPTION:Fictional versions of misc metros from around the world, all in 2cc. Drawn and Coded by Zachary Moore (Ragin1_)
+STR_GRF_NAME:Metro Works: Mass Mover v1
+STR_GRF_DESCRIPTION:Fictional versions of misc metros from around the world, all in 2cc. Drawn and Coded by Zoe Moore (Ragin1_)
 
 STR_PARAM_PURCHASE_COST             :Purchase cost multiplier
 STR_PARAM_PURCHASE_COST_DESC        :You can use this setting to increase or decrease the purchase costs of the vehicles in this set.
@@ -23,17 +23,13 @@ STR_PARAM_DESC_CAPACITY:You can use this setting to adjust the capacity of train
 STR_PARAM_REAL_CAPACITY:Realistic Capacity
 STR_PARAM_NORMAL_REDUCED:Reduced Capacity
 
-STR_PARAM_NAME_EURODISABLE:Disable trains based on those from Europe
-STR_PARAM_DESC_EURODISABLE:Enable/disable trains based on those from Europe.
+STR_PARAM_NAME_3RDISABLE:Disable trains that use third rail
+STR_PARAM_DESC_3RDISABLE:Enable/disable trains that use third rail.
 
-STR_PARAM_NAME_HONGKONGDISABLE:Disable trains based on those from Hong Kong
-STR_PARAM_DESC_HONGKONGDISABLE:Enable/disable trains based on those from Hong Kong.
+STR_PARAM_NAME_DCDISABLE:Disable trains that use DC overhead line
+STR_PARAM_DESC_DCDISABLE:Enable/disable trains that use DC overhead line.
 
-STR_PARAM_NAME_SINGAPOREDISABLE:Disable trains based on those from Singapore
-STR_PARAM_DESC_SINGAPOREDISABLE:Enable/disable trains based on those from Singapore.
 
-STR_PARAM_NAME_CISDISABLE:Disable trains based on those from the CIS (Former Soviet Union)
-STR_PARAM_DESC_CISDISABLE:Enable/disable trains based on those from the CIS (Former Soviet Union).
 
 
 
@@ -49,8 +45,9 @@ STR_MU_TRAILER_INFO:{GOLD}Attach this to a another multiple unit to make it long
 
 
 
-STR_NAME_SINGAPOREMETRO_1980:Melodious Metro
-STR_INFO_SINGAPOREMETRO_1980:{BLACK}Type: {GOLD}Metro {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {GREEN}Third Rail
+STR_NAME_GEN6_METRO:Rapid Runner
+STR_INFO_GEN6_METRO:{BLACK}Type: {GOLD}Metro {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {GREEN}Third Rail
+STR_INFO_GEN6_METRO_DC:{BLACK}Type: {GOLD}Metro {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line
 
 STR_NAME_SINGAPOREMETRO_2000:Changi Metro
 STR_INFO_SINGAPOREMETRO_2000:{BLACK}Type: {GOLD}Metro {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {GREEN}Third Rail

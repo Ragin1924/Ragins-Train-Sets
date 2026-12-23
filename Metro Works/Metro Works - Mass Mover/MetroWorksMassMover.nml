@@ -63,48 +63,27 @@ grf{
                         };
 					}
 				}
-//RealDisable
+//3R Disable
 	param {
-    param_EuroDisable {
-     name: string(STR_PARAM_NAME_EURODISABLE);
-     desc: string(STR_PARAM_DESC_EURODISABLE);
+    param_3RDisable {
+     name: string(STR_PARAM_NAME_3RDISABLE);
+     desc: string(STR_PARAM_DESC_3RDISABLE);
      type: bool;
      bit: 0;
      def_value: 0;
     }
   }
-//PrototypeDisable
+//DC Disable
 	param {
-    param_HongKongDisable {
-     name: string(STR_PARAM_NAME_HONGKONGDISABLE);
-     desc: string(STR_PARAM_DESC_HONGKONGDISABLE);
+    param_DCDisable {
+     name: string(STR_PARAM_NAME_DCDISABLE);
+     desc: string(STR_PARAM_DESC_DCDISABLE);
      type: bool;
      bit: 0;
      def_value: 0;
     }
   }
-//ProposalDisable
-	param {
-    param_SingaporeDisable {
-     name: string(STR_PARAM_NAME_SINGAPOREDISABLE);
-     desc: string(STR_PARAM_DESC_SINGAPOREDISABLE);
-     type: bool;
-     bit: 0;
-     def_value: 0;
-    }
-  }
-//FictionalDisable
-	param {
-    param_CISDisable {
-     name: string(STR_PARAM_NAME_CISDISABLE);
-     desc: string(STR_PARAM_DESC_CISDISABLE);
-     type: bool;
-     bit: 0;
-     def_value: 0;
-    }
-    }
-	}
-
+}
 
 //Carry Capacity Variables
 if (param_capacities == 0) {
@@ -780,30 +759,32 @@ item (FEAT_TRAINS, Item_MU_Trailer, 0) {
 }
 
 //ID
-const SingaporeMetro_1980_ID = 3400;
+const Gen6_Metro_ID = 3400;
 //introduction_date
-const SingaporeMetro_1980_IntroDate = date(1987, 1, 1);
+const Gen6_Metro_IntroDate = date(1987, 1, 1);
 //speed
-const SingaporeMetro_1980_Speed = 90;
+const Gen6_Metro_Speed = 90;
 //cost_factor
-const SingaporeMetro_1980_CostFactor = 22;
+const Gen6_Metro_CostFactor = 22;
 //running_cost_factor
-const SingaporeMetro_1980_RunningCostFactor = 56;
+const Gen6_Metro_RunningCostFactor = 56;
 //Cargo Capacity
-const SingaporeMetro_1980_CargoCapacity = 191;
+const Gen6_Metro_CargoCapacity = 191;
 //power
-const SingaporeMetro_1980_Power = 1000; //MU power is for 2 individual vehicles
+const Gen6_Metro_Power = 1000; //MU power is for 2 individual vehicles
 //weight
-const SingaporeMetro_1980_Weight = 35;
+const Gen6_Metro_Weight = 35;
+//length
+const Gen6_Metro_Length = 8;
 
-//SingaporeMetro_1980_Liv0
-spriteset(spriteset_SingaporeMetro_1980_Liv0_Purchase,   "gfx/SingaporeMetro_1980_Liv0.png") {template_Purchase_88mu(7, 21)}
-spriteset(spriteset_SingaporeMetro_1980_Liv0_Lead,   "gfx/SingaporeMetro_1980_Liv0.png") {template_8(7, 39)}
-spriteset(spriteset_SingaporeMetro_1980_Liv0_Trailer,   "gfx/SingaporeMetro_1980_Liv0.png") {template_8_repeat(7, 69)}
+//Gen6_Metro_Liv0
+spriteset(spriteset_Gen6_Metro_Liv0_Purchase,   "gfx/Gen6_Metro_Liv0.png") {template_Purchase_88mu(7, 21)}
+spriteset(spriteset_Gen6_Metro_Liv0_Lead,   "gfx/Gen6_Metro_Liv0.png") {template_8(7, 39)}
+spriteset(spriteset_Gen6_Metro_Liv0_Trailer,   "gfx/Gen6_Metro_Liv0.png") {template_8_repeat(7, 69)}
 
-const SingaporeMetro_1980_ID_Liv0 = (SingaporeMetro_1980_ID + Liv0_ID);
+const Gen6_Metro_ID_Liv0 = (Gen6_Metro_ID + Liv0_ID);
 
-item(FEAT_TRAINS, Item_SingaporeMetro_1980_Liv0, SingaporeMetro_1980_ID_Liv0) {
+item(FEAT_TRAINS, Item_Gen6_Metro_Liv0, Gen6_Metro_ID_Liv0) {
     property {
 		sprite_id:                      SPRITE_ID_NEW_TRAIN;
 		misc_flags:                     bitmask(TRAIN_FLAG_MU,TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK); // <- Train Flag MU needed here
@@ -813,13 +794,13 @@ item(FEAT_TRAINS, Item_SingaporeMetro_1980_Liv0, SingaporeMetro_1980_ID_Liv0) {
         ai_special_flag:                AI_FLAG_PASSENGER;
 		bitmask_vehicle_info:           0;
 	
-		climates_available:             (param_SingaporeDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		climates_available:             (param_3RDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
 		refittable_cargo_classes:       CC_PASSENGERS;
 		default_cargo_type:				PASS;
 		cargo_allow_refit:              [PASS, TOUR];
 		visual_effect_and_powered: 		VISUAL_EFFECT_ELECTRIC;
 
-        name:                           string(STR_NAME_SINGAPOREMETRO_1980);
+        name:                           string(STR_NAME_GEN6_METRO);
 		
 		refit_cost:                     0;
         dual_headed:                    1;
@@ -828,33 +809,33 @@ item(FEAT_TRAINS, Item_SingaporeMetro_1980_Liv0, SingaporeMetro_1980_ID_Liv0) {
 		vehicle_life:                   50;
 		tractive_effort_coefficient:	0.3;
 		
-        introduction_date:              SingaporeMetro_1980_IntroDate;		
-		length:                         8;
+        introduction_date:              Gen6_Metro_IntroDate;		
+		length:                         Gen6_Metro_Length;
 		
 		loading_speed:					Heavy_Metro_LoadingSpeed;
-		speed:							SingaporeMetro_1980_Speed km/h;
-		cost_factor:					(SingaporeMetro_1980_CostFactor * 2);
-		running_cost_factor:			(SingaporeMetro_1980_RunningCostFactor * 2);
-//		cargo_capacity: 				(SingaporeMetro_1980_CargoCapacity / param_capacity_mod);
-		power:							SingaporeMetro_1980_Power;
-		weight:							SingaporeMetro_1980_Weight;
+		speed:							Gen6_Metro_Speed km/h;
+		cost_factor:					(Gen6_Metro_CostFactor * 2);
+		running_cost_factor:			(Gen6_Metro_RunningCostFactor * 2);
+//		cargo_capacity: 				(Gen6_Metro_CargoCapacity / param_capacity_mod);
+		power:							Gen6_Metro_Power;
+		weight:							Gen6_Metro_Weight;
 
-//        variant_group: 					Item_SingaporeMetro_1980_Liv0;
+//        variant_group: 					Item_Gen6_Metro_Liv0;
 //        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
     }
     graphics {
-        default: 						spriteset_SingaporeMetro_1980_Liv0_Lead;
-        purchase: 						spriteset_SingaporeMetro_1980_Liv0_Purchase;
-        additional_text: 				string(STR_INFO_SINGAPOREMETRO_1980);
-		cargo_capacity: 				(SingaporeMetro_1980_CargoCapacity / param_capacity_mod);
+        default: 						spriteset_Gen6_Metro_Liv0_Lead;
+        purchase: 						spriteset_Gen6_Metro_Liv0_Purchase;
+        additional_text: 				string(STR_INFO_GEN6_METRO);
+		cargo_capacity: 				(Gen6_Metro_CargoCapacity / param_capacity_mod);
 }
         livery_override (Item_MU_Trailer) {
-        default:                        spriteset_SingaporeMetro_1980_Liv0_Trailer;
-        length:                         8;
-        cargo_capacity:                 (SingaporeMetro_1980_CargoCapacity / param_capacity_mod);
-        power:                          (SingaporeMetro_1980_Power /2);
-		weight:                        	SingaporeMetro_1980_Weight;
-		running_cost_factor:            SingaporeMetro_1980_RunningCostFactor;
+        default:                        spriteset_Gen6_Metro_Liv0_Trailer;
+        length:                         Gen6_Metro_Length;
+        cargo_capacity:                 (Gen6_Metro_CargoCapacity / param_capacity_mod);
+        power:                          (Gen6_Metro_Power /2);
+		weight:                        	Gen6_Metro_Weight;
+		running_cost_factor:            Gen6_Metro_RunningCostFactor;
     }
 }
 
@@ -892,7 +873,7 @@ item(FEAT_TRAINS, Item_SingaporeMetro_2000_Liv0, SingaporeMetro_2000_ID_Liv0) {
         ai_special_flag:                AI_FLAG_PASSENGER;
 		bitmask_vehicle_info:           0;
 	
-		climates_available:             (param_SingaporeDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		climates_available:             (param_3RDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
 		refittable_cargo_classes:       CC_PASSENGERS;
 		default_cargo_type:				PASS;
 		cargo_allow_refit:              [PASS, TOUR];
@@ -954,7 +935,7 @@ item(FEAT_TRAINS, Item_SingaporeMetro_2000_Liv1, SingaporeMetro_2000_ID_Liv1) {
         ai_special_flag:                AI_FLAG_PASSENGER;
 		bitmask_vehicle_info:           0;
 	
-		climates_available:             (param_SingaporeDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		climates_available:             (param_3RDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
 		refittable_cargo_classes:       CC_PASSENGERS;
 		default_cargo_type:				PASS;
 		cargo_allow_refit:              [PASS, TOUR];

@@ -128,14 +128,11 @@ STR_INFO_KAWASAKI_M8:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Multiple
 STR_NAME_HIGHLINERI:SLCC Highliner I
 STR_INFO_HIGHLINERI:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {BLUE}DC Overhead Line
 
-STR_NAME_GALLERY2000:Budd-Comeng Highliner 2000
-STR_INFO_GALLERY2000:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Power:{LTBLUE}Overhead Line
-
-STR_NAME_PORTLINERI:Comeng-Tokyu PortLiner I
-STR_INFO_PORTLINERI:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Power:{LTBLUE}Overhead Line
-
 STR_NAME_HIGHLINERII:Nippon Sharyo Highliner II
 STR_INFO_HIGHLINERII:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {BLUE}DC Overhead Line
+
+STR_NAME_BOMBARDIER_MULTILEVELEMU:Bombardier Multi-Level
+STR_INFO_BOMBARDIER_MULTILEVELEMU:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {RED}AC Overhead Line 
 
 
 STR_NAME_BOMBARDIERRAILSTAR:Bombardier Railstar

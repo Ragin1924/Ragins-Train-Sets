@@ -17250,6 +17250,119 @@ item(FEAT_TRAINS, Item_Comeng_CL630_BG_Liv0, Comeng_CL630_BG_Liv0_ID) {
 }
 }
 
+//ID
+const Comeng_CL629_ID = 32300;
+//introduction_date
+const Comeng_CL629_IntroDate = date(1986, 1, 1);
+//speed
+const Comeng_CL629_Speed = 80;
+//cost_factor
+const Comeng_CL629_CostFactor = 57;
+//running_cost_factor
+const Comeng_CL629_RunningCostFactor = 151;
+//power
+const Comeng_CL629_Power = 3900;
+//weight
+const Comeng_CL629_Weight = 109;
+//length
+const Comeng_CL629_Length = 8;
+
+spriteset(spriteset_Comeng_CL629_Pantograph_Purchase,   "gfx/Comeng_CL629_Pantographs.png") {template_purchase_8(7, 21)}
+
+spriteset(spriteset_Comeng_CL629_PantoDown,   "gfx/Comeng_CL629_Pantographs.png") {template_8(7, 39)}
+spriteset(spriteset_Comeng_CL629_PantoUp,   "gfx/Comeng_CL629_Pantographs.png") {template_8(7, 69)}
+
+switch(FEAT_TRAINS, SELF, switch_Comeng_CL629_railtype, tile_powers_railtype("NG_RAIL_OHLE_AC")) {
+ 0: spriteset_Comeng_CL629_PantoDown;
+ 1: spriteset_Comeng_CL629_PantoUp;
+}
+
+//Comeng_CL629_Liv0
+spriteset(spriteset_Comeng_CL629_Liv0_Purchase,   "gfx/Comeng_CL629_Liv0.png") {template_purchase_8(7, 21)}
+spriteset(spriteset_Comeng_CL629_Liv0,   "gfx/Comeng_CL629_Liv0.png") {template_8(7, 39)}
+
+//Purchase Sprite Stacker
+switch (FEAT_TRAINS, SELF, switch_Comeng_CL629_Liv0_Purchase_Stack, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Comeng_CL629_Liv0_Purchase;
+    1: switch_Couplers_8_Repeat_Purchase;
+	2: spriteset_Comeng_CL629_Pantograph_Purchase;
+}
+
+switch (FEAT_TRAINS, SELF, switch_Comeng_CL629_Liv0_Stack, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Comeng_CL629_Liv0;
+	1: switch_Couplers_8_Repeat;
+    2: switch_Comeng_CL629_railtype;
+}
+
+const Comeng_CL629_Liv0_ID = (Comeng_CL629_ID + Liv0_ID);
+
+item(FEAT_TRAINS, Item_Comeng_CL629_Liv0, Comeng_CL629_Liv0_ID) {
+    property {
+        sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK); // <- Train Flag MU needed here
+		track_type:                     NG_RAIL_OHLE_AC;
+		running_cost_base:              RUNNING_COST_DIESEL;
+        engine_class:                   ENGINE_CLASS_ELECTRIC;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		visual_effect_and_powered: 		VISUAL_EFFECT_ELECTRIC;
+
+        name:                           string(STR_NAME_COMENG_CL629);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		vehicle_life:                   50;
+		tractive_effort_coefficient:	0.3;
+		
+        introduction_date:              Comeng_CL629_IntroDate;		
+		length:                         Comeng_CL629_Length;
+		
+		speed:							Comeng_CL629_Speed km/h;
+		cost_factor:					Comeng_CL629_CostFactor;
+		running_cost_factor:			Comeng_CL629_RunningCostFactor;
+		cargo_capacity: 				0;
+		power:							Comeng_CL629_Power;
+		weight:							Comeng_CL629_Weight;
+		
+//        variant_group: 					Item_Comeng_CL629_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+    }
+    graphics {
+        default: 						switch_Comeng_CL629_Liv0_Stack;
+//		sound_effect:					 switch_Modern_Electric_Horn;
+        purchase: 						switch_Comeng_CL629_Liv0_Purchase_Stack;
+        additional_text: 				string(STR_INFO_COMENG_CL629);
+		reverse_build_probability:		return 50;
+}
+}
+
+//ID
+const Clyde_CF48_ID = 32350;
+//introduction_date
+const Clyde_CF48_IntroDate = date(1988, 1, 1);
+//speed
+const Clyde_CF48_Speed = 80;
+//cost_factor
+const Clyde_CF48_CostFactor = 57;
+//running_cost_factor
+const Clyde_CF48_RunningCostFactor = 152;
+//power
+const Clyde_CF48_Power = 3880;
+//weight
+const Clyde_CF48_Weight = 109;
+//length
+const Clyde_CF48_Length = 8;
+
 spriteset(spriteset_Clyde_CF48_Pantograph_Purchase,   "gfx/Clyde_CF48_Pantographs.png") {template_purchase_8(7, 21)}
 
 spriteset(spriteset_Clyde_CF48_PantoDown,   "gfx/Clyde_CF48_Pantographs.png") {template_8(7, 39)}
@@ -17283,46 +17396,49 @@ switch (FEAT_TRAINS, SELF, switch_Clyde_CF48_Liv0_Stack, [
     2: switch_Clyde_CF48_railtype;
 }
 
+const Clyde_CF48_Liv0_ID = (Clyde_CF48_ID + Liv0_ID);
 
-item(FEAT_TRAINS, Item_Clyde_CF48_Liv0, 32350) {
+item(FEAT_TRAINS, Item_Clyde_CF48_Liv0, Clyde_CF48_Liv0_ID) {
     property {
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        refit_cost:                        0;
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        bitmask_vehicle_info:            0;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK); // <- Train Flag MU needed here
+        sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK); // <- Train Flag MU needed here
+		track_type:                     NG_RAIL_OHLE_AC;
+		running_cost_base:              RUNNING_COST_DIESEL;
+        engine_class:                   ENGINE_CLASS_ELECTRIC;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		visual_effect_and_powered: 		VISUAL_EFFECT_ELECTRIC;
 
-        track_type:                        NG_RAIL_OHLE_AC;
-        running_cost_base:                RUNNING_COST_DIESEL;
-        engine_class:                     ENGINE_CLASS_ELECTRIC;
-//        ai_special_flag:                AI_FLAG_CARGO;
-        dual_headed:                    0; // <- Double Headed, so cab on each end
-
-        visual_effect_and_powered: VISUAL_EFFECT_ELECTRIC;
-
-        name:                            string(STR_NAME_CLYDE_CF48);
-        introduction_date:                date(1986,1,1);
-        vehicle_life:                     50;
-        model_life:                        30;
-        length:                            8;
-
-        weight:                        109 ton;
-        speed:                            80 km/h;
-        power:                            3880 hp;
-        tractive_effort_coefficient:     0.5;
-        cost_factor:                     56;
-        running_cost_factor:             151;
-		cargo_capacity:                  0;
+        name:                           string(STR_NAME_CLYDE_CF48);
 		
-//        variant_group: Item_Clyde_CF48_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		vehicle_life:                   50;
+		tractive_effort_coefficient:	0.3;
+		
+        introduction_date:              Clyde_CF48_IntroDate;		
+		length:                         Clyde_CF48_Length;
+		
+		speed:							Clyde_CF48_Speed km/h;
+		cost_factor:					Clyde_CF48_CostFactor;
+		running_cost_factor:			Clyde_CF48_RunningCostFactor;
+		cargo_capacity: 				0;
+		power:							Clyde_CF48_Power;
+		weight:							Clyde_CF48_Weight;
+		
+//        variant_group: 					Item_Clyde_CF48_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
     }
     graphics {
-        default: switch_Clyde_CF48_Liv0_Stack;
-//		sound_effect: switch_Modern_Electric_Horn;
-        purchase: switch_Clyde_CF48_Liv0_Purchase_Stack;
-        additional_text: string(STR_INFO_CLYDE_CF48);
-		reverse_build_probability: return 50;
+        default: 						switch_Clyde_CF48_Liv0_Stack;
+//		sound_effect:					 switch_Modern_Electric_Horn;
+        purchase: 						switch_Clyde_CF48_Liv0_Purchase_Stack;
+        additional_text: 				string(STR_INFO_CLYDE_CF48);
+		reverse_build_probability:		return 50;
 }
 }
 
@@ -20865,6 +20981,23 @@ item(FEAT_TRAINS, Item_Comeng_CL627A_TriBo_Liv0, Comeng_CL627A_TriBo_Liv0_ID) {
 }
 }
 
+//ID
+const Clyde_JAE393B_ID = 35200;
+//introduction_date
+const Clyde_JAE393B_IntroDate = date(1988, 1, 1);
+//speed
+const Clyde_JAE393B_Speed = 100;
+//cost_factor
+const Clyde_JAE393B_CostFactor = 57;
+//running_cost_factor
+const Clyde_JAE393B_RunningCostFactor = 152;
+//power
+const Clyde_JAE393B_Power = 3880;
+//weight
+const Clyde_JAE393B_Weight = 109;
+//length
+const Clyde_JAE393B_Length = 8;
+
 //Clyde_JAE393B_Liv0
 spriteset(spriteset_Clyde_JAE393B_Liv0_Purchase,   "gfx/Clyde_CF48_Liv0B.png") {template_purchase_8(7, 21)}
 spriteset(spriteset_Clyde_JAE393B_Liv0,   "gfx/Clyde_CF48_Liv0B.png") {template_8(7, 39)}
@@ -20888,46 +21021,49 @@ switch (FEAT_TRAINS, SELF, switch_Clyde_JAE393B_Liv0_Stack, [
     2: switch_Clyde_CF48_railtype;
 }
 
+const Clyde_JAE393B_Liv0_ID = (Clyde_JAE393B_ID + Liv0_ID);
 
-item(FEAT_TRAINS, Item_Clyde_JAE393B_Liv0, 35200) {
+item(FEAT_TRAINS, Item_Clyde_JAE393B_Liv0, Clyde_JAE393B_Liv0_ID) {
     property {
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        refit_cost:                        0;
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        bitmask_vehicle_info:            0;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK); // <- Train Flag MU needed here
+        sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK); // <- Train Flag MU needed here
+		track_type:                     NG_RAIL_OHLE_AC;
+		running_cost_base:              RUNNING_COST_DIESEL;
+        engine_class:                   ENGINE_CLASS_ELECTRIC;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		visual_effect_and_powered: 		VISUAL_EFFECT_ELECTRIC;
 
-        track_type:                        NG_RAIL_OHLE_AC;
-        running_cost_base:                RUNNING_COST_DIESEL;
-        engine_class:                     ENGINE_CLASS_ELECTRIC;
-//        ai_special_flag:                AI_FLAG_CARGO;
-        dual_headed:                    0; // <- Double Headed, so cab on each end
-
-        visual_effect_and_powered: VISUAL_EFFECT_ELECTRIC;
-
-        name:                            string(STR_NAME_CLYDE_JAE393B);
-        introduction_date:                date(1988,1,1);
-        vehicle_life:                     50;
-        model_life:                        30;
-        length:                            8;
-
-        weight:                        109 ton;
-        speed:                            100 km/h;
-        power:                            3880 hp;
-        tractive_effort_coefficient:     0.3;
-        cost_factor:                     57;
-        running_cost_factor:             152;
-		cargo_capacity:                  0;
+        name:                           string(STR_NAME_CLYDE_JAE393B);
 		
-//        variant_group: Item_Clyde_JAE393B_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		vehicle_life:                   50;
+		tractive_effort_coefficient:	0.3;
+		
+        introduction_date:              Clyde_JAE393B_IntroDate;		
+		length:                         Clyde_JAE393B_Length;
+		
+		speed:							Clyde_JAE393B_Speed km/h;
+		cost_factor:					Clyde_JAE393B_CostFactor;
+		running_cost_factor:			Clyde_JAE393B_RunningCostFactor;
+		cargo_capacity: 				0;
+		power:							Clyde_JAE393B_Power;
+		weight:							Clyde_JAE393B_Weight;
+		
+//        variant_group: 					Item_Clyde_JAE393B_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
     }
     graphics {
-        default: switch_Clyde_JAE393B_Liv0_Stack;
-//		sound_effect: switch_Modern_Electric_Horn;
-        purchase: switch_Clyde_JAE393B_Liv0_Purchase_Stack;
-        additional_text: string(STR_INFO_CLYDE_JAE393B);
-		reverse_build_probability: return 50;
+        default: 						switch_Clyde_JAE393B_Liv0_Stack;
+//		sound_effect:					 switch_Modern_Electric_Horn;
+        purchase: 						switch_Clyde_JAE393B_Liv0_Purchase_Stack;
+        additional_text: 				string(STR_INFO_CLYDE_JAE393B);
+		reverse_build_probability:		return 50;
 }
 }
 

@@ -5202,6 +5202,175 @@ item(FEAT_TRAINS, Item_HighlinerII_Liv0, 15140) {
     }
 }
 
+//ID
+const Bombardier_MultilevelEMU_ID = 15220;
+//introduction_date
+const Bombardier_MultilevelEMU_IntroDate = date(2026, 1, 1);
+//speed
+const Bombardier_MultilevelEMU_Speed = 110;
+//cost_factor
+const Bombardier_MultilevelEMU_CostFactor = 41;
+//running_cost_factor
+const Bombardier_MultilevelEMU_RunningCostFactor = 106;
+//Cargo Capacity
+const Bombardier_MultilevelEMU_CargoCapacity = 196;
+//power
+const Bombardier_MultilevelEMU_Power = 1030;
+//weight
+const Bombardier_MultilevelEMU_Weight = 60;
+//length
+const Bombardier_MultilevelEMU_Length = 8;
+
+//Pantographs
+spriteset(spriteset_Bombardier_MultilevelEMU_Panto_Purchase,   "gfx/Bombardier_MultilevelEMU_Pantographs.png") {template_purchase_88mu(7, 21)}
+spriteset(spriteset_Bombardier_MultilevelEMU_PantoDown,   "gfx/Bombardier_MultilevelEMU_Pantographs.png") {template_8(7, 39)}
+spriteset(spriteset_Bombardier_MultilevelEMU_PantoDown_r,   "gfx/Bombardier_MultilevelEMU_Pantographs.png") {template_8_r(7, 39)}
+spriteset(spriteset_Bombardier_MultilevelEMU_PantoUp,   "gfx/Bombardier_MultilevelEMU_Pantographs.png") {template_8(7, 69)}
+spriteset(spriteset_Bombardier_MultilevelEMU_PantoUp_r,   "gfx/Bombardier_MultilevelEMU_Pantographs.png") {template_8_r(7, 69)}
+
+//Pantograph Controls
+switch(FEAT_TRAINS, SELF, switch_Bombardier_MultilevelEMU_Fw_railtype, tile_powers_railtype("OHLE_AC")) {
+ 0: spriteset_Bombardier_MultilevelEMU_PantoDown;
+ 1: spriteset_Bombardier_MultilevelEMU_PantoUp;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Bombardier_MultilevelEMU_Rw_railtype, tile_powers_railtype("OHLE_AC")) {
+ 0: spriteset_Bombardier_MultilevelEMU_PantoDown_r; //might need switching back to just panto down
+ 1: spriteset_Bombardier_MultilevelEMU_PantoUp_r;
+}
+
+//Bombardier_MultilevelEMU_Liv0
+spriteset(spriteset_Bombardier_MultilevelEMU_Liv0_purchase,   "gfx/Bombardier_MultilevelEMU_Liv0.png") {template_purchase_88mu(7, 21)}
+spriteset(spriteset_Bombardier_MultilevelEMU_Liv0_lead,   "gfx/Bombardier_MultilevelEMU_Liv0.png") {template_8(7, 39)}
+spriteset(spriteset_Bombardier_MultilevelEMU_Liv0_Motorlead,   "gfx/Bombardier_MultilevelEMU_Liv0.png") {template_8(7, 69)}
+spriteset(spriteset_Bombardier_MultilevelEMU_Liv0_Trailer,   "gfx/Bombardier_MultilevelEMU_Liv0.png") {template_8_repeat(7, 99)}
+spriteset(spriteset_Bombardier_MultilevelEMU_Liv0_MotorTrailer,   "gfx/Bombardier_MultilevelEMU_Liv0.png") {template_8(7, 129)}
+spriteset(spriteset_Bombardier_MultilevelEMU_Liv0_MotorTrailer_r,   "gfx/Bombardier_MultilevelEMU_Liv0.png") {template_8_r(7, 129)}
+
+//Purchase Stack
+switch (FEAT_TRAINS, SELF, switch_Bombardier_MultilevelEMU_Liv0_PurchaseStack, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Bombardier_MultilevelEMU_Liv0_purchase;
+	1: spriteset_Bombardier_MultilevelEMU_Panto_Purchase;
+}
+
+//C Lead
+switch (FEAT_TRAINS, SELF, switch_Bombardier_MultilevelEMU_Liv0_LeadStack, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Bombardier_MultilevelEMU_Liv0_Motorlead;
+	1: switch_Bombardier_MultilevelEMU_Fw_railtype;
+}
+
+//Pantograph cars
+//Swap normal & _r cars to swap pantograph arrangements
+switch (FEAT_TRAINS, SELF, switch_Bombardier_MultilevelEMU_Liv0_PantoCarStack, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Bombardier_MultilevelEMU_Liv0_MotorTrailer;
+	1: switch_Bombardier_MultilevelEMU_Fw_railtype;
+}
+
+switch (FEAT_TRAINS, SELF, switch_Bombardier_MultilevelEMU_Liv0_PantoCarStack_r, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Bombardier_MultilevelEMU_Liv0_MotorTrailer_r;
+	1: switch_Bombardier_MultilevelEMU_Rw_railtype;
+}
+
+/* Midcars */
+        // Penultipantos
+        switch (FEAT_TRAINS, SELF, switch_Bombardier_MultilevelEMU_Liv0_pantos_large_forwards, position_in_vehid_chain ) {                
+                0:  switch_Bombardier_MultilevelEMU_Liv0_PantoCarStack;
+                switch_Bombardier_MultilevelEMU_Liv0_PantoCarStack_r;          
+            }
+        switch (FEAT_TRAINS, SELF, switch_Bombardier_MultilevelEMU_Liv0_forwards_length_large, (position_in_vehid_chain == 0) || (position_in_vehid_chain_from_end == 0 )) {                
+                1:  switch_Bombardier_MultilevelEMU_Liv0_pantos_large_forwards;
+                spriteset_Bombardier_MultilevelEMU_Liv0_Trailer;        
+            }
+        // Panto in Middle
+        switch (FEAT_TRAINS, SELF, switch_Bombardier_MultilevelEMU_Liv0_forwards_length_small, (position_in_vehid_chain == position_in_vehid_chain_from_end ) || (position_in_vehid_chain - 1 == position_in_vehid_chain_from_end) ) {                
+                0:  spriteset_Bombardier_MultilevelEMU_Liv0_Trailer;
+                switch_Bombardier_MultilevelEMU_Liv0_PantoCarStack;                
+            }
+    switch (FEAT_TRAINS, SELF, switch_Bombardier_MultilevelEMU_Liv0_midcars, num_vehs_in_vehid_chain) {
+            0..1: switch_Bombardier_MultilevelEMU_Liv0_forwards_length_large;
+            2:  switch_Bombardier_MultilevelEMU_Liv0_forwards_length_small;
+            switch_Bombardier_MultilevelEMU_Liv0_forwards_length_large;
+        }
+
+//End Car Controls
+switch(FEAT_TRAINS, SELF, switch_Bombardier_MultilevelEMU_Liv0_panto_flipcheck, vehicle_is_flipped){
+    0 : spriteset_Bombardier_MultilevelEMU_Liv0_lead;
+    return switch_Bombardier_MultilevelEMU_Liv0_LeadStack;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Bombardier_MultilevelEMU_Liv0_endcars, position_in_vehid_chain){
+    0: spriteset_Bombardier_MultilevelEMU_Liv0_lead; //We need a pantograph, guaranteed
+    return switch_Bombardier_MultilevelEMU_Liv0_panto_flipcheck; //More Checks
+}
+
+const Bombardier_MultilevelEMU_ID_Liv0 = (Bombardier_MultilevelEMU_ID + Liv0_ID);
+
+item(FEAT_TRAINS, Item_Bombardier_MultilevelEMU_Liv0, Bombardier_MultilevelEMU_ID_Liv0) {
+    property {
+        sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_TILT,TRAIN_FLAG_MU,TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK); // <- Train Flag MU needed here
+		track_type:                     OHLE_AC;
+		running_cost_base:              RUNNING_COST_ELECTRIC;
+        engine_class:                   ENGINE_CLASS_ELECTRIC;
+        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];
+		visual_effect_and_powered: 		VISUAL_EFFECT_ELECTRIC;
+
+        name:                           string(STR_NAME_BOMBARDIER_MULTILEVELEMU);
+		
+		refit_cost:                     0;
+        dual_headed:                    1;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		vehicle_life:                   50;
+		tractive_effort_coefficient:	0.3;
+		
+        introduction_date:              Bombardier_MultilevelEMU_IntroDate;		
+		length:                         Bombardier_MultilevelEMU_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							Bombardier_MultilevelEMU_Speed mph;
+		cost_factor:					(Bombardier_MultilevelEMU_CostFactor * 2);
+		running_cost_factor:			(Bombardier_MultilevelEMU_RunningCostFactor * 2);
+		cargo_capacity: 				(Bombardier_MultilevelEMU_CargoCapacity / param_capacity_mod);
+		power:							(Bombardier_MultilevelEMU_Power * 2);
+		weight:							Bombardier_MultilevelEMU_Weight ton;
+
+//        variant_group: 					Item_Bombardier_MultilevelEMU_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+    }
+    graphics {
+        default: 						switch_Bombardier_MultilevelEMU_Liv0_endcars;
+        purchase: 						switch_Bombardier_MultilevelEMU_Liv0_PurchaseStack;
+        additional_text: 				string(STR_INFO_BOMBARDIER_MULTILEVELEMU);
+    }
+    livery_override (Item_MU_Trailer){
+        default:						switch_Bombardier_MultilevelEMU_Liv0_midcars;
+        length:							Bombardier_MultilevelEMU_Length;
+        cargo_capacity:                 [Bombardier_MultilevelEMU_CargoCapacity / param_capacity_mod];
+        power:                          Bombardier_MultilevelEMU_Power;
+		weight:                        	Bombardier_MultilevelEMU_Weight;
+		running_cost_factor:            Bombardier_MultilevelEMU_RunningCostFactor;
+}
+}
+
 //Base Sprites
 spriteset(spriteset_HighlinerII_Liv1_purchase,   "gfx/HighlinerII_Liv1.png") {template_purchase_88mu(7, 21)}
 spriteset(spriteset_HighlinerII_Liv1_lead,   "gfx/HighlinerII_Liv1.png") {template_8(7, 39)}
