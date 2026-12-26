@@ -1870,8 +1870,26 @@ item (FEAT_TRAINS, Item_Mail_EndPlatformSuburbanCar_Liv0, 3710) {
 }
 }
 
+//SideLoadingSuburbanCar
 spriteset(spriteset_SideLoadingSuburbanCar_EOTD,   "gfx/SideLoadingSuburbanCar_EOTD.png") {template_8(7, 39)}
 spriteset(spriteset_SideLoadingSuburbanCar_EOTD_r,   "gfx/SideLoadingSuburbanCar_EOTD.png") {template_8_r(7, 39)}
+
+//ID
+const SideLoadingSuburbanCar_ID = 6000;
+//introduction_date
+const SideLoadingSuburbanCar_IntroDate = date(1903, 1, 1);
+//speed
+const SideLoadingSuburbanCar_Speed = 65;
+//cost_factor
+const SideLoadingSuburbanCar_CostFactor = 41;
+//running_cost_factor
+const SideLoadingSuburbanCar_RunningCostFactor = 17;
+//Cargo Capacity
+const SideLoadingSuburbanCar_CargoCapacity = 81;
+//weight
+const SideLoadingSuburbanCar_Weight = 45;
+//length
+const SideLoadingSuburbanCar_Length = 8;
 
 //SideLoadingSuburbanCar_Liv0
 spriteset(spriteset_SideLoadingSuburbanCar_Liv0_Purchase,   "gfx/SideLoadingSuburbanCar_Liv0.png") {template_purchase_8(7, 21)}
@@ -1908,50 +1926,71 @@ switch(FEAT_TRAINS, SELF, switch_SideLoadingSuburbanCar_Liv0_position, vehicle_i
  1: switch_SideLoadingSuburbanCar_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_SideLoadingSuburbanCar_Liv0, 6000) {
+const SideLoadingSuburbanCar_Liv0_ID = (SideLoadingSuburbanCar_ID + Liv0_ID);
+
+item (FEAT_TRAINS, Item_SideLoadingSuburbanCar_Liv0, SideLoadingSuburbanCar_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_SIDELOADINGSUBURBANCAR);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              SideLoadingSuburbanCar_IntroDate;		
+		length:                         SideLoadingSuburbanCar_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							SideLoadingSuburbanCar_Speed mph;
+		cost_factor:					SideLoadingSuburbanCar_CostFactor;
+		running_cost_factor:			SideLoadingSuburbanCar_RunningCostFactor;
+		cargo_capacity: 				(SideLoadingSuburbanCar_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							SideLoadingSuburbanCar_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    110;
-        running_cost_factor:            3;
-        loading_speed:                    40;
-
-//        variant_group: Item_SideLoadingSuburbanCar;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_SIDELOADINGSUBURBANCAR);
-        introduction_date:                date(1903, 1, 1);
-
-        speed:                            65 mph;
-        weight:                            45 ton;
-        cargo_capacity:                    90/param_capacity_mod;
-    }
+//        variant_group: 					Item_SideLoadingSuburbanCar_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_SideLoadingSuburbanCar_Liv0_position;
-    purchase:                            spriteset_SideLoadingSuburbanCar_Liv0_Purchase;
-    additional_text: string(STR_INFO_SIDELOADINGSUBURBANCAR);
+    default:                            switch_SideLoadingSuburbanCar_Liv0_position;
+    purchase:                           spriteset_SideLoadingSuburbanCar_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_SIDELOADINGSUBURBANCAR);
+	cargo_capacity: 					(SideLoadingSuburbanCar_CargoCapacity / param_capacity_mod);
 }
 }
 
+//PRR_P54
 spriteset(spriteset_PRR_P54_EOTD,   "gfx/PRR_P54_EOTD.png") {template_8(7, 39)}
 spriteset(spriteset_PRR_P54_EOTD_r,   "gfx/PRR_P54_EOTD.png") {template_8_r(7, 39)}
+
+//ID
+const PRR_P54_ID = 6050;
+//introduction_date
+const PRR_P54_IntroDate = date(1908, 1, 1);
+//speed
+const PRR_P54_Speed = 65;
+//cost_factor
+const PRR_P54_CostFactor = 42;
+//running_cost_factor
+const PRR_P54_RunningCostFactor = 17;
+//Cargo Capacity
+const PRR_P54_CargoCapacity = 83;
+//weight
+const PRR_P54_Weight = 48;
+//length
+const PRR_P54_Length = 8;
 
 //PRR_P54_Liv0
 spriteset(spriteset_PRR_P54_Liv0_Purchase,   "gfx/PRR_P54_Liv0.png") {template_purchase_8(7, 21)}
@@ -1988,50 +2027,71 @@ switch(FEAT_TRAINS, SELF, switch_PRR_P54_Liv0_position, vehicle_is_flipped) {
  1: switch_PRR_P54_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_PRR_P54_Liv0, 6020) {
+const PRR_P54_Liv0_ID = (PRR_P54_ID + Liv0_ID);
+
+item (FEAT_TRAINS, Item_PRR_P54_Liv0, PRR_P54_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_PRR_P54);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              PRR_P54_IntroDate;		
+		length:                         PRR_P54_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							PRR_P54_Speed mph;
+		cost_factor:					PRR_P54_CostFactor;
+		running_cost_factor:			PRR_P54_RunningCostFactor;
+		cargo_capacity: 				(PRR_P54_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							PRR_P54_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    120;
-        running_cost_factor:            5;
-        loading_speed:                    20;
-
-//        variant_group: Item_PRR_P54_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_PRR_P54);
-        introduction_date:                date(1908, 1, 1);
-
-        speed:                            65 mph;
-        weight:                            48 ton;
-        cargo_capacity:                    96/param_capacity_mod;
-    }
+//        variant_group: 					Item_PRR_P54_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_PRR_P54_Liv0_position;
-    purchase:                            spriteset_PRR_P54_Liv0_Purchase;
-    additional_text: string(STR_INFO_PRR_P54);
+    default:                            switch_PRR_P54_Liv0_position;
+    purchase:                           spriteset_PRR_P54_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_PRR_P54);
+	cargo_capacity: 					(PRR_P54_CargoCapacity / param_capacity_mod);
 }
 }
 
+//LackawannaCommuterCar
 spriteset(spriteset_LackawannaCommuterCar_EOTD,   "gfx/LackawannaCommuterCar_EOTD.png") {template_8(7, 39)}
 spriteset(spriteset_LackawannaCommuterCar_EOTD_r,   "gfx/LackawannaCommuterCar_EOTD.png") {template_8_r(7, 39)}
+
+//ID
+const LackawannaCommuterCar_ID = 6100;
+//introduction_date
+const LackawannaCommuterCar_IntroDate = date(1920, 1, 1);
+//speed
+const LackawannaCommuterCar_Speed = 70;
+//cost_factor
+const LackawannaCommuterCar_CostFactor = 44;
+//running_cost_factor
+const LackawannaCommuterCar_RunningCostFactor = 18;
+//Cargo Capacity
+const LackawannaCommuterCar_CargoCapacity = 88;
+//weight
+const LackawannaCommuterCar_Weight = 47;
+//length
+const LackawannaCommuterCar_Length = 8;
 
 //LackawannaCommuterCar_Liv0
 spriteset(spriteset_LackawannaCommuterCar_Liv0_Purchase,   "gfx/LackawannaCommuterCar_Liv0.png") {template_purchase_8(7, 21)}
@@ -2068,47 +2128,68 @@ switch(FEAT_TRAINS, SELF, switch_LackawannaCommuterCar_Liv0_position, vehicle_is
  1: switch_LackawannaCommuterCar_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_LackawannaCommuterCar_Liv0, 6200) {
+const LackawannaCommuterCar_Liv0_ID = (LackawannaCommuterCar_ID + Liv0_ID);
+
+item (FEAT_TRAINS, Item_LackawannaCommuterCar_Liv0, LackawannaCommuterCar_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_LACKAWANNACOMMUTERCAR);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              LackawannaCommuterCar_IntroDate;		
+		length:                         LackawannaCommuterCar_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							LackawannaCommuterCar_Speed mph;
+		cost_factor:					LackawannaCommuterCar_CostFactor;
+		running_cost_factor:			LackawannaCommuterCar_RunningCostFactor;
+		cargo_capacity: 				(LackawannaCommuterCar_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							LackawannaCommuterCar_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    118;
-        running_cost_factor:            3;
-        loading_speed:                    20;
-
-//        variant_group: Item_LackawannaCommuterCar;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_LACKAWANNACOMMUTERCAR);
-        introduction_date:                date(1920, 1, 1);
-
-        speed:                            70 mph;
-        weight:                            47 ton;
-        cargo_capacity:                    97/param_capacity_mod;
-    }
+//        variant_group: 					Item_LackawannaCommuterCar_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_LackawannaCommuterCar_Liv0_position;
-    purchase:                            spriteset_LackawannaCommuterCar_Liv0_Purchase;
-    additional_text: string(STR_INFO_LACKAWANNACOMMUTERCAR);
+    default:                            switch_LackawannaCommuterCar_Liv0_position;
+    purchase:                           spriteset_LackawannaCommuterCar_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_LACKAWANNACOMMUTERCAR);
+	cargo_capacity: 					(LackawannaCommuterCar_CargoCapacity / param_capacity_mod);
 }
 }
+
+//CaponeCoach
+//ID
+const CaponeCoach_ID = 6150;
+//introduction_date
+const CaponeCoach_IntroDate = date(1923, 1, 1);
+//speed
+const CaponeCoach_Speed = 70;
+//cost_factor
+const CaponeCoach_CostFactor = 45;
+//running_cost_factor
+const CaponeCoach_RunningCostFactor = 19;
+//Cargo Capacity
+const CaponeCoach_CargoCapacity = 89;
+//weight
+const CaponeCoach_Weight = 43;
+//length
+const CaponeCoach_Length = 8;
 
 //CaponeCoach_Liv0
 spriteset(spriteset_CaponeCoach_Liv0_Purchase,   "gfx/CaponeCoach_Liv0.png") {template_purchase_8(7, 21)}
@@ -2145,50 +2226,71 @@ switch(FEAT_TRAINS, SELF, switch_CaponeCoach_Liv0_position, vehicle_is_flipped) 
  1: switch_CaponeCoach_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_CaponeCoach_Liv0, 6220) {
+const CaponeCoach_Liv0_ID = (CaponeCoach_ID + Liv0_ID);
+
+item (FEAT_TRAINS, Item_CaponeCoach_Liv0, CaponeCoach_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_CAPONECOACH);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              CaponeCoach_IntroDate;		
+		length:                         CaponeCoach_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							CaponeCoach_Speed mph;
+		cost_factor:					CaponeCoach_CostFactor;
+		running_cost_factor:			CaponeCoach_RunningCostFactor;
+		cargo_capacity: 				(CaponeCoach_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							CaponeCoach_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    125;
-        running_cost_factor:            4;
-        loading_speed:                    20;
-
-//        variant_group: Item_CaponeCoach;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_CAPONECOACH);
-        introduction_date:                date(1923, 1, 1);
-
-        speed:                            70 mph;
-        weight:                            43 ton;
-        cargo_capacity:                    97/param_capacity_mod;
-    }
+//        variant_group: 					Item_CaponeCoach_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_CaponeCoach_Liv0_position;
-    purchase:                            spriteset_CaponeCoach_Liv0_Purchase;
-    additional_text: string(STR_INFO_CAPONECOACH);
+    default:                            switch_CaponeCoach_Liv0_position;
+    purchase:                           spriteset_CaponeCoach_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_CAPONECOACH);
+	cargo_capacity: 					(CaponeCoach_CargoCapacity / param_capacity_mod);
 }
 }
 
+//LightweightCommuterCar
 spriteset(spriteset_LightweightCommuterCar_EOTD,   "gfx/LightweightCommuterCar_EOTD.png") {template_8(7, 39)}
 spriteset(spriteset_LightweightCommuterCar_EOTD_r,   "gfx/LightweightCommuterCar_EOTD.png") {template_8_r(7, 39)}
+
+//ID
+const LightweightCommuterCar_ID = 6200;
+//introduction_date
+const LightweightCommuterCar_IntroDate = date(1929, 1, 1);
+//speed
+const LightweightCommuterCar_Speed = 70;
+//cost_factor
+const LightweightCommuterCar_CostFactor = 46;
+//running_cost_factor
+const LightweightCommuterCar_RunningCostFactor = 19;
+//Cargo Capacity
+const LightweightCommuterCar_CargoCapacity = 92;
+//weight
+const LightweightCommuterCar_Weight = 38;
+//length
+const LightweightCommuterCar_Length = 8;
 
 //LightweightCommuterCar_Liv0
 spriteset(spriteset_LightweightCommuterCar_Liv0_Purchase,   "gfx/LightweightCommuterCar_Liv0.png") {template_purchase_8(7, 21)}
@@ -2225,45 +2327,48 @@ switch(FEAT_TRAINS, SELF, switch_LightweightCommuterCar_Liv0_position, vehicle_i
  1: switch_LightweightCommuterCar_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_LightweightCommuterCar_Liv0, 6240) {
+const LightweightCommuterCar_Liv0_ID = (LightweightCommuterCar_ID + Liv0_ID);
+
+item (FEAT_TRAINS, Item_LightweightCommuterCar_Liv0, LightweightCommuterCar_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_LIGHTWEIGHTCOMMUTERCAR);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              LightweightCommuterCar_IntroDate;		
+		length:                         LightweightCommuterCar_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							LightweightCommuterCar_Speed mph;
+		cost_factor:					LightweightCommuterCar_CostFactor;
+		running_cost_factor:			LightweightCommuterCar_RunningCostFactor;
+		cargo_capacity: 				(LightweightCommuterCar_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							LightweightCommuterCar_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    118;
-        running_cost_factor:            3;
-        loading_speed:                    20;
-
-//        variant_group: Item_LightweightCommuterCar_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_LIGHTWEIGHTCOMMUTERCAR);
-        introduction_date:                date(1929, 1, 1);
-
-        speed:                            70 mph;
-        weight:                            38 ton;
-        cargo_capacity:                    97/param_capacity_mod;
-    }
+//        variant_group: 					Item_LightweightCommuterCar_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_LightweightCommuterCar_Liv0_position;
-    purchase:                            spriteset_LightweightCommuterCar_Liv0_Purchase;
-    additional_text: string(STR_INFO_LIGHTWEIGHTCOMMUTERCAR);
+    default:                            switch_LightweightCommuterCar_Liv0_position;
+    purchase:                           spriteset_LightweightCommuterCar_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_LIGHTWEIGHTCOMMUTERCAR);
+	cargo_capacity: 					(LightweightCommuterCar_CargoCapacity / param_capacity_mod);
 }
 }
 
@@ -2302,45 +2407,48 @@ switch(FEAT_TRAINS, SELF, switch_LightweightCommuterCar_Liv1_position, vehicle_i
  1: switch_LightweightCommuterCar_Liv1_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_LightweightCommuterCar_Liv1, 6241) {
+const LightweightCommuterCar_Liv1_ID = (LightweightCommuterCar_ID + Liv1_ID);
+
+item (FEAT_TRAINS, Item_LightweightCommuterCar_Liv1, LightweightCommuterCar_Liv1_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_LIGHTWEIGHTCOMMUTERCAR);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              LightweightCommuterCar_IntroDate;		
+		length:                         LightweightCommuterCar_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							LightweightCommuterCar_Speed mph;
+		cost_factor:					LightweightCommuterCar_CostFactor;
+		running_cost_factor:			LightweightCommuterCar_RunningCostFactor;
+		cargo_capacity: 				(LightweightCommuterCar_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							LightweightCommuterCar_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    118;
-        running_cost_factor:            3;
-        loading_speed:                    20;
-
-        variant_group: Item_LightweightCommuterCar_Liv0;
-        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_LIGHTWEIGHTCOMMUTERCAR);
-        introduction_date:                date(1929, 1, 1);
-
-        speed:                            70 mph;
-        weight:                            38 ton;
-        cargo_capacity:                    97/param_capacity_mod;
-    }
+        variant_group: 					Item_LightweightCommuterCar_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_LightweightCommuterCar_Liv1_position;
-    purchase:                            spriteset_LightweightCommuterCar_Liv1_Purchase;
-    additional_text: string(STR_INFO_LIGHTWEIGHTCOMMUTERCAR);
+    default:                            switch_LightweightCommuterCar_Liv1_position;
+    purchase:                           spriteset_LightweightCommuterCar_Liv1_Purchase;
+    additional_text: 					string(STR_INFO_LIGHTWEIGHTCOMMUTERCAR);
+	cargo_capacity: 					(LightweightCommuterCar_CargoCapacity / param_capacity_mod);
 }
 }
 
@@ -2379,52 +2487,71 @@ switch(FEAT_TRAINS, SELF, switch_LightweightCommuterCar_Liv2_position, vehicle_i
  1: switch_LightweightCommuterCar_Liv2_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_LightweightCommuterCar_Liv2, 6242) {
+const LightweightCommuterCar_Liv2_ID = (LightweightCommuterCar_ID + Liv2_ID);
+
+item (FEAT_TRAINS, Item_LightweightCommuterCar_Liv2, LightweightCommuterCar_Liv2_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_LIGHTWEIGHTCOMMUTERCAR);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              LightweightCommuterCar_IntroDate;		
+		length:                         LightweightCommuterCar_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							LightweightCommuterCar_Speed mph;
+		cost_factor:					LightweightCommuterCar_CostFactor;
+		running_cost_factor:			LightweightCommuterCar_RunningCostFactor;
+		cargo_capacity: 				(LightweightCommuterCar_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							LightweightCommuterCar_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    118;
-        running_cost_factor:            3;
-        loading_speed:                    20;
-
-        variant_group: Item_LightweightCommuterCar_Liv0;
-        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_LIGHTWEIGHTCOMMUTERCAR);
-        introduction_date:                date(1929, 1, 1);
-
-        speed:                            70 mph;
-        weight:                            38 ton;
-        cargo_capacity:                    97/param_capacity_mod;
-    }
+        variant_group: 					Item_LightweightCommuterCar_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_LightweightCommuterCar_Liv2_position;
-    purchase:                            spriteset_LightweightCommuterCar_Liv2_Purchase;
-    additional_text: string(STR_INFO_LIGHTWEIGHTCOMMUTERCAR);
+    default:                            switch_LightweightCommuterCar_Liv2_position;
+    purchase:                           spriteset_LightweightCommuterCar_Liv2_Purchase;
+    additional_text: 					string(STR_INFO_LIGHTWEIGHTCOMMUTERCAR);
+	cargo_capacity: 					(LightweightCommuterCar_CargoCapacity / param_capacity_mod);
 }
 }
 
+//Pullman_Comet
 spriteset(spriteset_Pullman_Comet_EOTD,   "gfx/Pullman_Comet_EOTD.png") {template_8(7, 39)}
 spriteset(spriteset_Pullman_Comet_EOTD_r,   "gfx/Pullman_Comet_EOTD.png") {template_8_r(7, 39)}
-spriteset(spriteset_Pullman_Comet_EOTD_CabFw,   "gfx/Pullman_Comet_EOTD.png") {template_8(187, 39)}
-spriteset(spriteset_Pullman_Comet_EOTD_CabR,   "gfx/Pullman_Comet_EOTD.png") {template_8_r(187, 39)}
+
+//ID
+const Pullman_Comet_ID = 6550;
+//introduction_date
+const Pullman_Comet_IntroDate = date(1970, 1, 1);
+//speed
+const Pullman_Comet_Speed = 120;
+//cost_factor
+const Pullman_Comet_CostFactor = 54;
+//running_cost_factor
+const Pullman_Comet_RunningCostFactor = 23;
+//Cargo Capacity
+const Pullman_Comet_CargoCapacity = 108;
+//weight
+const Pullman_Comet_Weight = 29;
+//length
+const Pullman_Comet_Length = 8;
 
 //Pullman_Comet_Liv0
 spriteset(spriteset_Pullman_Comet_Liv0_Purchase,   "gfx/Pullman_Comet_Liv0.png") {template_purchase_8(7, 21)}
@@ -2461,126 +2588,142 @@ switch(FEAT_TRAINS, SELF, switch_Pullman_Comet_Liv0_position, vehicle_is_flipped
  1: switch_Pullman_Comet_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_Pullman_Comet_Liv0, 6700) {
+const Pullman_Comet_Liv0_ID = (Pullman_Comet_ID + Liv0_ID);
+
+item (FEAT_TRAINS, Item_Pullman_Comet_Liv0, Pullman_Comet_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_PULLMAN_COMET);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              Pullman_Comet_IntroDate;		
+		length:                         Pullman_Comet_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							Pullman_Comet_Speed mph;
+		cost_factor:					Pullman_Comet_CostFactor;
+		running_cost_factor:			Pullman_Comet_RunningCostFactor;
+		cargo_capacity: 				(Pullman_Comet_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Pullman_Comet_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    105;
-        running_cost_factor:            4;
-        loading_speed:                    20;
-
-//        variant_group: Item_Pullman_Comet_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_PULLMAN_COMET);
-        introduction_date:                date(1970, 1, 1);
-
-        speed:                            120 mph;
-        weight:                            29 ton;
-        cargo_capacity:                    112/param_capacity_mod;
-    }
+//        variant_group: 					Item_Pullman_Comet_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_Pullman_Comet_Liv0_position;
-    purchase:                            spriteset_Pullman_Comet_Liv0_Purchase;
-    additional_text: string(STR_INFO_PULLMAN_COMET);
+    default:                            switch_Pullman_Comet_Liv0_position;
+    purchase:                           spriteset_Pullman_Comet_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_PULLMAN_COMET);
+	cargo_capacity: 					(Pullman_Comet_CargoCapacity / param_capacity_mod);
 }
 }
 
-//Cab_Pullman_Comet_Liv0
-spriteset(spriteset_Cab_Pullman_Comet_Liv0_Purchase,   "gfx/Pullman_Comet_Liv0.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Cab_Pullman_Comet_Liv0_Fw,   "gfx/Pullman_Comet_Liv0.png") {template_8(187, 39)}
-spriteset(spriteset_Cab_Pullman_Comet_Liv0_Rw,   "gfx/Pullman_Comet_Liv0.png") {template_8_r(187, 39)}
+//Pullman_Comet_DT_Liv0
+spriteset(spriteset_Pullman_Comet_DT_Liv0_Purchase,   "gfx/Pullman_Comet_Liv0.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_Pullman_Comet_DT_Liv0_Fw,   "gfx/Pullman_Comet_Liv0.png") {template_8(187, 39)}
+spriteset(spriteset_Pullman_Comet_DT_Liv0_Rw,   "gfx/Pullman_Comet_Liv0.png") {template_8_r(187, 39)}
 
-switch (FEAT_TRAINS, SELF, switch_Pullman_Comet_Liv0_SpriteStackFw, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Cab_Pullman_Comet_Liv0_Fw;
-    1: spriteset_Pullman_Comet_EOTD_CabFw;
+random_switch(FEAT_TRAINS, SELF, switch_Pullman_Comet_DT_Liv0_Random){
+ 1 : spriteset_Pullman_Comet_DT_Liv0_Fw;
+ 1 : spriteset_Pullman_Comet_DT_Liv0_Rw;
 }
 
-switch (FEAT_TRAINS, SELF, switch_Pullman_Comet_Liv0_SpriteStackRw, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Cab_Pullman_Comet_Liv0_Rw;
-    1: spriteset_Pullman_Comet_EOTD_CabR;
+switch(FEAT_TRAINS, SELF, switch_Pullman_Comet_DT_Liv0_position, vehicle_is_flipped) {
+ 0: spriteset_Pullman_Comet_DT_Liv0_Rw;
+ 1: spriteset_Pullman_Comet_DT_Liv0_Fw;
 }
 
-switch(FEAT_TRAINS, SELF, sw_Cab_Pullman_Comet_Liv0_rearcheck, position_in_consist_from_end){
-    0 : switch_Pullman_Comet_Liv0_SpriteStackRw;
-    return switch_Pullman_Comet_Liv0_SpriteStackFw;
+switch(FEAT_TRAINS, SELF, switch_Pullman_Comet_DT_Liv0_rearcheck, position_in_consist_from_end){
+    0 : switch_Pullman_Comet_DT_Liv0_position;
+    return switch_Pullman_Comet_DT_Liv0_Random;
 }
 
-item (FEAT_TRAINS, Item_Cab_Pullman_Comet_Liv0, 6710) {
+const Pullman_Comet_DT_Liv0_ID = (Pullman_Comet_Liv0_ID + 50);
+
+item (FEAT_TRAINS, Item_Pullman_Comet_DT_Liv0, Pullman_Comet_DT_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
-        engine_class:                     ENGINE_CLASS_DIESEL;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+		engine_class:                   ENGINE_CLASS_DIESEL;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		visual_effect_and_powered: 		VISUAL_EFFECT_DISABLE;
+		
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_PULLMAN_COMET_DT);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		vehicle_life:                   50;
+		tractive_effort_coefficient:	0.1;
+		
+        introduction_date:              Pullman_Comet_IntroDate;		
+		length:                         Pullman_Comet_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							Pullman_Comet_Speed mph;
+		cost_factor:					Pullman_Comet_CostFactor;
+		running_cost_factor:			Pullman_Comet_RunningCostFactor;
+		cargo_capacity: 				(Pullman_Comet_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Pullman_Comet_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    3;
-        running_cost_factor:            4;
-        loading_speed:                    20;
-
-//        variant_group: Item_Cab_Pullman_Comet_Liv0;
+//        variant_group: 					Item_Pullman_Comet_DT_Liv0;
 		extra_flags:					bitmask(VEHICLE_FLAG_TRAIN_HAS_CAB);
 //        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY, VEHICLE_FLAG_TRAIN_HAS_CAB);
-
-        name:                             string(STR_NAME_CAB_PULLMAN_COMET);
-        introduction_date:                date(1970, 1, 1);
-        vehicle_life:                     50;
-
-        speed:                            120 mph;
-        power:                            0 hp;
-        weight:                            29 ton;
-        cargo_capacity:                    112/param_capacity_mod;
-    }
+	}
     graphics {
-    default:                             sw_Cab_Pullman_Comet_Liv0_rearcheck;
-    purchase:                            spriteset_Cab_Pullman_Comet_Liv0_Purchase;
-    additional_text: string(STR_INFO_CAB_PULLMAN_COMET);
+    default:                            switch_Pullman_Comet_DT_Liv0_rearcheck;
+    purchase:                           spriteset_Pullman_Comet_DT_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_PULLMAN_COMET_DT);
+	cargo_capacity: 					(Pullman_Comet_CargoCapacity / param_capacity_mod);
 }
 }
 
+//Bombardier_CometIII
 spriteset(spriteset_Bombardier_CometIII_EOTD,   "gfx/Bombardier_CometIII_EOTD.png") {template_8(7, 39)}
 spriteset(spriteset_Bombardier_CometIII_EOTD_r,   "gfx/Bombardier_CometIII_EOTD.png") {template_8_r(7, 39)}
-spriteset(spriteset_Bombardier_CometIII_EOTD_CabFw,   "gfx/Bombardier_CometIII_EOTD.png") {template_8(187, 39)}
-spriteset(spriteset_Bombardier_CometIII_EOTD_CabR,   "gfx/Bombardier_CometIII_EOTD.png") {template_8_r(187, 39)}
+
+//ID
+const Bombardier_CometIII_ID = 6950;
+//introduction_date
+const Bombardier_CometIII_IntroDate = date(1990, 1, 1);
+//speed
+const Bombardier_CometIII_Speed = 120;
+//cost_factor
+const Bombardier_CometIII_CostFactor = 58;
+//running_cost_factor
+const Bombardier_CometIII_RunningCostFactor = 24;
+//Cargo Capacity
+const Bombardier_CometIII_CargoCapacity = 116;
+//weight
+const Bombardier_CometIII_Weight = 29;
+//length
+const Bombardier_CometIII_Length = 8;
 
 //Bombardier_CometIII_Liv0
 spriteset(spriteset_Bombardier_CometIII_Liv0_Purchase,   "gfx/Bombardier_CometIII_Liv0.png") {template_purchase_8(7, 21)}
@@ -2617,126 +2760,142 @@ switch(FEAT_TRAINS, SELF, switch_Bombardier_CometIII_Liv0_position, vehicle_is_f
  1: switch_Bombardier_CometIII_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_Bombardier_CometIII_Liv0, 6900) {
+const Bombardier_CometIII_Liv0_ID = (Bombardier_CometIII_ID + Liv0_ID);
+
+item (FEAT_TRAINS, Item_Bombardier_CometIII_Liv0, Bombardier_CometIII_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_BOMBARDIER_COMETIII);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              Bombardier_CometIII_IntroDate;		
+		length:                         Bombardier_CometIII_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							Bombardier_CometIII_Speed mph;
+		cost_factor:					Bombardier_CometIII_CostFactor;
+		running_cost_factor:			Bombardier_CometIII_RunningCostFactor;
+		cargo_capacity: 				(Bombardier_CometIII_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Bombardier_CometIII_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    105;
-        running_cost_factor:            4;
-        loading_speed:                    35;
-
-//        variant_group: Item_Bombardier_CometIII_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_BOMBARDIER_COMETIII);
-        introduction_date:                date(1990, 1, 1);
-
-        speed:                            120 mph;
-        weight:                            28 ton;
-        cargo_capacity:                    120/param_capacity_mod;
-    }
+//        variant_group: 					Item_Bombardier_CometIII_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_Bombardier_CometIII_Liv0_position;
-    purchase:                            spriteset_Bombardier_CometIII_Liv0_Purchase;
-    additional_text: string(STR_INFO_BOMBARDIER_COMETIII);
+    default:                            switch_Bombardier_CometIII_Liv0_position;
+    purchase:                           spriteset_Bombardier_CometIII_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_BOMBARDIER_COMETIII);
+	cargo_capacity: 					(Bombardier_CometIII_CargoCapacity / param_capacity_mod);
 }
 }
 
-//Cab_Bombardier_CometIII_Liv0
-spriteset(spriteset_Cab_Bombardier_CometIII_Liv0_Purchase,   "gfx/Bombardier_CometIII_Liv0.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Cab_Bombardier_CometIII_Liv0_Fw,   "gfx/Bombardier_CometIII_Liv0.png") {template_8(187, 39)}
-spriteset(spriteset_Cab_Bombardier_CometIII_Liv0_Rw,   "gfx/Bombardier_CometIII_Liv0.png") {template_8_r(187, 39)}
+//Bombardier_CometIII_DT_Liv0
+spriteset(spriteset_Bombardier_CometIII_DT_Liv0_Purchase,   "gfx/Bombardier_CometIII_Liv0.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_Bombardier_CometIII_DT_Liv0_Fw,   "gfx/Bombardier_CometIII_Liv0.png") {template_8(187, 39)}
+spriteset(spriteset_Bombardier_CometIII_DT_Liv0_Rw,   "gfx/Bombardier_CometIII_Liv0.png") {template_8_r(187, 39)}
 
-switch (FEAT_TRAINS, SELF, switch_Bombardier_CometIII_Liv0_SpriteStackFw, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Cab_Bombardier_CometIII_Liv0_Fw;
-    1: spriteset_Bombardier_CometIII_EOTD_CabFw;
+random_switch(FEAT_TRAINS, SELF, switch_Bombardier_CometIII_DT_Liv0_Random){
+ 1 : spriteset_Bombardier_CometIII_DT_Liv0_Fw;
+ 1 : spriteset_Bombardier_CometIII_DT_Liv0_Rw;
 }
 
-switch (FEAT_TRAINS, SELF, switch_Bombardier_CometIII_Liv0_SpriteStackRw, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Cab_Bombardier_CometIII_Liv0_Rw;
-    1: spriteset_Bombardier_CometIII_EOTD_CabR;
+switch(FEAT_TRAINS, SELF, switch_Bombardier_CometIII_DT_Liv0_position, vehicle_is_flipped) {
+ 0: spriteset_Bombardier_CometIII_DT_Liv0_Rw;
+ 1: spriteset_Bombardier_CometIII_DT_Liv0_Fw;
 }
 
-switch(FEAT_TRAINS, SELF, sw_Cab_Bombardier_CometIII_Liv0_rearcheck, position_in_consist_from_end){
-    0 : switch_Bombardier_CometIII_Liv0_SpriteStackRw;
-    return switch_Bombardier_CometIII_Liv0_SpriteStackFw;
+switch(FEAT_TRAINS, SELF, switch_Bombardier_CometIII_DT_Liv0_rearcheck, position_in_consist_from_end){
+    0 : switch_Bombardier_CometIII_DT_Liv0_position;
+    return switch_Bombardier_CometIII_DT_Liv0_Random;
 }
 
-item (FEAT_TRAINS, Item_Cab_Bombardier_CometIII_Liv0, 6910) {
+const Bombardier_CometIII_DT_Liv0_ID = (Bombardier_CometIII_Liv0_ID + 50);
+
+item (FEAT_TRAINS, Item_Bombardier_CometIII_DT_Liv0, Bombardier_CometIII_DT_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
-        engine_class:                     ENGINE_CLASS_DIESEL;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+		engine_class:                   ENGINE_CLASS_DIESEL;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		visual_effect_and_powered: 		VISUAL_EFFECT_DISABLE;
+		
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_BOMBARDIER_COMETIII_DT);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		vehicle_life:                   50;
+		tractive_effort_coefficient:	0.1;
+		
+        introduction_date:              Bombardier_CometIII_IntroDate;		
+		length:                         Bombardier_CometIII_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							Bombardier_CometIII_Speed mph;
+		cost_factor:					Bombardier_CometIII_CostFactor;
+		running_cost_factor:			Bombardier_CometIII_RunningCostFactor;
+		cargo_capacity: 				(Bombardier_CometIII_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Bombardier_CometIII_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    3;
-        running_cost_factor:            4;
-        loading_speed:                    20;
-
-//        variant_group: Item_Cab_Bombardier_CometIII_Liv0;
+//        variant_group: 					Item_Bombardier_CometIII_DT_Liv0;
 		extra_flags:					bitmask(VEHICLE_FLAG_TRAIN_HAS_CAB);
 //        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY, VEHICLE_FLAG_TRAIN_HAS_CAB);
-
-        name:                             string(STR_NAME_CAB_BOMBARDIER_COMETIII);
-        introduction_date:                date(1990, 1, 1);
-        vehicle_life:                     50;
-
-        speed:                            120 mph;
-        power:                            0 hp;
-        weight:                            28 ton;
-        cargo_capacity:                    120/param_capacity_mod;
-    }
+	}
     graphics {
-    default:                             sw_Cab_Bombardier_CometIII_Liv0_rearcheck;
-    purchase:                            spriteset_Cab_Bombardier_CometIII_Liv0_Purchase;
-    additional_text: string(STR_INFO_CAB_BOMBARDIER_COMETIII);
+    default:                            switch_Bombardier_CometIII_DT_Liv0_rearcheck;
+    purchase:                           spriteset_Bombardier_CometIII_DT_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_BOMBARDIER_COMETIII_DT);
+	cargo_capacity: 					(Bombardier_CometIII_CargoCapacity / param_capacity_mod);
 }
 }
 
+//Bombardier_CometIV
 spriteset(spriteset_Bombardier_CometIV_EOTD,   "gfx/Bombardier_CometIV_EOTD.png") {template_8(7, 39)}
 spriteset(spriteset_Bombardier_CometIV_EOTD_r,   "gfx/Bombardier_CometIV_EOTD.png") {template_8_r(7, 39)}
-spriteset(spriteset_Bombardier_CometIV_EOTD_CabFw,   "gfx/Bombardier_CometIV_EOTD.png") {template_8(187, 39)}
-spriteset(spriteset_Bombardier_CometIV_EOTD_CabR,   "gfx/Bombardier_CometIV_EOTD.png") {template_8_r(187, 39)}
+
+//ID
+const Bombardier_CometIV_ID = 7150;
+//introduction_date
+const Bombardier_CometIV_IntroDate = date(1996, 1, 1);
+//speed
+const Bombardier_CometIV_Speed = 120;
+//cost_factor
+const Bombardier_CometIV_CostFactor = 59;
+//running_cost_factor
+const Bombardier_CometIV_RunningCostFactor = 25;
+//Cargo Capacity
+const Bombardier_CometIV_CargoCapacity = 118;
+//weight
+const Bombardier_CometIV_Weight = 35;
+//length
+const Bombardier_CometIV_Length = 8;
 
 //Bombardier_CometIV_Liv0
 spriteset(spriteset_Bombardier_CometIV_Liv0_Purchase,   "gfx/Bombardier_CometIV_Liv0.png") {template_purchase_8(7, 21)}
@@ -2773,126 +2932,142 @@ switch(FEAT_TRAINS, SELF, switch_Bombardier_CometIV_Liv0_position, vehicle_is_fl
  1: switch_Bombardier_CometIV_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_Bombardier_CometIV_Liv0, 6940) {
+const Bombardier_CometIV_Liv0_ID = (Bombardier_CometIV_ID + Liv0_ID);
+
+item (FEAT_TRAINS, Item_Bombardier_CometIV_Liv0, Bombardier_CometIV_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_BOMBARDIER_COMETIV);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              Bombardier_CometIV_IntroDate;		
+		length:                         Bombardier_CometIV_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							Bombardier_CometIV_Speed mph;
+		cost_factor:					Bombardier_CometIV_CostFactor;
+		running_cost_factor:			Bombardier_CometIV_RunningCostFactor;
+		cargo_capacity: 				(Bombardier_CometIV_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Bombardier_CometIV_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    105;
-        running_cost_factor:            4;
-        loading_speed:                    35;
-
-//        variant_group: Item_Bombardier_CometIV_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_BOMBARDIER_COMETIV);
-        introduction_date:                date(1996, 1, 1);
-
-        speed:                            120 mph;
-        weight:                            35 ton;
-        cargo_capacity:                    120/param_capacity_mod;
-    }
+//        variant_group: 					Item_Bombardier_CometIV_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_Bombardier_CometIV_Liv0_position;
-    purchase:                            spriteset_Bombardier_CometIV_Liv0_Purchase;
-    additional_text: string(STR_INFO_BOMBARDIER_COMETIV);
+    default:                            switch_Bombardier_CometIV_Liv0_position;
+    purchase:                           spriteset_Bombardier_CometIV_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_BOMBARDIER_COMETIV);
+	cargo_capacity: 					(Bombardier_CometIV_CargoCapacity / param_capacity_mod);
 }
 }
 
-//Cab_Bombardier_CometIV_Liv0
-spriteset(spriteset_Cab_Bombardier_CometIV_Liv0_Purchase,   "gfx/Bombardier_CometIV_Liv0.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Cab_Bombardier_CometIV_Liv0_Fw,   "gfx/Bombardier_CometIV_Liv0.png") {template_8(187, 39)}
-spriteset(spriteset_Cab_Bombardier_CometIV_Liv0_Rw,   "gfx/Bombardier_CometIV_Liv0.png") {template_8_r(187, 39)}
+//Bombardier_CometIV_DT_Liv0
+spriteset(spriteset_Bombardier_CometIV_DT_Liv0_Purchase,   "gfx/Bombardier_CometIV_Liv0.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_Bombardier_CometIV_DT_Liv0_Fw,   "gfx/Bombardier_CometIV_Liv0.png") {template_8(187, 39)}
+spriteset(spriteset_Bombardier_CometIV_DT_Liv0_Rw,   "gfx/Bombardier_CometIV_Liv0.png") {template_8_r(187, 39)}
 
-switch (FEAT_TRAINS, SELF, switch_Bombardier_CometIV_Liv0_SpriteStackFw, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Cab_Bombardier_CometIV_Liv0_Fw;
-    1: spriteset_Bombardier_CometIV_EOTD_CabFw;
+random_switch(FEAT_TRAINS, SELF, switch_Bombardier_CometIV_DT_Liv0_Random){
+ 1 : spriteset_Bombardier_CometIV_DT_Liv0_Fw;
+ 1 : spriteset_Bombardier_CometIV_DT_Liv0_Rw;
 }
 
-switch (FEAT_TRAINS, SELF, switch_Bombardier_CometIV_Liv0_SpriteStackRw, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Cab_Bombardier_CometIV_Liv0_Rw;
-    1: spriteset_Bombardier_CometIV_EOTD_CabR;
+switch(FEAT_TRAINS, SELF, switch_Bombardier_CometIV_DT_Liv0_position, vehicle_is_flipped) {
+ 0: spriteset_Bombardier_CometIV_DT_Liv0_Rw;
+ 1: spriteset_Bombardier_CometIV_DT_Liv0_Fw;
 }
 
-switch(FEAT_TRAINS, SELF, sw_Cab_Bombardier_CometIV_Liv0_rearcheck, position_in_consist_from_end){
-    0 : switch_Bombardier_CometIV_Liv0_SpriteStackRw;
-    return switch_Bombardier_CometIV_Liv0_SpriteStackFw;
+switch(FEAT_TRAINS, SELF, switch_Bombardier_CometIV_DT_Liv0_rearcheck, position_in_consist_from_end){
+    0 : switch_Bombardier_CometIV_DT_Liv0_position;
+    return switch_Bombardier_CometIV_DT_Liv0_Random;
 }
 
-item (FEAT_TRAINS, Item_Cab_Bombardier_CometIV_Liv0, 6950) {
+const Bombardier_CometIV_DT_Liv0_ID = (Bombardier_CometIV_Liv0_ID + 50);
+
+item (FEAT_TRAINS, Item_Bombardier_CometIV_DT_Liv0, Bombardier_CometIV_DT_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
-        engine_class:                     ENGINE_CLASS_DIESEL;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+		engine_class:                   ENGINE_CLASS_DIESEL;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		visual_effect_and_powered: 		VISUAL_EFFECT_DISABLE;
+		
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_BOMBARDIER_COMETIV_DT);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		vehicle_life:                   50;
+		tractive_effort_coefficient:	0.1;
+		
+        introduction_date:              Bombardier_CometIV_IntroDate;		
+		length:                         Bombardier_CometIV_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							Bombardier_CometIV_Speed mph;
+		cost_factor:					Bombardier_CometIV_CostFactor;
+		running_cost_factor:			Bombardier_CometIV_RunningCostFactor;
+		cargo_capacity: 				(Bombardier_CometIV_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Bombardier_CometIV_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    3;
-        running_cost_factor:            4;
-        loading_speed:                    20;
-
-//        variant_group: Item_Cab_Bombardier_CometIV_Liv0;
+//        variant_group: 					Item_Bombardier_CometIV_DT_Liv0;
 		extra_flags:					bitmask(VEHICLE_FLAG_TRAIN_HAS_CAB);
 //        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY, VEHICLE_FLAG_TRAIN_HAS_CAB);
-
-        name:                             string(STR_NAME_CAB_BOMBARDIER_COMETIV);
-        introduction_date:                date(1996, 1, 1);
-        vehicle_life:                     50;
-
-        speed:                            120 mph;
-        power:                            0 hp;
-        weight:                            35 ton;
-        cargo_capacity:                    120/param_capacity_mod;
-    }
+	}
     graphics {
-    default:                             sw_Cab_Bombardier_CometIV_Liv0_rearcheck;
-    purchase:                            spriteset_Cab_Bombardier_CometIV_Liv0_Purchase;
-    additional_text: string(STR_INFO_CAB_BOMBARDIER_COMETIV);
+    default:                            switch_Bombardier_CometIV_DT_Liv0_rearcheck;
+    purchase:                           spriteset_Bombardier_CometIV_DT_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_BOMBARDIER_COMETIV_DT);
+	cargo_capacity: 					(Bombardier_CometIV_CargoCapacity / param_capacity_mod);
 }
 }
 
+//Alstom_CometV
 spriteset(spriteset_Alstom_CometV_EOTD,   "gfx/Alstom_CometV_EOTD.png") {template_8(7, 39)}
 spriteset(spriteset_Alstom_CometV_EOTD_r,   "gfx/Alstom_CometV_EOTD.png") {template_8_r(7, 39)}
-spriteset(spriteset_Alstom_CometV_EOTD_CabFw,   "gfx/Alstom_CometV_EOTD.png") {template_8(187, 39)}
-spriteset(spriteset_Alstom_CometV_EOTD_CabR,   "gfx/Alstom_CometV_EOTD.png") {template_8_r(187, 39)}
+
+//ID
+const Alstom_CometV_ID = 7250;
+//introduction_date
+const Alstom_CometV_IntroDate = date(1999, 1, 1);
+//speed
+const Alstom_CometV_Speed = 120;
+//cost_factor
+const Alstom_CometV_CostFactor = 60;
+//running_cost_factor
+const Alstom_CometV_RunningCostFactor = 25;
+//Cargo Capacity
+const Alstom_CometV_CargoCapacity = 120;
+//weight
+const Alstom_CometV_Weight = 45;
+//length
+const Alstom_CometV_Length = 8;
 
 //Alstom_CometV_Liv0
 spriteset(spriteset_Alstom_CometV_Liv0_Purchase,   "gfx/Alstom_CometV_Liv0.png") {template_purchase_8(7, 21)}
@@ -2929,119 +3104,270 @@ switch(FEAT_TRAINS, SELF, switch_Alstom_CometV_Liv0_position, vehicle_is_flipped
  1: switch_Alstom_CometV_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_Alstom_CometV_Liv0, 6960) {
+const Alstom_CometV_Liv0_ID = (Alstom_CometV_ID + Liv0_ID);
+
+item (FEAT_TRAINS, Item_Alstom_CometV_Liv0, Alstom_CometV_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_ALSTOM_COMETV);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              Alstom_CometV_IntroDate;		
+		length:                         Alstom_CometV_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							Alstom_CometV_Speed mph;
+		cost_factor:					Alstom_CometV_CostFactor;
+		running_cost_factor:			Alstom_CometV_RunningCostFactor;
+		cargo_capacity: 				(Alstom_CometV_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Alstom_CometV_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    105;
-        running_cost_factor:            4;
-        loading_speed:                    35;
-
-//        variant_group: Item_Alstom_CometV_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_ALSTOM_COMETV);
-        introduction_date:                date(1999, 1, 1);
-
-        speed:                            120 mph;
-        weight:                            45 ton;
-        cargo_capacity:                    130/param_capacity_mod;
-    }
+//        variant_group: 					Item_Alstom_CometV_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_Alstom_CometV_Liv0_position;
-    purchase:                            spriteset_Alstom_CometV_Liv0_Purchase;
-    additional_text: string(STR_INFO_ALSTOM_COMETV);
+    default:                            switch_Alstom_CometV_Liv0_position;
+    purchase:                           spriteset_Alstom_CometV_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_ALSTOM_COMETV);
+	cargo_capacity: 					(Alstom_CometV_CargoCapacity / param_capacity_mod);
 }
 }
 
-//Cab_Alstom_CometV_Liv0
-spriteset(spriteset_Cab_Alstom_CometV_Liv0_Purchase,   "gfx/Alstom_CometV_Liv0.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Cab_Alstom_CometV_Liv0_Fw,   "gfx/Alstom_CometV_Liv0.png") {template_8(187, 39)}
-spriteset(spriteset_Cab_Alstom_CometV_Liv0_Rw,   "gfx/Alstom_CometV_Liv0.png") {template_8_r(187, 39)}
+//Alstom_CometV_DT_Liv0
+spriteset(spriteset_Alstom_CometV_DT_Liv0_Purchase,   "gfx/Alstom_CometV_Liv0.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_Alstom_CometV_DT_Liv0_Fw,   "gfx/Alstom_CometV_Liv0.png") {template_8(187, 39)}
+spriteset(spriteset_Alstom_CometV_DT_Liv0_Rw,   "gfx/Alstom_CometV_Liv0.png") {template_8_r(187, 39)}
 
-switch (FEAT_TRAINS, SELF, switch_Alstom_CometV_Liv0_SpriteStackFw, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Cab_Alstom_CometV_Liv0_Fw;
-    1: spriteset_Alstom_CometV_EOTD_CabFw;
+random_switch(FEAT_TRAINS, SELF, switch_Alstom_CometV_DT_Liv0_Random){
+ 1 : spriteset_Alstom_CometV_DT_Liv0_Fw;
+ 1 : spriteset_Alstom_CometV_DT_Liv0_Rw;
 }
 
-switch (FEAT_TRAINS, SELF, switch_Alstom_CometV_Liv0_SpriteStackRw, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Cab_Alstom_CometV_Liv0_Rw;
-    1: spriteset_Alstom_CometV_EOTD_CabR;
+switch(FEAT_TRAINS, SELF, switch_Alstom_CometV_DT_Liv0_position, vehicle_is_flipped) {
+ 0: spriteset_Alstom_CometV_DT_Liv0_Rw;
+ 1: spriteset_Alstom_CometV_DT_Liv0_Fw;
 }
 
-switch(FEAT_TRAINS, SELF, sw_Cab_Alstom_CometV_Liv0_rearcheck, position_in_consist_from_end){
-    0 : switch_Alstom_CometV_Liv0_SpriteStackRw;
-    return switch_Alstom_CometV_Liv0_SpriteStackFw;
+switch(FEAT_TRAINS, SELF, switch_Alstom_CometV_DT_Liv0_rearcheck, position_in_consist_from_end){
+    0 : switch_Alstom_CometV_DT_Liv0_position;
+    return switch_Alstom_CometV_DT_Liv0_Random;
 }
 
-item (FEAT_TRAINS, Item_Cab_Alstom_CometV_Liv0, 6970) {
+const Alstom_CometV_DT_Liv0_ID = (Alstom_CometV_Liv0_ID + 50);
+
+item (FEAT_TRAINS, Item_Alstom_CometV_DT_Liv0, Alstom_CometV_DT_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
-        engine_class:                     ENGINE_CLASS_DIESEL;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+		engine_class:                   ENGINE_CLASS_DIESEL;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		visual_effect_and_powered: 		VISUAL_EFFECT_DISABLE;
+		
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_ALSTOM_COMETV_DT);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		vehicle_life:                   50;
+		tractive_effort_coefficient:	0.1;
+		
+        introduction_date:              Alstom_CometV_IntroDate;		
+		length:                         Alstom_CometV_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							Alstom_CometV_Speed mph;
+		cost_factor:					Alstom_CometV_CostFactor;
+		running_cost_factor:			Alstom_CometV_RunningCostFactor;
+		cargo_capacity: 				(Alstom_CometV_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Alstom_CometV_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        visual_effect_and_powered: VISUAL_EFFECT_DISABLE;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    3;
-        running_cost_factor:            4;
-        loading_speed:                    20;
-
-//        variant_group: Item_Cab_Alstom_CometV_Liv0;
+//        variant_group: 					Item_Alstom_CometV_DT_Liv0;
 		extra_flags:					bitmask(VEHICLE_FLAG_TRAIN_HAS_CAB);
 //        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY, VEHICLE_FLAG_TRAIN_HAS_CAB);
-
-        name:                             string(STR_NAME_CAB_ALSTOM_COMETV);
-        introduction_date:                date(1999, 1, 1);
-        vehicle_life:                     50;
-
-        speed:                            120 mph;
-        power:                            0 hp;
-        weight:                            45 ton;
-        cargo_capacity:                    130/param_capacity_mod;
-    }
+	}
     graphics {
-    default:                             sw_Cab_Alstom_CometV_Liv0_rearcheck;
-    purchase:                            spriteset_Cab_Alstom_CometV_Liv0_Purchase;
-    additional_text: string(STR_INFO_CAB_ALSTOM_COMETV);
+    default:                            switch_Alstom_CometV_DT_Liv0_rearcheck;
+    purchase:                           spriteset_Alstom_CometV_DT_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_ALSTOM_COMETV_DT);
+	cargo_capacity: 					(Alstom_CometV_CargoCapacity / param_capacity_mod);
+}
+}
+
+//Alstom_CometV_Liv1
+spriteset(spriteset_Alstom_CometV_Liv1_Purchase,   "gfx/Alstom_CometV_Liv1.png") {template_purchase_8(7, 21)}
+spriteset(spriteset_Alstom_CometV_Liv1,   "gfx/Alstom_CometV_Liv1.png") {template_8_repeat(7, 39)}
+
+switch (FEAT_TRAINS, SELF, switch_Alstom_CometV_Liv1_SpriteStack1, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Alstom_CometV_Liv1;
+    1: spriteset_Alstom_CometV_EOTD;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Alstom_CometV_Liv1_rearcheck1, position_in_consist_from_end){
+    0 : switch_Alstom_CometV_Liv1_SpriteStack1;
+    return spriteset_Alstom_CometV_Liv1;
+}
+
+switch (FEAT_TRAINS, SELF, switch_Alstom_CometV_Liv1_SpriteStack2, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Alstom_CometV_Liv1;
+    1: spriteset_Alstom_CometV_EOTD_r;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Alstom_CometV_Liv1_rearcheck2, position_in_consist_from_end){
+    0 : switch_Alstom_CometV_Liv1_SpriteStack2;
+    return spriteset_Alstom_CometV_Liv1;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Alstom_CometV_Liv1_position, vehicle_is_flipped) {
+ 0: switch_Alstom_CometV_Liv1_rearcheck1;
+ 1: switch_Alstom_CometV_Liv1_rearcheck2;
+}
+
+const Alstom_CometV_Liv1_ID = (Alstom_CometV_ID + Liv1_ID);
+
+item (FEAT_TRAINS, Item_Alstom_CometV_Liv1, Alstom_CometV_Liv1_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_ALSTOM_COMETV);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              Alstom_CometV_IntroDate;		
+		length:                         Alstom_CometV_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							Alstom_CometV_Speed mph;
+		cost_factor:					Alstom_CometV_CostFactor;
+		running_cost_factor:			Alstom_CometV_RunningCostFactor;
+		cargo_capacity: 				(Alstom_CometV_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Alstom_CometV_Weight ton;
+
+        variant_group: 					Item_Alstom_CometV_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
+    graphics {
+    default:                            switch_Alstom_CometV_Liv1_position;
+    purchase:                           spriteset_Alstom_CometV_Liv1_Purchase;
+    additional_text: 					string(STR_INFO_ALSTOM_COMETV);
+	cargo_capacity: 					(Alstom_CometV_CargoCapacity / param_capacity_mod);
+}
+}
+
+//Alstom_CometV_DT_Liv1
+spriteset(spriteset_Alstom_CometV_DT_Liv1_Purchase,   "gfx/Alstom_CometV_Liv1.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_Alstom_CometV_DT_Liv1_Fw,   "gfx/Alstom_CometV_Liv1.png") {template_8(187, 39)}
+spriteset(spriteset_Alstom_CometV_DT_Liv1_Rw,   "gfx/Alstom_CometV_Liv1.png") {template_8_r(187, 39)}
+
+random_switch(FEAT_TRAINS, SELF, switch_Alstom_CometV_DT_Liv1_Random){
+ 1 : spriteset_Alstom_CometV_DT_Liv1_Fw;
+ 1 : spriteset_Alstom_CometV_DT_Liv1_Rw;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Alstom_CometV_DT_Liv1_position, vehicle_is_flipped) {
+ 0: spriteset_Alstom_CometV_DT_Liv1_Rw;
+ 1: spriteset_Alstom_CometV_DT_Liv1_Fw;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Alstom_CometV_DT_Liv1_rearcheck, position_in_consist_from_end){
+    0 : switch_Alstom_CometV_DT_Liv1_position;
+    return switch_Alstom_CometV_DT_Liv1_Random;
+}
+
+const Alstom_CometV_DT_Liv1_ID = (Alstom_CometV_Liv1_ID + 50);
+
+item (FEAT_TRAINS, Item_Alstom_CometV_DT_Liv1, Alstom_CometV_DT_Liv1_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+		engine_class:                   ENGINE_CLASS_DIESEL;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		visual_effect_and_powered: 		VISUAL_EFFECT_DISABLE;
+		
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_ALSTOM_COMETV_DT);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		vehicle_life:                   50;
+		tractive_effort_coefficient:	0.1;
+		
+        introduction_date:              Alstom_CometV_IntroDate;		
+		length:                         Alstom_CometV_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							Alstom_CometV_Speed mph;
+		cost_factor:					Alstom_CometV_CostFactor;
+		running_cost_factor:			Alstom_CometV_RunningCostFactor;
+		cargo_capacity: 				(Alstom_CometV_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Alstom_CometV_Weight ton;
+
+        variant_group: 					Item_Alstom_CometV_DT_Liv0;
+//		extra_flags:					bitmask(VEHICLE_FLAG_TRAIN_HAS_CAB);
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY, VEHICLE_FLAG_TRAIN_HAS_CAB);
+	}
+    graphics {
+    default:                            switch_Alstom_CometV_DT_Liv1_rearcheck;
+    purchase:                           spriteset_Alstom_CometV_DT_Liv1_Purchase;
+    additional_text: 					string(STR_INFO_ALSTOM_COMETV_DT);
+	cargo_capacity: 					(Alstom_CometV_CargoCapacity / param_capacity_mod);
 }
 }
 
@@ -3867,13 +4193,15 @@ const HSC_BiLevel_Length = 8;
 
 //Name Change
 switch (FEAT_TRAINS, SELF, sw_HSC_BiLevel_name, current_year) {
-    0 .. 1991: return string(STR_NAME_HSC_BILEVEL);
+    0 .. 1986: return string(STR_NAME_HSC_BILEVEL);
+	1987 .. 1991: return string(STR_NAME_UTDC_BILEVEL);
 	1992 .. 2020: return string(STR_NAME_BOMBARDIER_BILEVEL);
     return string(STR_NAME_ALSTOM_BILEVEL);        // 2021 and later
 }
 
 switch (FEAT_TRAINS, SELF, sw_HSC_BiLevel_DT_name, current_year) {
-    0 .. 1991: return string(STR_NAME_HSC_BILEVEL_DT);
+    0 .. 1986: return string(STR_NAME_HSC_BILEVEL_DT);
+	1987 .. 1991: return string(STR_NAME_UTDC_BILEVEL_DT);
 	1992 .. 2020: return string(STR_NAME_BOMBARDIER_BILEVEL_DT);
     return string(STR_NAME_ALSTOM_BILEVEL_DT);        // 2021 and later
 }
