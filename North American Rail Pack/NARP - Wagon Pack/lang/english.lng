@@ -102,37 +102,43 @@ STR_INFO_CAB_ALSTOM_COMETV:{BLACK}Role: {GOLD}Commuter Cab Car {}{BLACK}Gauge:{G
 
 STR_NAME_BUDD_GALLERYCAR:Budd Gallery Car
 STR_INFO_BUDD_GALLERYCAR:{BLACK}Role: {GOLD}Commuter {}{BLACK}Gauge:{GOLD} Standard Gauge
-STR_NAME_CAB_BUDD_GALLERYCAR:Budd Gallery Cab Car
-STR_INFO_CAB_BUDD_GALLERYCAR:{BLACK}Role: {GOLD}Commuter Cab Car {}{BLACK}Gauge:{GOLD} Standard Gauge
+STR_NAME_BUDD_GALLERYCAR_DT:Budd Gallery Cab Car
+STR_INFO_BUDD_GALLERYCAR_DT:{BLACK}Role: {GOLD}Commuter Cab Car {}{BLACK}Gauge:{GOLD} Standard Gauge
 
 STR_NAME_PULLMAN_GALLERYCAR:Pullman Gallery Car
 STR_INFO_PULLMAN_GALLERYCAR:{BLACK}Role: {GOLD}Commuter {}{BLACK}Gauge:{GOLD} Standard Gauge
-STR_NAME_CAB_PULLMAN_GALLERYCAR:Pullman Gallery Cab Car
-STR_INFO_CAB_PULLMAN_GALLERYCAR:{BLACK}Role: {GOLD}Commuter Cab Car {}{BLACK}Gauge:{GOLD} Standard Gauge
+STR_NAME_PULLMAN_GALLERYCAR_DT:Pullman Gallery Cab Car
+STR_INFO_PULLMAN_GALLERYCAR_DT:{BLACK}Role: {GOLD}Commuter Cab Car {}{BLACK}Gauge:{GOLD} Standard Gauge
 
 STR_NAME_HSC_BILEVEL:HSC BiLevel Car
+STR_NAME_BOMBARDIER_BILEVEL:Bombardier BiLevel Car
+STR_NAME_ALSTOM_BILEVEL:Alstom BiLevel Car
 STR_INFO_HSC_BILEVEL:{BLACK}Role: {GOLD}Commuter {}{BLACK}Gauge:{GOLD} Standard Gauge
-STR_NAME_CAB_HSC_BILEVEL:HSC BiLevel  Cab Car
-STR_INFO_CAB_HSC_BILEVEL:{BLACK}Role: {GOLD}Commuter Cab Car {}{BLACK}Gauge:{GOLD} Standard Gauge
+STR_NAME_HSC_BILEVEL_DT:HSC BiLevel Cab Car
+STR_NAME_BOMBARDIER_BILEVEL_DT:Bombardier BiLevel Cab Car
+STR_NAME_ALSTOM_BILEVEL_DT:Alstom BiLevel Cab Car
+STR_INFO_HSC_BILEVEL_DT:{BLACK}Role: {GOLD}Commuter Cab Car {}{BLACK}Gauge:{GOLD} Standard Gauge
 
 STR_NAME_BUDDCOMENG_DOUBLEDECKER:Budd-Comeng Double-Decker
 STR_INFO_BUDDCOMENG_DOUBLEDECKER:{BLACK}Role: {GOLD}Commuter {}{BLACK}Gauge:{GOLD} Standard Gauge
-STR_NAME_CAB_BUDDCOMENG_DOUBLEDECKER:Budd-Comeng Double-Decker Cab Car
-STR_INFO_CAB_BUDDCOMENG_DOUBLEDECKER:{BLACK}Role: {GOLD}Commuter Cab Car {}{BLACK}Gauge:{GOLD} Standard Gauge
+STR_NAME_BUDDCOMENG_DOUBLEDECKER_DT:Budd-Comeng Double-Decker Cab Car
+STR_INFO_BUDDCOMENG_DOUBLEDECKER_DT:{BLACK}Role: {GOLD}Commuter Cab Car {}{BLACK}Gauge:{GOLD} Standard Gauge
 
 STR_NAME_COMENG_C1:Comeng-Mitsui C1
 STR_INFO_COMENG_C1:{BLACK}Role: {GOLD}Commuter {}{BLACK}Gauge:{GOLD} Standard Gauge {}To think what could have been...
 
 STR_NAME_KAWASAKI_C3:Kawasaki C3
 STR_INFO_KAWASAKI_C3:{BLACK}Role: {GOLD}Commuter {}{BLACK}Gauge:{GOLD} Standard Gauge
-STR_NAME_CAB_KAWASAKI_C3:Kawasaki C3 Cab Car
-STR_INFO_CAB_KAWASAKI_C3:{BLACK}Role: {GOLD}Commuter Cab Car {}{BLACK}Gauge:{GOLD} Standard Gauge
+STR_NAME_KAWASAKI_C3_DT:Kawasaki C3 Cab Car
+STR_INFO_KAWASAKI_C3_DT:{BLACK}Role: {GOLD}Commuter Cab Car {}{BLACK}Gauge:{GOLD} Standard Gauge
 
 
 STR_NAME_BOMBARDIER_MULTILEVEL:Bombardier Multi-Level
+STR_NAME_ALSTOM_MULTILEVEL:Alstom Addessia Multi-Level
 STR_INFO_BOMBARDIER_MULTILEVEL:{BLACK}Role: {GOLD}Commuter {}{BLACK}Gauge:{GOLD} Standard Gauge
-STR_NAME_CAB_BOMBARDIER_MULTILEVEL:Bombardier Multi-Level Cab Car
-STR_INFO_CAB_BOMBARDIER_MULTILEVEL:{BLACK}Role: {GOLD}Commuter Cab Car {}{BLACK}Gauge:{GOLD} Standard Gauge
+STR_NAME_BOMBARDIER_MULTILEVEL_DT:Bombardier Multi-Level Cab Car
+STR_NAME_ALSTOM_MULTILEVEL_DT:Alstom Addessia Multi-Level Cab Car
+STR_INFO_BOMBARDIER_MULTILEVEL_DT:{BLACK}Role: {GOLD}Commuter Cab Car {}{BLACK}Gauge:{GOLD} Standard Gauge
 
 
 

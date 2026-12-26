@@ -131,7 +131,7 @@ STR_INFO_HIGHLINERI:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Multiple-
 STR_NAME_HIGHLINERII:Nippon Sharyo Highliner II
 STR_INFO_HIGHLINERII:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {BLUE}DC Overhead Line
 
-STR_NAME_BOMBARDIER_MULTILEVELEMU:Bombardier Multi-Level
+STR_NAME_BOMBARDIER_MULTILEVELEMU:Alstom Addessia Multi-Level EMU
 STR_INFO_BOMBARDIER_MULTILEVELEMU:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {RED}AC Overhead Line 
 
 
