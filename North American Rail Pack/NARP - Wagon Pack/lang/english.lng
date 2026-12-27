@@ -126,6 +126,11 @@ STR_INFO_BUDDCOMENG_DOUBLEDECKER:{BLACK}Role: {GOLD}Commuter {}{BLACK}Gauge:{GOL
 STR_NAME_BUDDCOMENG_DOUBLEDECKER_DT:Budd-Comeng Double-Decker Cab Car
 STR_INFO_BUDDCOMENG_DOUBLEDECKER_DT:{BLACK}Role: {GOLD}Commuter Cab Car {}{BLACK}Gauge:{GOLD} Standard Gauge
 
+STR_NAME_NIPPONSHARYO_GALLERYCAR:Nippon Sharyo Gallery Car
+STR_INFO_NIPPONSHARYO_GALLERYCAR:{BLACK}Role: {GOLD}Commuter {}{BLACK}Gauge:{GOLD} Standard Gauge
+STR_NAME_NIPPONSHARYO_GALLERYCAR_DT:Nippon Sharyo Gallery Cab Car
+STR_INFO_NIPPONSHARYO_GALLERYCAR_DT:{BLACK}Role: {GOLD}Commuter Cab Car {}{BLACK}Gauge:{GOLD} Standard Gauge
+
 STR_NAME_COMENG_C1:Comeng-Mitsui C1
 STR_INFO_COMENG_C1:{BLACK}Role: {GOLD}Commuter {}{BLACK}Gauge:{GOLD} Standard Gauge {}To think what could have been...
 
