@@ -5930,6 +5930,24 @@ spriteset(spriteset_HeavyweightCar_EOTD,   "gfx/HeavyweightCar_EOTD.png") {templ
 spriteset(spriteset_HeavyweightCar_EOTD_r,   "gfx/HeavyweightCar_EOTD.png") {template_8_r(7, 39)}
 spriteset(spriteset_HeavyweightCar_EOTD_Alt,   "gfx/HeavyweightCar_EOTD.png") {template_8(187, 39)}
 
+//ID
+const HeavyweightCar_ID = 10450;
+//introduction_date
+const HeavyweightCar_IntroDate = date(1893, 1, 1);
+//speed
+const HeavyweightCar_Speed = 110;
+//cost_factor
+const HeavyweightCar_CostFactor = 46;
+//running_cost_factor
+const HeavyweightCar_RunningCostFactor = 19;
+//Cargo Capacity
+const HeavyweightCar_CargoCapacity = 62;
+//weight
+const HeavyweightCar_Weight = 65;
+const HeavyweightCar_Mail = 55;
+//length
+const HeavyweightCar_Length = 8;
+
 //HeavyweightCar_Liv0
 spriteset(spriteset_HeavyweightCar_Liv0_Purchase,   "gfx/HeavyweightCar_Liv0.png") {template_purchase_8(7, 21)}
 spriteset(spriteset_HeavyweightCar_Liv0,   "gfx/HeavyweightCar_Liv0.png") {template_8_repeat(7, 39)}
@@ -5944,7 +5962,7 @@ switch (FEAT_TRAINS, SELF, switch_HeavyweightCar_Liv0_SpriteStack1, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: switch_HeavyweightCar_Liv0_dinerposition;
+    0: spriteset_HeavyweightCar_Liv0;
     1: spriteset_HeavyweightCar_EOTD;
 }
 
@@ -5957,7 +5975,7 @@ switch (FEAT_TRAINS, SELF, switch_HeavyweightCar_Liv0_SpriteStack2, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: switch_HeavyweightCar_Liv0_dinerposition;
+    0: spriteset_HeavyweightCar_Liv0;
     1: spriteset_HeavyweightCar_EOTD_r;
 }
 
@@ -5971,201 +5989,700 @@ switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Liv0_position, vehicle_is_flippe
  1: switch_HeavyweightCar_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_HeavyweightCar_Liv0, 10920) {
+const HeavyweightCar_Liv0_ID = (HeavyweightCar_ID + Liv0_ID);
+
+item (FEAT_TRAINS, Item_HeavyweightCar_Liv0, HeavyweightCar_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_HEAVYWEIGHTCAR);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              HeavyweightCar_IntroDate;		
+		length:                         HeavyweightCar_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							HeavyweightCar_Speed mph;
+		cost_factor:					HeavyweightCar_CostFactor;
+		running_cost_factor:			HeavyweightCar_RunningCostFactor;
+		cargo_capacity: 				(HeavyweightCar_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							HeavyweightCar_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    115;
-        running_cost_factor:            2;
-        loading_speed:                    10;
-
-//        variant_group: Item_HeavyweightCar_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_HEAVYWEIGHTCAR);
-        introduction_date:                date(1893, 1, 1);
-
-        speed:                            100 mph;
-        weight:                            65 ton;
-        cargo_capacity:                    90/param_capacity_mod;
-    }
+//        variant_group: 					Item_HeavyweightCar_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_HeavyweightCar_Liv0_position;
-    purchase:                            spriteset_HeavyweightCar_Liv0_Purchase;
-    additional_text: string(STR_INFO_HEAVYWEIGHTCAR);
+    default:                            switch_HeavyweightCar_Liv0_position;
+    purchase:                           spriteset_HeavyweightCar_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_HEAVYWEIGHTCAR);
+	cargo_capacity: 					(HeavyweightCar_CargoCapacity / param_capacity_mod);
 }
 }
 
-//Observation_HeavyweightCar_Liv0
-spriteset(spriteset_Observation_HeavyweightCar_Liv0_Purchase,   "gfx/HeavyweightCar_Liv0.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Observation_HeavyweightCar_Liv0,   "gfx/HeavyweightCar_Liv0.png") {template_8(187, 39)}
+//HeavyweightCar_Observation_Liv0
+spriteset(spriteset_HeavyweightCar_Observation_Liv0_Purchase,   "gfx/HeavyweightCar_Liv0.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_HeavyweightCar_Observation_Liv0,   "gfx/HeavyweightCar_Liv0.png") {template_8(187, 39)}
 
-switch (FEAT_TRAINS, SELF, switch_Observation_HeavyweightCar_Liv0_SpriteStack1, [
+switch (FEAT_TRAINS, SELF, switch_HeavyweightCar_Observation_Liv0_SpriteStack1, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Observation_HeavyweightCar_Liv0;
+    0: spriteset_HeavyweightCar_Observation_Liv0;
     1: spriteset_HeavyweightCar_EOTD_Alt;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Observation_HeavyweightCar_Liv0_rearcheck1, position_in_consist_from_end){
-    0 : switch_Observation_HeavyweightCar_Liv0_SpriteStack1;
-    return spriteset_Observation_HeavyweightCar_Liv0;
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Observation_Liv0_rearcheck1, position_in_consist_from_end){
+    0 : switch_HeavyweightCar_Observation_Liv0_SpriteStack1;
+    return spriteset_HeavyweightCar_Observation_Liv0;
 }
 
-switch (FEAT_TRAINS, SELF, switch_Observation_HeavyweightCar_Liv0_SpriteStack2, [
+switch (FEAT_TRAINS, SELF, switch_HeavyweightCar_Observation_Liv0_SpriteStack2, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Observation_HeavyweightCar_Liv0;
+    0: spriteset_HeavyweightCar_Observation_Liv0;
     1: spriteset_HeavyweightCar_EOTD_r;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Observation_HeavyweightCar_Liv0_rearcheck2, position_in_consist_from_end){
-    0 : switch_Observation_HeavyweightCar_Liv0_SpriteStack2;
-    return spriteset_Observation_HeavyweightCar_Liv0;
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Observation_Liv0_rearcheck2, position_in_consist_from_end){
+    0 : switch_HeavyweightCar_Observation_Liv0_SpriteStack2;
+    return spriteset_HeavyweightCar_Observation_Liv0;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Observation_HeavyweightCar_Liv0_position, vehicle_is_flipped) {
- 0: switch_Observation_HeavyweightCar_Liv0_rearcheck1;
- 1: switch_Observation_HeavyweightCar_Liv0_rearcheck2;
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Observation_Liv0_position, vehicle_is_flipped) {
+ 0: switch_HeavyweightCar_Observation_Liv0_rearcheck1;
+ 1: switch_HeavyweightCar_Observation_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_Observation_HeavyweightCar_Liv0, 10930) {
+const HeavyweightCar_Observation_Liv0_ID = (HeavyweightCar_Liv0_ID + 50);
+
+item (FEAT_TRAINS, Item_HeavyweightCar_Observation_Liv0, HeavyweightCar_Observation_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_HEAVYWEIGHTCAR_OBSERVATION);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              HeavyweightCar_IntroDate;		
+		length:                         HeavyweightCar_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							HeavyweightCar_Speed mph;
+		cost_factor:					HeavyweightCar_CostFactor;
+		running_cost_factor:			HeavyweightCar_RunningCostFactor;
+		cargo_capacity: 				(HeavyweightCar_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							HeavyweightCar_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    115;
-        running_cost_factor:            2;
-        loading_speed:                    10;
-
-//        variant_group: Item_Observation_HeavyweightCar_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_OBSERVATION_HEAVYWEIGHTCAR);
-        introduction_date:                date(1893, 1, 1);
-
-        speed:                            100 mph;
-        weight:                            65 ton;
-        cargo_capacity:                    90/param_capacity_mod;
-    }
+//        variant_group: 					Item_HeavyweightCar_Observation_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_Observation_HeavyweightCar_Liv0_position;
-    purchase:                            spriteset_Observation_HeavyweightCar_Liv0_Purchase;
-    additional_text: string(STR_INFO_HEAVYWEIGHTCAR);
+    default:                            switch_HeavyweightCar_Observation_Liv0_position;
+    purchase:                           spriteset_HeavyweightCar_Observation_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_HEAVYWEIGHTCAR);
+	cargo_capacity: 					(HeavyweightCar_CargoCapacity / param_capacity_mod);
 }
 }
 
-//Mail_HeavyweightCar_Liv0
-spriteset(spriteset_Mail_HeavyweightCar_Liv0_Purchase,   "gfx/HeavyweightCar_Liv0.png") {template_purchase_8(367, 21)}
-spriteset(spriteset_Mail_HeavyweightCar_Liv0,   "gfx/HeavyweightCar_Liv0.png") {template_8_repeat(367, 39)}
+//HeavyweightCar_Mail_Liv0
+spriteset(spriteset_HeavyweightCar_Mail_Liv0_Purchase,   "gfx/HeavyweightCar_Liv0.png") {template_purchase_8(367, 21)}
+spriteset(spriteset_HeavyweightCar_Mail_Liv0,   "gfx/HeavyweightCar_Liv0.png") {template_8_repeat(367, 39)}
 
-
-switch (FEAT_TRAINS, SELF, switch_Mail_HeavyweightCar_Liv0_SpriteStack1, [
+switch (FEAT_TRAINS, SELF, switch_HeavyweightCar_Mail_Liv0_SpriteStack1, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_HeavyweightCar_Liv0;
+    0: spriteset_HeavyweightCar_Mail_Liv0;
     1: spriteset_HeavyweightCar_EOTD;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_HeavyweightCar_Liv0_rearcheck1, position_in_consist_from_end){
-    0 : switch_Mail_HeavyweightCar_Liv0_SpriteStack1;
-    return spriteset_Mail_HeavyweightCar_Liv0;
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Mail_Liv0_rearcheck1, position_in_consist_from_end){
+    0 : switch_HeavyweightCar_Mail_Liv0_SpriteStack1;
+    return spriteset_HeavyweightCar_Mail_Liv0;
 }
 
-switch (FEAT_TRAINS, SELF, switch_Mail_HeavyweightCar_Liv0_SpriteStack2, [
+switch (FEAT_TRAINS, SELF, switch_HeavyweightCar_Mail_Liv0_SpriteStack2, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_HeavyweightCar_Liv0;
+    0: spriteset_HeavyweightCar_Mail_Liv0;
     1: spriteset_HeavyweightCar_EOTD_r;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_HeavyweightCar_Liv0_rearcheck2, position_in_consist_from_end){
-    0 : switch_Mail_HeavyweightCar_Liv0_SpriteStack2;
-    return spriteset_Mail_HeavyweightCar_Liv0;
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Mail_Liv0_rearcheck2, position_in_consist_from_end){
+    0 : switch_HeavyweightCar_Mail_Liv0_SpriteStack2;
+    return spriteset_HeavyweightCar_Mail_Liv0;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_HeavyweightCar_Liv0_position, vehicle_is_flipped) {
- 0: switch_Mail_HeavyweightCar_Liv0_rearcheck1;
- 1: switch_Mail_HeavyweightCar_Liv0_rearcheck2;
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Mail_Liv0_position, vehicle_is_flipped) {
+ 0: switch_HeavyweightCar_Mail_Liv0_rearcheck1;
+ 1: switch_HeavyweightCar_Mail_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_Mail_HeavyweightCar_Liv0, 10940) {
+const HeavyweightCar_Mail_Liv0_ID = (HeavyweightCar_Observation_Liv0_ID + 50);
+
+item (FEAT_TRAINS, Item_HeavyweightCar_Mail_Liv0, HeavyweightCar_Mail_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        bitmask(CC_PIECE_GOODS, CC_EXPRESS, CC_ARMOURED);
-        cargo_allow_refit:               [ MAIL, GOOD, FOOD, BEER, FRUT, FISH, VALU, GOLD, DIAM, DYES, ENSP, FERT, MILK, MNSP, FMSP];
-		cargo_disallow_refit: [PASS, TOUR, COAL, OIL_, LVST, GRAI, WOOD, IORE, STEL, PAPR, WHEA, RUBR, MAIZ, CORE, WATR, SUGR, TOYS, BATT, SWET, TOFF, COLA, CTCD, BUBL, PLST, FZDR, AORE, BDMT, BRCK, CERA, CERE, CLAY, CMNT, COPR, FICR, GLAS, GRVL, JAVA, LIME, OLSD, PETR, PLAS, POTA, RCYC, RFPR, SAND, SCMT, SGBT, SGCN, SULP, VEHI, VPTS, WDPR, WOOL, URAN, YETI, YETY];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       bitmask (CC_MAIL, CC_EXPRESS);
+		default_cargo_type:				MAIL;
+//		cargo_allow_refit:              [];    
+
+        name:                           string(STR_NAME_HEAVYWEIGHTCAR_MAIL);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              HeavyweightCar_IntroDate;		
+		length:                         HeavyweightCar_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							HeavyweightCar_Speed mph;
+		cost_factor:					HeavyweightCar_CostFactor;
+		running_cost_factor:			HeavyweightCar_RunningCostFactor;
+		cargo_capacity: 				(HeavyweightCar_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							HeavyweightCar_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    105;
-        running_cost_factor:            1;
-        loading_speed:                    10;
-
-//        variant_group: Item_Mail_HeavyweightCar_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_MAIL_HEAVYWEIGHTCAR);
-        introduction_date:                date(1893, 1, 1);
-
-        speed:                            100 mph;
-        weight:                            55 ton;
-        cargo_capacity:                    50/param_capacity_mod;
-    }
+//        variant_group: 					Item_HeavyweightCar_Mail_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_Mail_HeavyweightCar_Liv0_position;
-    purchase:                            spriteset_Mail_HeavyweightCar_Liv0_Purchase;
-    additional_text: string(STR_INFO_MAIL_HEAVYWEIGHTCAR);
+    default:                            switch_HeavyweightCar_Mail_Liv0_position;
+    purchase:                           spriteset_HeavyweightCar_Mail_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_HEAVYWEIGHTCAR_MAIL);
+	cargo_capacity: 					(HeavyweightCar_CargoCapacity / param_capacity_mod);
+}
+}
+
+//HeavyweightCar_Liv1
+spriteset(spriteset_HeavyweightCar_Liv1_Purchase,   "gfx/HeavyweightCar_Liv1.png") {template_purchase_8(7, 21)}
+spriteset(spriteset_HeavyweightCar_Liv1,   "gfx/HeavyweightCar_Liv1.png") {template_8_repeat(7, 39)}
+spriteset(spriteset_HeavyweightCar_Liv1_Diner,   "gfx/HeavyweightCar_Liv1.png") {template_8(7, 69)}
+
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Liv1_dinerposition, position_in_consist - position_in_consist_from_end) {
+ 0..1: spriteset_HeavyweightCar_Liv1_Diner;
+  spriteset_HeavyweightCar_Liv1;
+}
+
+switch (FEAT_TRAINS, SELF, switch_HeavyweightCar_Liv1_SpriteStack1, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_HeavyweightCar_Liv1;
+    1: spriteset_HeavyweightCar_EOTD;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Liv1_rearcheck1, position_in_consist_from_end){
+    0 : switch_HeavyweightCar_Liv1_SpriteStack1;
+    return switch_HeavyweightCar_Liv1_dinerposition;
+}
+
+switch (FEAT_TRAINS, SELF, switch_HeavyweightCar_Liv1_SpriteStack2, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_HeavyweightCar_Liv1;
+    1: spriteset_HeavyweightCar_EOTD_r;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Liv1_rearcheck2, position_in_consist_from_end){
+    0 : switch_HeavyweightCar_Liv1_SpriteStack2;
+    return switch_HeavyweightCar_Liv1_dinerposition;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Liv1_position, vehicle_is_flipped) {
+ 0: switch_HeavyweightCar_Liv1_rearcheck1;
+ 1: switch_HeavyweightCar_Liv1_rearcheck2;
+}
+
+const HeavyweightCar_Liv1_ID = (HeavyweightCar_ID + Liv1_ID);
+
+item (FEAT_TRAINS, Item_HeavyweightCar_Liv1, HeavyweightCar_Liv1_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_HEAVYWEIGHTCAR);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              HeavyweightCar_IntroDate;		
+		length:                         HeavyweightCar_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							HeavyweightCar_Speed mph;
+		cost_factor:					HeavyweightCar_CostFactor;
+		running_cost_factor:			HeavyweightCar_RunningCostFactor;
+		cargo_capacity: 				(HeavyweightCar_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							HeavyweightCar_Weight ton;
+
+        variant_group: 					Item_HeavyweightCar_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
+    graphics {
+    default:                            switch_HeavyweightCar_Liv1_position;
+    purchase:                           spriteset_HeavyweightCar_Liv1_Purchase;
+    additional_text: 					string(STR_INFO_HEAVYWEIGHTCAR);
+	cargo_capacity: 					(HeavyweightCar_CargoCapacity / param_capacity_mod);
+}
+}
+
+//HeavyweightCar_Observation_Liv1
+spriteset(spriteset_HeavyweightCar_Observation_Liv1_Purchase,   "gfx/HeavyweightCar_Liv1.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_HeavyweightCar_Observation_Liv1,   "gfx/HeavyweightCar_Liv1.png") {template_8(187, 39)}
+
+switch (FEAT_TRAINS, SELF, switch_HeavyweightCar_Observation_Liv1_SpriteStack1, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_HeavyweightCar_Observation_Liv1;
+    1: spriteset_HeavyweightCar_EOTD_Alt;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Observation_Liv1_rearcheck1, position_in_consist_from_end){
+    0 : switch_HeavyweightCar_Observation_Liv1_SpriteStack1;
+    return spriteset_HeavyweightCar_Observation_Liv1;
+}
+
+switch (FEAT_TRAINS, SELF, switch_HeavyweightCar_Observation_Liv1_SpriteStack2, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_HeavyweightCar_Observation_Liv1;
+    1: spriteset_HeavyweightCar_EOTD_r;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Observation_Liv1_rearcheck2, position_in_consist_from_end){
+    0 : switch_HeavyweightCar_Observation_Liv1_SpriteStack2;
+    return spriteset_HeavyweightCar_Observation_Liv1;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Observation_Liv1_position, vehicle_is_flipped) {
+ 0: switch_HeavyweightCar_Observation_Liv1_rearcheck1;
+ 1: switch_HeavyweightCar_Observation_Liv1_rearcheck2;
+}
+
+const HeavyweightCar_Observation_Liv1_ID = (HeavyweightCar_Liv1_ID + 50);
+
+item (FEAT_TRAINS, Item_HeavyweightCar_Observation_Liv1, HeavyweightCar_Observation_Liv1_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_HEAVYWEIGHTCAR_OBSERVATION);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              HeavyweightCar_IntroDate;		
+		length:                         HeavyweightCar_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							HeavyweightCar_Speed mph;
+		cost_factor:					HeavyweightCar_CostFactor;
+		running_cost_factor:			HeavyweightCar_RunningCostFactor;
+		cargo_capacity: 				(HeavyweightCar_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							HeavyweightCar_Weight ton;
+
+        variant_group: 					Item_HeavyweightCar_Observation_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
+    graphics {
+    default:                            switch_HeavyweightCar_Observation_Liv1_position;
+    purchase:                           spriteset_HeavyweightCar_Observation_Liv1_Purchase;
+    additional_text: 					string(STR_INFO_HEAVYWEIGHTCAR);
+	cargo_capacity: 					(HeavyweightCar_CargoCapacity / param_capacity_mod);
+}
+}
+
+//HeavyweightCar_Mail_Liv1
+spriteset(spriteset_HeavyweightCar_Mail_Liv1_Purchase,   "gfx/HeavyweightCar_Liv1.png") {template_purchase_8(367, 21)}
+spriteset(spriteset_HeavyweightCar_Mail_Liv1,   "gfx/HeavyweightCar_Liv1.png") {template_8_repeat(367, 39)}
+
+switch (FEAT_TRAINS, SELF, switch_HeavyweightCar_Mail_Liv1_SpriteStack1, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_HeavyweightCar_Mail_Liv1;
+    1: spriteset_HeavyweightCar_EOTD;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Mail_Liv1_rearcheck1, position_in_consist_from_end){
+    0 : switch_HeavyweightCar_Mail_Liv1_SpriteStack1;
+    return spriteset_HeavyweightCar_Mail_Liv1;
+}
+
+switch (FEAT_TRAINS, SELF, switch_HeavyweightCar_Mail_Liv1_SpriteStack2, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_HeavyweightCar_Mail_Liv1;
+    1: spriteset_HeavyweightCar_EOTD_r;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Mail_Liv1_rearcheck2, position_in_consist_from_end){
+    0 : switch_HeavyweightCar_Mail_Liv1_SpriteStack2;
+    return spriteset_HeavyweightCar_Mail_Liv1;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Mail_Liv1_position, vehicle_is_flipped) {
+ 0: switch_HeavyweightCar_Mail_Liv1_rearcheck1;
+ 1: switch_HeavyweightCar_Mail_Liv1_rearcheck2;
+}
+
+const HeavyweightCar_Mail_Liv1_ID = (HeavyweightCar_Observation_Liv1_ID + 50);
+
+item (FEAT_TRAINS, Item_HeavyweightCar_Mail_Liv1, HeavyweightCar_Mail_Liv1_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       bitmask (CC_MAIL, CC_EXPRESS);
+		default_cargo_type:				MAIL;
+//		cargo_allow_refit:              [];    
+
+        name:                           string(STR_NAME_HEAVYWEIGHTCAR_MAIL);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              HeavyweightCar_IntroDate;		
+		length:                         HeavyweightCar_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							HeavyweightCar_Speed mph;
+		cost_factor:					HeavyweightCar_CostFactor;
+		running_cost_factor:			HeavyweightCar_RunningCostFactor;
+		cargo_capacity: 				(HeavyweightCar_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							HeavyweightCar_Weight ton;
+
+        variant_group: 					Item_HeavyweightCar_Mail_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
+    graphics {
+    default:                            switch_HeavyweightCar_Mail_Liv1_position;
+    purchase:                           spriteset_HeavyweightCar_Mail_Liv1_Purchase;
+    additional_text: 					string(STR_INFO_HEAVYWEIGHTCAR_MAIL);
+	cargo_capacity: 					(HeavyweightCar_CargoCapacity / param_capacity_mod);
+}
+}
+
+//HeavyweightCar_Liv2
+spriteset(spriteset_HeavyweightCar_Liv2_Purchase,   "gfx/HeavyweightCar_Liv2.png") {template_purchase_8(7, 21)}
+spriteset(spriteset_HeavyweightCar_Liv2,   "gfx/HeavyweightCar_Liv2.png") {template_8_repeat(7, 39)}
+spriteset(spriteset_HeavyweightCar_Liv2_Diner,   "gfx/HeavyweightCar_Liv2.png") {template_8(7, 69)}
+
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Liv2_dinerposition, position_in_consist - position_in_consist_from_end) {
+ 0..1: spriteset_HeavyweightCar_Liv2_Diner;
+  spriteset_HeavyweightCar_Liv2;
+}
+
+switch (FEAT_TRAINS, SELF, switch_HeavyweightCar_Liv2_SpriteStack1, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_HeavyweightCar_Liv2;
+    1: spriteset_HeavyweightCar_EOTD;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Liv2_rearcheck1, position_in_consist_from_end){
+    0 : switch_HeavyweightCar_Liv2_SpriteStack1;
+    return switch_HeavyweightCar_Liv2_dinerposition;
+}
+
+switch (FEAT_TRAINS, SELF, switch_HeavyweightCar_Liv2_SpriteStack2, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_HeavyweightCar_Liv2;
+    1: spriteset_HeavyweightCar_EOTD_r;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Liv2_rearcheck2, position_in_consist_from_end){
+    0 : switch_HeavyweightCar_Liv2_SpriteStack2;
+    return switch_HeavyweightCar_Liv2_dinerposition;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Liv2_position, vehicle_is_flipped) {
+ 0: switch_HeavyweightCar_Liv2_rearcheck1;
+ 1: switch_HeavyweightCar_Liv2_rearcheck2;
+}
+
+const HeavyweightCar_Liv2_ID = (HeavyweightCar_ID + Liv2_ID);
+
+item (FEAT_TRAINS, Item_HeavyweightCar_Liv2, HeavyweightCar_Liv2_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_HEAVYWEIGHTCAR);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              HeavyweightCar_IntroDate;		
+		length:                         HeavyweightCar_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							HeavyweightCar_Speed mph;
+		cost_factor:					HeavyweightCar_CostFactor;
+		running_cost_factor:			HeavyweightCar_RunningCostFactor;
+		cargo_capacity: 				(HeavyweightCar_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							HeavyweightCar_Weight ton;
+
+        variant_group: 					Item_HeavyweightCar_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
+    graphics {
+    default:                            switch_HeavyweightCar_Liv2_position;
+    purchase:                           spriteset_HeavyweightCar_Liv2_Purchase;
+    additional_text: 					string(STR_INFO_HEAVYWEIGHTCAR);
+	cargo_capacity: 					(HeavyweightCar_CargoCapacity / param_capacity_mod);
+}
+}
+
+//HeavyweightCar_Observation_Liv2
+spriteset(spriteset_HeavyweightCar_Observation_Liv2_Purchase,   "gfx/HeavyweightCar_Liv2.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_HeavyweightCar_Observation_Liv2,   "gfx/HeavyweightCar_Liv2.png") {template_8(187, 39)}
+
+switch (FEAT_TRAINS, SELF, switch_HeavyweightCar_Observation_Liv2_SpriteStack1, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_HeavyweightCar_Observation_Liv2;
+    1: spriteset_HeavyweightCar_EOTD_Alt;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Observation_Liv2_rearcheck1, position_in_consist_from_end){
+    0 : switch_HeavyweightCar_Observation_Liv2_SpriteStack1;
+    return spriteset_HeavyweightCar_Observation_Liv2;
+}
+
+switch (FEAT_TRAINS, SELF, switch_HeavyweightCar_Observation_Liv2_SpriteStack2, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_HeavyweightCar_Observation_Liv2;
+    1: spriteset_HeavyweightCar_EOTD_r;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Observation_Liv2_rearcheck2, position_in_consist_from_end){
+    0 : switch_HeavyweightCar_Observation_Liv2_SpriteStack2;
+    return spriteset_HeavyweightCar_Observation_Liv2;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Observation_Liv2_position, vehicle_is_flipped) {
+ 0: switch_HeavyweightCar_Observation_Liv2_rearcheck1;
+ 1: switch_HeavyweightCar_Observation_Liv2_rearcheck2;
+}
+
+const HeavyweightCar_Observation_Liv2_ID = (HeavyweightCar_Liv2_ID + 50);
+
+item (FEAT_TRAINS, Item_HeavyweightCar_Observation_Liv2, HeavyweightCar_Observation_Liv2_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_HEAVYWEIGHTCAR_OBSERVATION);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              HeavyweightCar_IntroDate;		
+		length:                         HeavyweightCar_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							HeavyweightCar_Speed mph;
+		cost_factor:					HeavyweightCar_CostFactor;
+		running_cost_factor:			HeavyweightCar_RunningCostFactor;
+		cargo_capacity: 				(HeavyweightCar_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							HeavyweightCar_Weight ton;
+
+        variant_group: 					Item_HeavyweightCar_Observation_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
+    graphics {
+    default:                            switch_HeavyweightCar_Observation_Liv2_position;
+    purchase:                           spriteset_HeavyweightCar_Observation_Liv2_Purchase;
+    additional_text: 					string(STR_INFO_HEAVYWEIGHTCAR);
+	cargo_capacity: 					(HeavyweightCar_CargoCapacity / param_capacity_mod);
+}
+}
+
+//HeavyweightCar_Mail_Liv2
+spriteset(spriteset_HeavyweightCar_Mail_Liv2_Purchase,   "gfx/HeavyweightCar_Liv2.png") {template_purchase_8(367, 21)}
+spriteset(spriteset_HeavyweightCar_Mail_Liv2,   "gfx/HeavyweightCar_Liv2.png") {template_8_repeat(367, 39)}
+
+switch (FEAT_TRAINS, SELF, switch_HeavyweightCar_Mail_Liv2_SpriteStack1, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_HeavyweightCar_Mail_Liv2;
+    1: spriteset_HeavyweightCar_EOTD;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Mail_Liv2_rearcheck1, position_in_consist_from_end){
+    0 : switch_HeavyweightCar_Mail_Liv2_SpriteStack1;
+    return spriteset_HeavyweightCar_Mail_Liv2;
+}
+
+switch (FEAT_TRAINS, SELF, switch_HeavyweightCar_Mail_Liv2_SpriteStack2, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_HeavyweightCar_Mail_Liv2;
+    1: spriteset_HeavyweightCar_EOTD_r;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Mail_Liv2_rearcheck2, position_in_consist_from_end){
+    0 : switch_HeavyweightCar_Mail_Liv2_SpriteStack2;
+    return spriteset_HeavyweightCar_Mail_Liv2;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HeavyweightCar_Mail_Liv2_position, vehicle_is_flipped) {
+ 0: switch_HeavyweightCar_Mail_Liv2_rearcheck1;
+ 1: switch_HeavyweightCar_Mail_Liv2_rearcheck2;
+}
+
+const HeavyweightCar_Mail_Liv2_ID = (HeavyweightCar_Observation_Liv2_ID + 50);
+
+item (FEAT_TRAINS, Item_HeavyweightCar_Mail_Liv2, HeavyweightCar_Mail_Liv2_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       bitmask (CC_MAIL, CC_EXPRESS);
+		default_cargo_type:				MAIL;
+//		cargo_allow_refit:              [];    
+
+        name:                           string(STR_NAME_HEAVYWEIGHTCAR_MAIL);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              HeavyweightCar_IntroDate;		
+		length:                         HeavyweightCar_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							HeavyweightCar_Speed mph;
+		cost_factor:					HeavyweightCar_CostFactor;
+		running_cost_factor:			HeavyweightCar_RunningCostFactor;
+		cargo_capacity: 				(HeavyweightCar_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							HeavyweightCar_Weight ton;
+
+        variant_group: 					Item_HeavyweightCar_Mail_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
+    graphics {
+    default:                            switch_HeavyweightCar_Mail_Liv2_position;
+    purchase:                           spriteset_HeavyweightCar_Mail_Liv2_Purchase;
+    additional_text: 					string(STR_INFO_HEAVYWEIGHTCAR_MAIL);
+	cargo_capacity: 					(HeavyweightCar_CargoCapacity / param_capacity_mod);
 }
 }
 
@@ -10695,1292 +11212,5 @@ item (FEAT_TRAINS, Item_MK_CaliforniaCar_DT_Liv1, MK_CaliforniaCar_DT_Liv1_ID) {
     purchase:                           spriteset_MK_CaliforniaCar_DT_Liv1_Purchase;
     additional_text: 					string(STR_INFO_MK_CALIFORNIACAR_DT);
 	cargo_capacity: 					(MK_CaliforniaCar_CargoCapacity / param_capacity_mod);
-}
-}
-
-
-spriteset(spriteset_5_Old_EOTD,   "gfx/5_Old_EOTD.png") {template_5(7, 39)}
-spriteset(spriteset_5_Old_EOTD_r,   "gfx/5_Old_EOTD.png") {template_5(7, 69)}
-
-spriteset(spriteset_6_Old_EOTD,   "gfx/6_Old_EOTD.png") {template_6(7, 39)}
-spriteset(spriteset_6_Old_EOTD_r,   "gfx/6_Old_EOTD.png") {template_6(7, 69)}
-
-spriteset(spriteset_8_Modern_EOTD,   "gfx/Gen5_Boxcar_EOTD.png") {template_8(7, 39)}
-spriteset(spriteset_8_Modern_EOTD_r,   "gfx/Gen5_Boxcar_EOTD.png") {template_8_r(7, 39)}
-
-//Gen2_Boxcar_Base
-spriteset(spriteset_Gen2_Boxcar_Purchase,   "gfx/Gen2_Boxcar_Base0.png") {template_purchase_5(7, 21)}
-
-spriteset(spriteset_Gen2_Boxcar_Base0,   "gfx/Gen2_Boxcar_Base0.png") {template_5_repeat(7, 39)}
-spriteset(spriteset_Gen2_Boxcar_Base1,   "gfx/Gen2_Boxcar_Base1.png") {template_5_repeat(7, 39)}
-
- random_switch(FEAT_TRAINS, SELF, switch_Gen2_Boxcar_Random){
-    1 : spriteset_Gen2_Boxcar_Base0;
-	1 : spriteset_Gen2_Boxcar_Base1;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen2_Boxcar_SpriteStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen2_Boxcar_Random;
-    1: spriteset_5_Old_EOTD;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen2_Boxcar_rearcheck1, position_in_consist_from_end){
-    0 : switch_Gen2_Boxcar_SpriteStack1;
-    return switch_Gen2_Boxcar_Random;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen2_Boxcar_SpriteStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen2_Boxcar_Random;
-    1: spriteset_5_Old_EOTD_r;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen2_Boxcar_rearcheck2, position_in_consist_from_end){
-    0 : switch_Gen2_Boxcar_SpriteStack2;
-    return switch_Gen2_Boxcar_Random;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen2_Boxcar_position, vehicle_is_flipped) {
- 0: switch_Gen2_Boxcar_rearcheck1;
- 1: switch_Gen2_Boxcar_rearcheck2;
-}
-
-
-item (FEAT_TRAINS, Item_Gen2_Boxcar_Base, 20010) {
-    property {
-        climates_available:             ALL_CLIMATES;
-        refittable_cargo_classes:		bitmask( CC_MAIL, CC_PIECE_GOODS, CC_COVERED_BULK, CC_POWDER_BULK, CC_LIQUID_BULK, CC_GAS_BULK, CC_EXPRESS, CC_ARMOURED );
-		non_refittable_cargo_classes:		bitmask(CC_PASSENGERS, CC_HAZARDOUS);
-		default_cargo_type:				GOOD;
-		cargo_disallow_refit:			[TOUR, LVST];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_CARGO;
-        power:                            0 hp;
-        dual_headed:                    0;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
-
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            5;
-        cost_factor:                    80;
-        running_cost_factor:            1;
-        loading_speed:                    5;
-
-//        variant_group: Item_Gen2_Boxcar_Base;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_GEN2_BOXCAR);
-        introduction_date:                date(1870, 1, 1);
-
-        speed:                            45 mph;
-        weight:                            14 ton;
-        cargo_capacity:                    45/param_freight_capacity_mod; //Callback!!!
-    }
-    graphics {
-    default:                             switch_Gen2_Boxcar_position;
-    purchase:                            spriteset_Gen2_Boxcar_Purchase;
-    additional_text: string(STR_INFO_GEN2_BOXCAR);
-	cargo_capacity:                   return 45/param_freight_capacity_mod;
-}
-}
-
-//Gen3_Boxcar_Base
-spriteset(spriteset_Gen3_Boxcar_Purchase,   "gfx/Gen3_Boxcar_Base0.png") {template_purchase_6(7, 21)}
-
-spriteset(spriteset_Gen3_Boxcar_Base0,   "gfx/Gen3_Boxcar_Base0.png") {template_6_repeat(7, 39)}
-spriteset(spriteset_Gen3_Boxcar_Base1,   "gfx/Gen3_Boxcar_Base1.png") {template_6_repeat(7, 39)}
-spriteset(spriteset_Gen3_Boxcar_Base2,   "gfx/Gen3_Boxcar_Base2.png") {template_6_repeat(7, 39)}
-spriteset(spriteset_Gen3_Boxcar_Base3,   "gfx/Gen3_Boxcar_Base3.png") {template_6_repeat(7, 39)}
-
- random_switch(FEAT_TRAINS, SELF, switch_Gen3_Boxcar_Random){
-    1 : spriteset_Gen3_Boxcar_Base0;
-	1 : spriteset_Gen3_Boxcar_Base1;
-	1 : spriteset_Gen3_Boxcar_Base2;
-	1 : spriteset_Gen3_Boxcar_Base3;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen3_Boxcar_SpriteStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen3_Boxcar_Random;
-    1: spriteset_6_Old_EOTD;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen3_Boxcar_rearcheck1, position_in_consist_from_end){
-    0 : switch_Gen3_Boxcar_SpriteStack1;
-    return switch_Gen3_Boxcar_Random;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen3_Boxcar_SpriteStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen3_Boxcar_Random;
-    1: spriteset_6_Old_EOTD_r;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen3_Boxcar_rearcheck2, position_in_consist_from_end){
-    0 : switch_Gen3_Boxcar_SpriteStack2;
-    return switch_Gen3_Boxcar_Random;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen3_Boxcar_position, vehicle_is_flipped) {
- 0: switch_Gen3_Boxcar_rearcheck1;
- 1: switch_Gen3_Boxcar_rearcheck2;
-}
-
-
-item (FEAT_TRAINS, Item_Gen3_Boxcar_Base, 20030) {
-    property {
-        climates_available:             ALL_CLIMATES;
-        refittable_cargo_classes:		bitmask( CC_MAIL, CC_PIECE_GOODS, CC_COVERED_BULK, CC_POWDER_BULK, CC_LIQUID_BULK, CC_GAS_BULK, CC_EXPRESS, CC_ARMOURED );
-		non_refittable_cargo_classes:		bitmask(CC_PASSENGERS, CC_HAZARDOUS);
-		default_cargo_type:				GOOD;
-		cargo_disallow_refit:			[TOUR, LVST];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_CARGO;
-        power:                            0 hp;
-        dual_headed:                    0;
-        default_cargo_type:                GOOD;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
-
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            6;
-        cost_factor:                    120;
-        running_cost_factor:            1;
-        loading_speed:                    5;
-
-//        variant_group: Item_Gen3_Boxcar_Base;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_GEN3_BOXCAR);
-        introduction_date:                date(1895, 1, 1);
-
-        speed:                            70 mph;
-        weight:                            16 ton;
-        cargo_capacity:                    50/param_freight_capacity_mod; //Callback!!!
-    }
-    graphics {
-    default:                             switch_Gen3_Boxcar_position;
-    purchase:                            spriteset_Gen3_Boxcar_Purchase;
-    additional_text: string(STR_INFO_GEN3_BOXCAR);
-	cargo_capacity:                   return 50/param_freight_capacity_mod;
-}
-}
-
-//Gen5_Boxcar_Base
-spriteset(spriteset_Gen5_Boxcar_Base_Purchase,   "gfx/Gen5_Boxcar_Liv0.png") {template_purchase_8(7, 21)}
-
-spriteset(spriteset_Gen5_Boxcar_Base_Standard_Liv0,   "gfx/Gen5_Boxcar_Liv0.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen5_Boxcar_Base_Waffle_Liv0,   "gfx/Gen5_Boxcar_Liv0.png") {template_8_repeat(7, 69)}
-spriteset(spriteset_Gen5_Boxcar_Base_Cross_Liv0,   "gfx/Gen5_Boxcar_Liv0.png") {template_8_repeat(7, 99)}
-
-spriteset(spriteset_Gen5_Boxcar_Base_Standard_Liv1,   "gfx/Gen5_Boxcar_Liv1.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen5_Boxcar_Base_Waffle_Liv1,   "gfx/Gen5_Boxcar_Liv1.png") {template_8_repeat(7, 69)}
-spriteset(spriteset_Gen5_Boxcar_Base_Cross_Liv1,   "gfx/Gen5_Boxcar_Liv1.png") {template_8_repeat(7, 99)}
-
-spriteset(spriteset_Gen5_Boxcar_Base_Standard_Liv2,   "gfx/Gen5_Boxcar_Liv2.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen5_Boxcar_Base_Waffle_Liv2,   "gfx/Gen5_Boxcar_Liv2.png") {template_8_repeat(7, 69)}
-spriteset(spriteset_Gen5_Boxcar_Base_Cross_Liv2,   "gfx/Gen5_Boxcar_Liv2.png") {template_8_repeat(7, 99)}
-
-spriteset(spriteset_Gen5_Boxcar_Base_Standard_Liv3,   "gfx/Gen5_Boxcar_Liv3.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen5_Boxcar_Base_Waffle_Liv3,   "gfx/Gen5_Boxcar_Liv3.png") {template_8_repeat(7, 69)}
-spriteset(spriteset_Gen5_Boxcar_Base_Cross_Liv3,   "gfx/Gen5_Boxcar_Liv3.png") {template_8_repeat(7, 99)}
-
-spriteset(spriteset_Gen5_Boxcar_Base_Standard_Liv4,   "gfx/Gen5_Boxcar_Liv4.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen5_Boxcar_Base_Waffle_Liv4,   "gfx/Gen5_Boxcar_Liv4.png") {template_8_repeat(7, 69)}
-spriteset(spriteset_Gen5_Boxcar_Base_Cross_Liv4,   "gfx/Gen5_Boxcar_Liv4.png") {template_8_repeat(7, 99)}
-
-spriteset(spriteset_Gen5_Boxcar_Base_Standard_Liv5,   "gfx/Gen5_Boxcar_Liv5.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen5_Boxcar_Base_Waffle_Liv5,   "gfx/Gen5_Boxcar_Liv5.png") {template_8_repeat(7, 69)}
-spriteset(spriteset_Gen5_Boxcar_Base_Cross_Liv5,   "gfx/Gen5_Boxcar_Liv5.png") {template_8_repeat(7, 99)}
-
-spriteset(spriteset_Gen5_Boxcar_Base_Standard_Liv6,   "gfx/Gen5_Boxcar_Liv6.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen5_Boxcar_Base_Waffle_Liv6,   "gfx/Gen5_Boxcar_Liv6.png") {template_8_repeat(7, 69)}
-spriteset(spriteset_Gen5_Boxcar_Base_Cross_Liv6,   "gfx/Gen5_Boxcar_Liv6.png") {template_8_repeat(7, 99)}
-
-spriteset(spriteset_Gen5_Boxcar_Base_Standard_Liv7,   "gfx/Gen5_Boxcar_Liv7.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen5_Boxcar_Base_Waffle_Liv7,   "gfx/Gen5_Boxcar_Liv7.png") {template_8_repeat(7, 69)}
-spriteset(spriteset_Gen5_Boxcar_Base_Cross_Liv7,   "gfx/Gen5_Boxcar_Liv7.png") {template_8_repeat(7, 99)}
-
-spriteset(spriteset_Gen5_Boxcar_Base_Standard_Liv8,   "gfx/Gen5_Boxcar_Liv8.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen5_Boxcar_Base_Waffle_Liv8,   "gfx/Gen5_Boxcar_Liv8.png") {template_8_repeat(7, 69)}
-spriteset(spriteset_Gen5_Boxcar_Base_Cross_Liv8,   "gfx/Gen5_Boxcar_Liv8.png") {template_8_repeat(7, 99)}
-
-spriteset(spriteset_Gen5_Boxcar_Base_Standard_Liv9,   "gfx/Gen5_Boxcar_Liv9.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen5_Boxcar_Base_Waffle_Liv9,   "gfx/Gen5_Boxcar_Liv9.png") {template_8_repeat(7, 69)}
-spriteset(spriteset_Gen5_Boxcar_Base_Cross_Liv9,   "gfx/Gen5_Boxcar_Liv9.png") {template_8_repeat(7, 99)}
-
-spriteset(spriteset_Gen5_Boxcar_Base_Standard_Liv10,   "gfx/Gen5_Boxcar_Liv10.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen5_Boxcar_Base_Waffle_Liv10,   "gfx/Gen5_Boxcar_Liv10.png") {template_8_repeat(7, 69)}
-spriteset(spriteset_Gen5_Boxcar_Base_Cross_Liv10,   "gfx/Gen5_Boxcar_Liv10.png") {template_8_repeat(7, 99)}
-
-spriteset(spriteset_Gen5_Boxcar_Base_Standard_Liv11,   "gfx/Gen5_Boxcar_Liv11.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen5_Boxcar_Base_Waffle_Liv11,   "gfx/Gen5_Boxcar_Liv11.png") {template_8_repeat(7, 69)}
-spriteset(spriteset_Gen5_Boxcar_Base_Cross_Liv11,   "gfx/Gen5_Boxcar_Liv11.png") {template_8_repeat(7, 99)}
-
-spriteset(spriteset_Gen5_Boxcar_Base_Standard_Liv12,   "gfx/Gen5_Boxcar_Liv12.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen5_Boxcar_Base_Waffle_Liv12,   "gfx/Gen5_Boxcar_Liv12.png") {template_8_repeat(7, 69)}
-spriteset(spriteset_Gen5_Boxcar_Base_Cross_Liv12,   "gfx/Gen5_Boxcar_Liv12.png") {template_8_repeat(7, 99)}
-
-spriteset(spriteset_Gen5_Boxcar_Base_Standard_Liv13,   "gfx/Gen5_Boxcar_Liv13.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen5_Boxcar_Base_Waffle_Liv13,   "gfx/Gen5_Boxcar_Liv13.png") {template_8_repeat(7, 69)}
-spriteset(spriteset_Gen5_Boxcar_Base_Cross_Liv13,   "gfx/Gen5_Boxcar_Liv13.png") {template_8_repeat(7, 99)}
-
-spriteset(spriteset_Gen5_Boxcar_Base_Standard_Liv14,   "gfx/Gen5_Boxcar_Liv14.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen5_Boxcar_Base_Waffle_Liv14,   "gfx/Gen5_Boxcar_Liv14.png") {template_8_repeat(7, 69)}
-spriteset(spriteset_Gen5_Boxcar_Base_Cross_Liv14,   "gfx/Gen5_Boxcar_Liv14.png") {template_8_repeat(7, 99)}
-
- random_switch(FEAT_TRAINS, SELF, switch_Gen5_Boxcar_Base_Random){
-    1 : spriteset_Gen5_Boxcar_Base_Standard_Liv0;
-    1 : spriteset_Gen5_Boxcar_Base_Waffle_Liv0;
-	1 : spriteset_Gen5_Boxcar_Base_Cross_Liv0;
-	1 : spriteset_Gen5_Boxcar_Base_Standard_Liv1;
-    1 : spriteset_Gen5_Boxcar_Base_Waffle_Liv1;
-	1 : spriteset_Gen5_Boxcar_Base_Cross_Liv1;
-	1 : spriteset_Gen5_Boxcar_Base_Standard_Liv2;
-    1 : spriteset_Gen5_Boxcar_Base_Waffle_Liv2;
-	1 : spriteset_Gen5_Boxcar_Base_Cross_Liv2;
-	1 : spriteset_Gen5_Boxcar_Base_Standard_Liv3;
-    1 : spriteset_Gen5_Boxcar_Base_Waffle_Liv3;
-	1 : spriteset_Gen5_Boxcar_Base_Cross_Liv3;
-	1 : spriteset_Gen5_Boxcar_Base_Standard_Liv4;
-    1 : spriteset_Gen5_Boxcar_Base_Waffle_Liv4;
-	1 : spriteset_Gen5_Boxcar_Base_Cross_Liv4;
-	1 : spriteset_Gen5_Boxcar_Base_Standard_Liv5;
-    1 : spriteset_Gen5_Boxcar_Base_Waffle_Liv5;
-	1 : spriteset_Gen5_Boxcar_Base_Cross_Liv5;
-	1 : spriteset_Gen5_Boxcar_Base_Standard_Liv6;
-    1 : spriteset_Gen5_Boxcar_Base_Waffle_Liv6;
-	1 : spriteset_Gen5_Boxcar_Base_Cross_Liv6;
-	1 : spriteset_Gen5_Boxcar_Base_Standard_Liv7;
-    1 : spriteset_Gen5_Boxcar_Base_Waffle_Liv7;
-	1 : spriteset_Gen5_Boxcar_Base_Cross_Liv7;
-	1 : spriteset_Gen5_Boxcar_Base_Standard_Liv8;
-    1 : spriteset_Gen5_Boxcar_Base_Waffle_Liv8;
-	1 : spriteset_Gen5_Boxcar_Base_Cross_Liv8;
-	1 : spriteset_Gen5_Boxcar_Base_Standard_Liv9;
-    1 : spriteset_Gen5_Boxcar_Base_Waffle_Liv9;
-	1 : spriteset_Gen5_Boxcar_Base_Cross_Liv9;
-	1 : spriteset_Gen5_Boxcar_Base_Standard_Liv10;
-    1 : spriteset_Gen5_Boxcar_Base_Waffle_Liv10;
-	1 : spriteset_Gen5_Boxcar_Base_Cross_Liv10;
-	1 : spriteset_Gen5_Boxcar_Base_Standard_Liv11;
-    1 : spriteset_Gen5_Boxcar_Base_Waffle_Liv11;
-	1 : spriteset_Gen5_Boxcar_Base_Cross_Liv11;
-	1 : spriteset_Gen5_Boxcar_Base_Standard_Liv12;
-    1 : spriteset_Gen5_Boxcar_Base_Waffle_Liv12;
-	1 : spriteset_Gen5_Boxcar_Base_Cross_Liv12;
-	1 : spriteset_Gen5_Boxcar_Base_Standard_Liv13;
-    1 : spriteset_Gen5_Boxcar_Base_Waffle_Liv13;
-	1 : spriteset_Gen5_Boxcar_Base_Cross_Liv13;
-	1 : spriteset_Gen5_Boxcar_Base_Standard_Liv14;
-    1 : spriteset_Gen5_Boxcar_Base_Waffle_Liv14;
-	1 : spriteset_Gen5_Boxcar_Base_Cross_Liv14;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen5_Boxcar_Base_SpriteStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen5_Boxcar_Base_Random;
-    1: spriteset_8_Modern_EOTD;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen5_Boxcar_Base_rearcheck1, position_in_consist_from_end){
-    0 : switch_Gen5_Boxcar_Base_SpriteStack1;
-    return switch_Gen5_Boxcar_Base_Random;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen5_Boxcar_Base_SpriteStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen5_Boxcar_Base_Random;
-    1: spriteset_8_Modern_EOTD_r;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen5_Boxcar_Base_rearcheck2, position_in_consist_from_end){
-    0 : switch_Gen5_Boxcar_Base_SpriteStack2;
-    return switch_Gen5_Boxcar_Base_Random;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen5_Boxcar_Base_position, vehicle_is_flipped) {
- 0: switch_Gen5_Boxcar_Base_rearcheck1;
- 1: switch_Gen5_Boxcar_Base_rearcheck2;
-}
-
-
-item (FEAT_TRAINS, Item_Gen5_Boxcar_Base, 20040) {
-    property {
-        climates_available:             ALL_CLIMATES;
-        refittable_cargo_classes:		bitmask( CC_MAIL, CC_PIECE_GOODS, CC_COVERED_BULK, CC_POWDER_BULK, CC_LIQUID_BULK, CC_GAS_BULK, CC_EXPRESS, CC_ARMOURED );
-		non_refittable_cargo_classes:		bitmask(CC_PASSENGERS, CC_HAZARDOUS);
-		default_cargo_type:				GOOD;
-		cargo_disallow_refit:			[TOUR, LVST];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_CARGO;
-        power:                            0 hp;
-        dual_headed:                    0;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
-
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    160;
-        running_cost_factor:            1;
-        loading_speed:                    5;
-
-//        variant_group: Item_Gen5_Boxcar_Base;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_GEN5_BOXCAR);
-        introduction_date:                date(1955, 1, 1);
-
-        speed:                            80 mph;
-        weight:                            21 ton;
-        cargo_capacity:                    80/param_freight_capacity_mod; //Callback!!!
-    }
-    graphics {
-    default:                             switch_Gen5_Boxcar_Base_position;
-    purchase:                            spriteset_Gen5_Boxcar_Base_Purchase;
-    additional_text: string(STR_INFO_GEN5_BOXCAR);
-	cargo_capacity:                   return 80/param_freight_capacity_mod;
-}
-}
-
-
-// CHIKI loads, separate later
-spriteset(spriteset_Flatbed_8_blank, "gfx/blank.png") {template_8_repeat(7, 39)}
-
-//8A
-spriteset(spriteset_Flatbed_8_tarp_a, "gfx/Flatbed_8A.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Flatbed_8_tarp_b, "gfx/Flatbed_8A.png") {template_8_repeat(96, 39)}
-spriteset(spriteset_Flatbed_8_tarp_c, "gfx/Flatbed_8A.png") {template_8_repeat(7, 69)}
-spriteset(spriteset_Flatbed_8_planks_half, "gfx/Flatbed_8A.png") {template_8_repeat(7, 99)}
-spriteset(spriteset_Flatbed_8_planks_full, "gfx/Flatbed_8A.png") {template_8_repeat(96, 99)}
-spriteset(spriteset_Flatbed_8_rods_half, "gfx/Flatbed_8A.png") {template_8_repeat(7, 129)}
-spriteset(spriteset_Flatbed_8_rods_full, "gfx/Flatbed_8A.png") {template_8_repeat(96, 129)}
-spriteset(spriteset_Flatbed_8_beams_half, "gfx/Flatbed_8A.png") {template_8_repeat(187, 39)}
-spriteset(spriteset_Flatbed_8_beams_full, "gfx/Flatbed_8A.png") {template_8_repeat(276, 39)}
-spriteset(spriteset_Flatbed_8_pipes_half, "gfx/Flatbed_8A.png") {template_8_repeat(187, 69)}
-spriteset(spriteset_Flatbed_8_pipes_full, "gfx/Flatbed_8A.png") {template_8_repeat(276, 69)}
-spriteset(spriteset_Flatbed_8_slabs_half, "gfx/Flatbed_8A.png") {template_8_repeat(187, 99)}
-spriteset(spriteset_Flatbed_8_slabs_full, "gfx/Flatbed_8A.png") {template_8_repeat(276, 99)}
-spriteset(spriteset_Flatbed_8_coils_half, "gfx/Flatbed_8A.png") {template_8_repeat(187, 129)}
-spriteset(spriteset_Flatbed_8_coils_full, "gfx/Flatbed_8A.png") {template_8_repeat(276, 129)}
-spriteset(spriteset_Flatbed_8_fmsp, "gfx/Flatbed_8A.png") {template_8(367, 39)}
-spriteset(spriteset_Flatbed_8_ensp, "gfx/Flatbed_8A.png") {template_8(367, 69)}
-spriteset(spriteset_Flatbed_8_cars_a, "gfx/Flatbed_8A.png") {template_8(547, 39)}
-spriteset(spriteset_Flatbed_8_cars_b, "gfx/Flatbed_8A.png") {template_8(547, 69)}
-spriteset(spriteset_Flatbed_8_cars_c, "gfx/Flatbed_8A.png") {template_8(547, 99)}
-spriteset(spriteset_Flatbed_8_cars_d, "gfx/Flatbed_8A.png") {template_8(547, 129)}
-
-//8A
-spriteset(spriteset_Flatbed_8_logs_half, "gfx/Flatbed_8b.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Flatbed_8_logs_full, "gfx/Flatbed_8b.png") {template_8_repeat(96, 39)}
-
-spriteset(spriteset_Flatbed_8_wires_half, "gfx/Flatbed_8b.png") {template_8_repeat(7, 69)}
-spriteset(spriteset_Flatbed_8_wires_full, "gfx/Flatbed_8b.png") {template_8_repeat(96, 69)}
-
-spriteset(spriteset_Flatbed_8_pipes_alt_half, "gfx/Flatbed_8b.png") {template_8_repeat(7, 99)}
-spriteset(spriteset_Flatbed_8_pipes_alt_full, "gfx/Flatbed_8b.png") {template_8_repeat(96, 99)}
-
-
-//loads spritegroups
-
-spritegroup spritegroup_Flatbed_8_tarp_a {
-    loading: [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_tarp_a];
-    loaded:  [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_tarp_a];
-}
-
-spritegroup spritegroup_Flatbed_8_tarp_b {
-    loading: [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_tarp_b];
-    loaded:  [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_tarp_b];
-}
-
-spritegroup spritegroup_Flatbed_8_tarp_c {
-    loading: [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_tarp_c];
-    loaded:  [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_tarp_c];
-}
-
-spritegroup spritegroup_Flatbed_8_fmsp {
-    loading: [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_fmsp];
-    loaded:  [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_fmsp];
-}
-
-spritegroup spritegroup_Flatbed_8_ensp {
-    loading: [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_ensp];
-    loaded:  [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_ensp];
-}
-
-spritegroup spritegroup_Flatbed_8_cars_a {
-    loading: [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_cars_a];
-    loaded:  [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_cars_a];
-}
-
-spritegroup spritegroup_Flatbed_8_cars_b {
-    loading: [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_cars_b];
-    loaded:  [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_cars_b];
-}
-
-spritegroup spritegroup_Flatbed_8_cars_c {
-    loading: [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_cars_c];
-    loaded:  [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_cars_c];
-}
-
-spritegroup spritegroup_Flatbed_8_cars_d {
-    loading: [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_cars_d];
-    loaded:  [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_cars_d];
-}
-
-spritegroup spritegroup_Flatbed_8_planks {
-    loading: [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_planks_half, spriteset_Flatbed_8_planks_full];
-    loaded:  [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_planks_half, spriteset_Flatbed_8_planks_full];
-}
-
-spritegroup spritegroup_Flatbed_8_rods {
-    loading: [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_rods_half, spriteset_Flatbed_8_rods_full];
-    loaded:  [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_rods_half, spriteset_Flatbed_8_rods_full];
-}
-
-spritegroup spritegroup_Flatbed_8_beams {
-    loading: [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_beams_half, spriteset_Flatbed_8_beams_full];
-    loaded:  [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_beams_half, spriteset_Flatbed_8_beams_full];
-}
-
-spritegroup spritegroup_Flatbed_8_pipes {
-    loading: [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_pipes_half, spriteset_Flatbed_8_pipes_full];
-    loaded:  [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_pipes_half, spriteset_Flatbed_8_pipes_full];
-}
-
-spritegroup spritegroup_Flatbed_8_slabs {
-    loading: [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_slabs_half, spriteset_Flatbed_8_slabs_full];
-    loaded:  [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_slabs_half, spriteset_Flatbed_8_slabs_full];
-}
-
-spritegroup spritegroup_Flatbed_8_coils {
-    loading: [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_coils_half, spriteset_Flatbed_8_coils_full];
-    loaded:  [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_coils_half, spriteset_Flatbed_8_coils_full];
-}
-
-spritegroup spritegroup_Flatbed_8_logs {
-    loading: [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_logs_half, spriteset_Flatbed_8_logs_full];
-    loaded:  [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_logs_half, spriteset_Flatbed_8_logs_full];
-}
-
-spritegroup spritegroup_Flatbed_8_wires {
-    loading: [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_wires_half, spriteset_Flatbed_8_wires_full];
-    loaded:  [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_wires_half, spriteset_Flatbed_8_wires_full];
-}
-
-spritegroup spritegroup_Flatbed_8_pipes_alt {
-    loading: [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_pipes_alt_half, spriteset_Flatbed_8_pipes_alt_full];
-    loaded:  [spriteset_Flatbed_8_blank, spriteset_Flatbed_8_pipes_alt_half, spriteset_Flatbed_8_pipes_alt_full];
-}
-
-//Flated_8 Recolours
-switch (FEAT_TRAINS, SELF, switch_Flatbed_8_rods_recolour_load, STORE_TEMP(switch_generic_recolour(), 0x100)) {
-    return spritegroup_Flatbed_8_rods;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Flatbed_8_beams_recolour_load, STORE_TEMP(switch_generic_recolour(), 0x100)) {
-    return spritegroup_Flatbed_8_beams;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Flatbed_8_pipes_recolour_load, STORE_TEMP(switch_generic_recolour(), 0x100)) {
-    return spritegroup_Flatbed_8_pipes;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Flatbed_8_slabs_recolour_load, STORE_TEMP(switch_generic_recolour(), 0x100)) {
-    return spritegroup_Flatbed_8_slabs;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Flatbed_8_coils_recolour_load, STORE_TEMP(switch_generic_recolour(), 0x100)) {
-    return spritegroup_Flatbed_8_coils;
-}
-
-//random cargos
-
-random_switch (FEAT_TRAINS, SELF, random_Flatbed_8_tarp) {
-	1: spritegroup_Flatbed_8_tarp_a;
-	1: spritegroup_Flatbed_8_tarp_b;
-	1: spritegroup_Flatbed_8_tarp_c;
-}
-
-
-random_switch (FEAT_TRAINS, SELF, random_Flatbed_8_metal) {
-	3: switch_Flatbed_8_coils_recolour_load;
-	1: switch_Flatbed_8_rods_recolour_load;
-	1: switch_Flatbed_8_slabs_recolour_load;
-}
-
-random_switch (FEAT_TRAINS, SELF, random_Flatbed_8_metal_ferrous) {
-	3: switch_Flatbed_8_coils_recolour_load;
-	1: switch_Flatbed_8_rods_recolour_load;
-	1: switch_Flatbed_8_slabs_recolour_load;
-	1: spritegroup_Flatbed_8_pipes_alt;
-}
-
-random_switch (FEAT_TRAINS, SELF, random_Flatbed_8_metal_prod) {
-	3: switch_Flatbed_8_rods_recolour_load;
-	1: switch_Flatbed_8_pipes_recolour_load; 
-	2: switch_Flatbed_8_slabs_recolour_load;
-	1: spritegroup_Flatbed_8_pipes_alt;
-}
-
-random_switch (FEAT_TRAINS, SELF, random_Flatbed_8_bdmt) {
-	3: switch_Flatbed_8_beams_recolour_load;
-	1: switch_Flatbed_8_pipes_recolour_load;
-	1: switch_Flatbed_8_slabs_recolour_load;
-	2: random_Flatbed_8_tarp;
-	1: spritegroup_Flatbed_8_pipes_alt;
-}
-
-random_switch (FEAT_TRAINS, SELF, random_Flatbed_8_pipe) {
-	1: switch_Flatbed_8_pipes_recolour_load;
-	1: spritegroup_Flatbed_8_pipes_alt;
-}
-
-
-random_switch (FEAT_TRAINS, SELF, random_Flatbed_8_wdpr) {
-	3: switch_Flatbed_8_rods_recolour_load;
-	1: switch_Flatbed_8_beams_recolour_load;
-	1: switch_Flatbed_8_slabs_recolour_load;
-	2: random_Flatbed_8_tarp;
-}
-
-random_switch (FEAT_TRAINS, SELF, random_Flatbed_8_ensp) {
-	2: spritegroup_Flatbed_8_ensp;
-	1: spritegroup_Flatbed_8_ensp;
-	2: random_Flatbed_8_tarp;
-}
-
-random_switch (FEAT_TRAINS, SELF, random_Flatbed_8_fmsp) {
-	2: spritegroup_Flatbed_8_fmsp;
-	1: spritegroup_Flatbed_8_fmsp;
-	2: random_Flatbed_8_tarp;
-}
-
-random_switch (FEAT_TRAINS, SELF, random_Flatbed_8_cars) {
-	1: spritegroup_Flatbed_8_cars_a;
-	1: spritegroup_Flatbed_8_cars_b;
-	1: spritegroup_Flatbed_8_cars_c;
-	1: spritegroup_Flatbed_8_cars_d;
-}
-
-//main cargo switch
-
-switch(FEAT_TRAINS, SELF, switch_Flatbed_8_cargo_type, cargo_type_in_veh) { //feed in
-	IRON: random_Flatbed_8_metal;
-	STEL: random_Flatbed_8_metal_ferrous;
-	METL: random_Flatbed_8_metal_ferrous;
-	ALUM: switch_Flatbed_8_coils_recolour_load;
-	ZINC: random_Flatbed_8_metal;
-	COPR: random_Flatbed_8_metal;
-	CSTI: switch_Flatbed_8_slabs_recolour_load;
-	STST: random_Flatbed_8_metal;
-	STSH: switch_Flatbed_8_slabs_recolour_load;
-	STAL: random_Flatbed_8_metal;
-	STCB: random_Flatbed_8_metal_ferrous;
-	STWR: spritegroup_Flatbed_8_wires;
-	STSE: random_Flatbed_8_metal_prod;
-	NICK: random_Flatbed_8_metal;
-	COBL: random_Flatbed_8_metal;
-	
-	ENSP: random_Flatbed_8_ensp;
-	FMSP: random_Flatbed_8_fmsp;
-	MNSP: random_Flatbed_8_tarp;
-	POWR: random_Flatbed_8_tarp;
-	VPTS: random_Flatbed_8_tarp;
-	MPTS: random_Flatbed_8_tarp;
-	GOOD: random_Flatbed_8_wdpr;
-	
-	BDMT: random_Flatbed_8_bdmt;
-	GLAS: random_Flatbed_8_wdpr;
-	BRCK: random_Flatbed_8_bdmt;
-	PIPE: random_Flatbed_8_pipe;
-	
-	PAPR: random_Flatbed_8_tarp;
-	TYRE: random_Flatbed_8_tarp;
-	WOOL: random_Flatbed_8_tarp;
-	TEXT: random_Flatbed_8_tarp;
-	
-	WOOD: spritegroup_Flatbed_8_logs;
-	TWOD: spritegroup_Flatbed_8_logs;
-	WDPR: spritegroup_Flatbed_8_planks;
-	
-	VEHI: random_Flatbed_8_cars;
-	
-	
-	random_Flatbed_8_tarp;
-}
-
-//Gen5_Flatcar_Liv0
-spriteset(spriteset_Gen5_Flatcar_Liv0_Purchase,   "gfx/Gen5_Flatcar_Liv0.png") {template_purchase_8(7, 21)}
-spriteset(spriteset_Gen5_Flatcar_Liv0,   "gfx/Gen5_Flatcar_Liv0.png") {template_8_repeat(7, 39)}
-
-switch (FEAT_TRAINS, SELF, switch_Gen5_Flatcar_Liv0_CargoStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Gen5_Flatcar_Liv0;
-    1: switch_Flatbed_8_cargo_type;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen5_Flatcar_Liv0_RearStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Gen5_Flatcar_Liv0;
-	1: spriteset_8_Modern_EOTD;
-    2: switch_Flatbed_8_cargo_type;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen5_Flatcar_Liv0_rearcheck1, position_in_consist_from_end){
-    0 : switch_Gen5_Flatcar_Liv0_RearStack1;
-    return switch_Gen5_Flatcar_Liv0_CargoStack1;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen5_Flatcar_Liv0_CargoStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Gen5_Flatcar_Liv0;
-    1: switch_Flatbed_8_cargo_type;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen5_Flatcar_Liv0_RearStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Gen5_Flatcar_Liv0;
-	1: spriteset_8_Modern_EOTD_r;
-    2: switch_Flatbed_8_cargo_type;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen5_Flatcar_Liv0_rearcheck2, position_in_consist_from_end){
-    0 : switch_Gen5_Flatcar_Liv0_RearStack2;
-    return switch_Gen5_Flatcar_Liv0_CargoStack2;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen5_Flatcar_Liv0_position, vehicle_is_flipped) {
- 0: switch_Gen5_Flatcar_Liv0_rearcheck1;
- 1: switch_Gen5_Flatcar_Liv0_rearcheck2;
-}
-
-item (FEAT_TRAINS, Item_Gen5_Flatcar_Liv0, 21040) {
-    property {
-        climates_available:             ALL_CLIMATES;
-        refittable_cargo_classes:		bitmask( CC_MAIL, CC_PIECE_GOODS, CC_COVERED_BULK, CC_POWDER_BULK, CC_LIQUID_BULK, CC_GAS_BULK, CC_EXPRESS, CC_ARMOURED );
-		non_refittable_cargo_classes:		bitmask(CC_PASSENGERS, CC_HAZARDOUS);
-		default_cargo_type: WOOD;
-		cargo_disallow_refit: [LVST, BEER, BOOM, FRUT, EOIL, RCYC, FERT, SCMT, CBLK, SOAP, COAT, PLAS, WSTE, SCPR, CIGR, TBCO, JAVA];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_CARGO;
-        power:                            0 hp;
-        dual_headed:                    0;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
-
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    160;
-        running_cost_factor:            1;
-        loading_speed:                    5;
-
-//        variant_group: Item_Gen5_Flatcar_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_GEN5_FLATCAR);
-        introduction_date:                date(1955, 1, 1);
-
-        speed:                            80 mph;
-        weight:                            21 ton;
-        cargo_capacity:                    80/param_freight_capacity_mod; //Callback!!!
-    }
-    graphics {
-    default:                             switch_Gen5_Flatcar_Liv0_position;
-    purchase:                            spriteset_Gen5_Flatcar_Liv0_Purchase;
-    additional_text: string(STR_INFO_GEN5_FLATCAR);
-	cargo_capacity:                   return 45/param_freight_capacity_mod;
-}
-}
-
-//Gen6_HiCube_Boxcar_Base
-spriteset(spriteset_Gen6_HiCube_Boxcar_Purchase,   "gfx/Gen6_HiCube_Boxcar_Base0.png") {template_purchase_8(7, 21)}
-
-spriteset(spriteset_Gen6_HiCube_Boxcar_Base0,   "gfx/Gen6_HiCube_Boxcar_Base0.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen6_HiCube_Boxcar_Base1,   "gfx/Gen6_HiCube_Boxcar_Base1.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen6_HiCube_Boxcar_Base2,   "gfx/Gen6_HiCube_Boxcar_Base2.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen6_HiCube_Boxcar_Base3,   "gfx/Gen6_HiCube_Boxcar_Base3.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen6_HiCube_Boxcar_Base4,   "gfx/Gen6_HiCube_Boxcar_Base4.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen6_HiCube_Boxcar_Base5,   "gfx/Gen6_HiCube_Boxcar_Base5.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen6_HiCube_Boxcar_Base6,   "gfx/Gen6_HiCube_Boxcar_Base6.png") {template_8_repeat(7, 39)}
-spriteset(spriteset_Gen6_HiCube_Boxcar_Base7,   "gfx/Gen6_HiCube_Boxcar_Base7.png") {template_8_repeat(7, 39)}
-
- random_switch(FEAT_TRAINS, SELF, switch_Gen6_HiCube_Boxcar_Random){
-    1 : spriteset_Gen6_HiCube_Boxcar_Base0;
-	1 : spriteset_Gen6_HiCube_Boxcar_Base1;
-	1 : spriteset_Gen6_HiCube_Boxcar_Base2;
-	1 : spriteset_Gen6_HiCube_Boxcar_Base3;
-	1 : spriteset_Gen6_HiCube_Boxcar_Base4;
-	1 : spriteset_Gen6_HiCube_Boxcar_Base5;
-	1 : spriteset_Gen6_HiCube_Boxcar_Base6;
-	1 : spriteset_Gen6_HiCube_Boxcar_Base7;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen6_HiCube_Boxcar_SpriteStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen6_HiCube_Boxcar_Random;
-    1: spriteset_8_Modern_EOTD;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen6_HiCube_Boxcar_rearcheck1, position_in_consist_from_end){
-    0 : switch_Gen6_HiCube_Boxcar_SpriteStack1;
-    return switch_Gen6_HiCube_Boxcar_Random;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen6_HiCube_Boxcar_SpriteStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen6_HiCube_Boxcar_Random;
-    1: spriteset_8_Modern_EOTD_r;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen6_HiCube_Boxcar_rearcheck2, position_in_consist_from_end){
-    0 : switch_Gen6_HiCube_Boxcar_SpriteStack2;
-    return switch_Gen6_HiCube_Boxcar_Random;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen6_HiCube_Boxcar_position, vehicle_is_flipped) {
- 0: switch_Gen6_HiCube_Boxcar_rearcheck1;
- 1: switch_Gen6_HiCube_Boxcar_rearcheck2;
-}
-
-
-item (FEAT_TRAINS, Item_Gen6_HiCube_Boxcar_Base, 20050) {
-    property {
-        climates_available:             ALL_CLIMATES;
-        refittable_cargo_classes:		bitmask( CC_MAIL, CC_PIECE_GOODS, CC_COVERED_BULK, CC_POWDER_BULK, CC_LIQUID_BULK, CC_GAS_BULK, CC_EXPRESS, CC_ARMOURED );
-		non_refittable_cargo_classes:		bitmask(CC_PASSENGERS, CC_HAZARDOUS);
-		default_cargo_type:				GOOD;
-		cargo_disallow_refit:			[TOUR, LVST];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_CARGO;
-        power:                            0 hp;
-        dual_headed:                    0;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
-
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    180;
-        running_cost_factor:            1;
-        loading_speed:                    5;
-
-//        variant_group: Item_Gen6_HiCube_Boxcar_Base;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_GEN6_HICUBE_BOXCAR);
-        introduction_date:                date(1990, 1, 1);
-
-        speed:                            80 mph;
-        weight:                            33 ton;
-        cargo_capacity:                    100/param_freight_capacity_mod; //Callback!!!
-    }
-    graphics {
-    default:                             switch_Gen6_HiCube_Boxcar_position;
-    purchase:                            spriteset_Gen6_HiCube_Boxcar_Purchase;
-    additional_text: string(STR_INFO_GEN6_HICUBE_BOXCAR);
-	cargo_capacity:                   return 100/param_freight_capacity_mod;
-}
-}
-
-//Gen3_Reefer_Base
-spriteset(spriteset_Gen3_Reefer_Purchase,   "gfx/Gen3_Reefer_Base0.png") {template_purchase_6(7, 21)}
-
-spriteset(spriteset_Gen3_Reefer_Base0,   "gfx/Gen3_Reefer_Base0.png") {template_6_repeat(7, 39)}
-spriteset(spriteset_Gen3_Reefer_Base1,   "gfx/Gen3_Reefer_Base1.png") {template_6_repeat(7, 39)}
-spriteset(spriteset_Gen3_Reefer_Base2,   "gfx/Gen3_Reefer_Base2.png") {template_6_repeat(7, 39)}
-spriteset(spriteset_Gen3_Reefer_Base3,   "gfx/Gen3_Reefer_Base3.png") {template_6_repeat(7, 39)}
-spriteset(spriteset_Gen3_Reefer_Base4,   "gfx/Gen3_Reefer_Base4.png") {template_6_repeat(7, 39)}
-spriteset(spriteset_Gen3_Reefer_Base5,   "gfx/Gen3_Reefer_Base5.png") {template_6_repeat(7, 39)}
-spriteset(spriteset_Gen3_Reefer_Base6,   "gfx/Gen3_Reefer_Base6.png") {template_6_repeat(7, 39)}
-spriteset(spriteset_Gen3_Reefer_Base7,   "gfx/Gen3_Reefer_Base7.png") {template_6_repeat(7, 39)}
-spriteset(spriteset_Gen3_Reefer_Base8,   "gfx/Gen3_Reefer_Base7.png") {template_6_repeat(7, 39)}
-
- random_switch(FEAT_TRAINS, SELF, switch_Gen3_Reefer_Random, bitmask(TRIGGER_VEHICLE_NEW_LOAD)){
-    1 : spriteset_Gen3_Reefer_Base0;
-	1 : spriteset_Gen3_Reefer_Base1;
-	1 : spriteset_Gen3_Reefer_Base2;
-	1 : spriteset_Gen3_Reefer_Base3;
-	1 : spriteset_Gen3_Reefer_Base4;
-	1 : spriteset_Gen3_Reefer_Base5;
-	1 : spriteset_Gen3_Reefer_Base6;
-	1 : spriteset_Gen3_Reefer_Base7;
-	1 : spriteset_Gen3_Reefer_Base8;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen3_Reefer_SpriteStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen3_Reefer_Random;
-    1: spriteset_6_Old_EOTD;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen3_Reefer_rearcheck1, position_in_consist_from_end){
-    0 : switch_Gen3_Reefer_SpriteStack1;
-    return switch_Gen3_Reefer_Random;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen3_Reefer_SpriteStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen3_Reefer_Random;
-    1: spriteset_6_Old_EOTD_r;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen3_Reefer_rearcheck2, position_in_consist_from_end){
-    0 : switch_Gen3_Reefer_SpriteStack2;
-    return switch_Gen3_Reefer_Random;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen3_Reefer_position, vehicle_is_flipped) {
- 0: switch_Gen3_Reefer_rearcheck1;
- 1: switch_Gen3_Reefer_rearcheck2;
-}
-
-
-item (FEAT_TRAINS, Item_Gen3_Reefer_Base, 20320) {
-    property {
-        climates_available:             ALL_CLIMATES;
-        refittable_cargo_classes:		bitmask(CC_REFRIGERATED);
-		non_refittable_cargo_classes:		bitmask(CC_NON_POTABLE);
-		default_cargo_type:				FOOD;
-//		cargo_disallow_refit:			[TOUR, LVST];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_CARGO;
-        power:                            0 hp;
-        dual_headed:                    0;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
-
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            6;
-        cost_factor:                    120;
-        running_cost_factor:            1;
-        loading_speed:                    5;
-
-//        variant_group: Item_Gen3_Reefer_Base;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_GEN3_REEFER);
-        introduction_date:                date(1895, 1, 1);
-
-        speed:                            100 mph;
-        weight:                            20 ton;
-        cargo_capacity:                    45/param_freight_capacity_mod;
-    }
-    graphics {
-    default:                             switch_Gen3_Reefer_position;
-    purchase:                            spriteset_Gen3_Reefer_Purchase;
-    additional_text: string(STR_INFO_GEN3_REEFER);
-}
-}
-
-spriteset(spriteset_Gen2_Hopper_Loadh,   "gfx/Gen2_Hopper_Load.png") {template_5_repeat(7, 39)}
-spriteset(spriteset_Gen2_Hopper_Loadf,   "gfx/Gen2_Hopper_Load.png") {template_5_repeat(7, 69)}
-
-switch(FEAT_TRAINS, SELF, switch_Gen2_Hopper_loadcheck, cargo_count * (100 / cargo_capacity)){
-	1..50	: spriteset_Gen2_Hopper_Loadh ;
-	51..100	: spriteset_Gen2_Hopper_Loadf ;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen2_Hopper_recolour_load, STORE_TEMP(switch_generic_recolour(), 0x100)) {
-    return switch_Gen2_Hopper_loadcheck;
-}
-
-//Gen2_Hopper_Liv0
-spriteset(spriteset_Gen2_Hopper_Liv0_Purchase,   "gfx/Gen2_Hopper_Liv0_0.png") {template_purchase_5(7, 21)}
-
-spriteset(spriteset_Gen2_Hopper_Liv0_0,   "gfx/Gen2_Hopper_Liv0_0.png") {template_5_repeat(7, 39)}
-spriteset(spriteset_Gen2_Hopper_Liv0_1,   "gfx/Gen2_Hopper_Liv0_1.png") {template_5_repeat(7, 39)}
-
- random_switch(FEAT_TRAINS, SELF, switch_Gen2_Hopper_Liv0_Random){
-    1 : spriteset_Gen2_Hopper_Liv0_0;
-	1 : spriteset_Gen2_Hopper_Liv0_1;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen2_Hopper_Liv0_CargoStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen2_Hopper_Liv0_Random;
-    1: switch_Gen2_Hopper_recolour_load;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen2_Hopper_Liv0_RearStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen2_Hopper_Liv0_Random;
-	1: spriteset_5_Old_EOTD;
-    2: switch_Gen2_Hopper_recolour_load;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen2_Hopper_Liv0_rearcheck1, position_in_consist_from_end){
-    0 : switch_Gen2_Hopper_Liv0_RearStack1;
-    return switch_Gen2_Hopper_Liv0_CargoStack1;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen2_Hopper_Liv0_CargoStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen2_Hopper_Liv0_Random;
-    1: switch_Gen2_Hopper_recolour_load;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen2_Hopper_Liv0_RearStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen2_Hopper_Liv0_Random;
-	1: spriteset_5_Old_EOTD_r;
-    2: switch_Gen2_Hopper_recolour_load;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen2_Hopper_Liv0_rearcheck2, position_in_consist_from_end){
-    0 : switch_Gen2_Hopper_Liv0_RearStack2;
-    return switch_Gen2_Hopper_Liv0_CargoStack2;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen2_Hopper_Liv0_position, vehicle_is_flipped) {
- 0: switch_Gen2_Hopper_Liv0_rearcheck1;
- 1: switch_Gen2_Hopper_Liv0_rearcheck2;
-}
-
-
-item (FEAT_TRAINS, Item_Gen2_Hopper_Liv0, 23010) {
-    property {
-        climates_available:             ALL_CLIMATES;
-		refittable_cargo_classes:		bitmask(CC_BULK);
-		non_refittable_cargo_classes:		bitmask(CC_PASSENGERS, CC_COVERED_BULK, CC_POTABLE, CC_HAZARDOUS);
-		default_cargo_type:				COAL;
-		cargo_disallow_refit:			[TOUR, LVST, MAIZ, GRAI, WHEA, CERE, BEAN, CASS, SGBT, CTCD, TOFF];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_CARGO;
-        power:                            0 hp;
-        dual_headed:                    0;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
-
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            5;
-        cost_factor:                    120;
-        running_cost_factor:            1;
-        loading_speed:                    5;
-
-//        variant_group: Item_Gen2_Hopper_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_GEN2_HOPPER);
-        introduction_date:                date(1870, 1, 1);
-
-        speed:                            45 mph;
-        weight:                            13 ton;
-        cargo_capacity:                    55/param_freight_capacity_mod;
-    }
-    graphics {
-    default:                             switch_Gen2_Hopper_Liv0_position;
-    purchase:                            spriteset_Gen2_Hopper_Liv0_Purchase;
-    additional_text: string(STR_INFO_GEN2_HOPPER);
-}
-}
-
-spriteset(spriteset_Gen3_Hopper_Loadh,   "gfx/Gen3_Hopper_Load.png") {template_6_repeat(7, 39)}
-spriteset(spriteset_Gen3_Hopper_Loadf,   "gfx/Gen3_Hopper_Load.png") {template_6_repeat(7, 69)}
-
-switch(FEAT_TRAINS, SELF, switch_Gen3_Hopper_loadcheck, cargo_count * (100 / cargo_capacity)){
-	1..50	: spriteset_Gen3_Hopper_Loadh ;
-	51..100	: spriteset_Gen3_Hopper_Loadf ;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen3_Hopper_recolour_load, STORE_TEMP(switch_generic_recolour(), 0x100)) {
-    return switch_Gen3_Hopper_loadcheck;
-}
-
-//Gen3_Hopper_Liv0
-spriteset(spriteset_Gen3_Hopper_Liv0_Purchase,   "gfx/Gen3_Hopper_Liv0_0.png") {template_purchase_6(7, 21)}
-
-spriteset(spriteset_Gen3_Hopper_Liv0_0,   "gfx/Gen3_Hopper_Liv0_0.png") {template_6_repeat(7, 39)}
-spriteset(spriteset_Gen3_Hopper_Liv0_1,   "gfx/Gen3_Hopper_Liv0_1.png") {template_6_repeat(7, 39)}
-
- random_switch(FEAT_TRAINS, SELF, switch_Gen3_Hopper_Liv0_Random){
-    1 : spriteset_Gen3_Hopper_Liv0_0;
-	1 : spriteset_Gen3_Hopper_Liv0_1;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen3_Hopper_Liv0_CargoStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen3_Hopper_Liv0_Random;
-    1: switch_Gen3_Hopper_recolour_load;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen3_Hopper_Liv0_RearStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen3_Hopper_Liv0_Random;
-	1: spriteset_6_Old_EOTD;
-    2: switch_Gen3_Hopper_recolour_load;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen3_Hopper_Liv0_rearcheck1, position_in_consist_from_end){
-    0 : switch_Gen3_Hopper_Liv0_RearStack1;
-    return switch_Gen3_Hopper_Liv0_CargoStack1;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen3_Hopper_Liv0_CargoStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen3_Hopper_Liv0_Random;
-    1: switch_Gen3_Hopper_recolour_load;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen3_Hopper_Liv0_RearStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen3_Hopper_Liv0_Random;
-	1: spriteset_6_Old_EOTD_r;
-    2: switch_Gen3_Hopper_recolour_load;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen3_Hopper_Liv0_rearcheck2, position_in_consist_from_end){
-    0 : switch_Gen3_Hopper_Liv0_RearStack2;
-    return switch_Gen3_Hopper_Liv0_CargoStack2;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen3_Hopper_Liv0_position, vehicle_is_flipped) {
- 0: switch_Gen3_Hopper_Liv0_rearcheck1;
- 1: switch_Gen3_Hopper_Liv0_rearcheck2;
-}
-
-
-item (FEAT_TRAINS, Item_Gen3_Hopper_Liv0, 23020) {
-    property {
-        climates_available:             ALL_CLIMATES;
-		refittable_cargo_classes:		bitmask(CC_BULK);
-		non_refittable_cargo_classes:		bitmask(CC_PASSENGERS, CC_COVERED_BULK, CC_POTABLE, CC_HAZARDOUS);
-		default_cargo_type:				COAL;
-		cargo_disallow_refit:			[TOUR, LVST, MAIZ, GRAI, WHEA, CERE, BEAN, CASS, SGBT, CTCD, TOFF];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_CARGO;
-        power:                            0 hp;
-        dual_headed:                    0;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
-
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            6;
-        cost_factor:                    120;
-        running_cost_factor:            1;
-        loading_speed:                    5;
-
-//        variant_group: Item_Gen3_Hopper_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_GEN3_HOPPER);
-        introduction_date:                date(1895, 1, 1);
-
-        speed:                            70 mph;
-        weight:                            20 ton;
-        cargo_capacity:                    70/param_freight_capacity_mod;
-    }
-    graphics {
-    default:                             switch_Gen3_Hopper_Liv0_position;
-    purchase:                            spriteset_Gen3_Hopper_Liv0_Purchase;
-    additional_text: string(STR_INFO_GEN3_HOPPER);
-}
-}
-
-spriteset(spriteset_Gen4_Hopper_Loadh,   "gfx/Gen4_Hopper_Load.png") {template_6_repeat(7, 39)}
-spriteset(spriteset_Gen4_Hopper_Loadf,   "gfx/Gen4_Hopper_Load.png") {template_6_repeat(7, 69)}
-
-switch(FEAT_TRAINS, SELF, switch_Gen4_Hopper_loadcheck, cargo_count * (100 / cargo_capacity)){
-	1..50	: spriteset_Gen4_Hopper_Loadh ;
-	51..100	: spriteset_Gen4_Hopper_Loadf ;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen4_Hopper_recolour_load, STORE_TEMP(switch_generic_recolour(), 0x100)) {
-    return switch_Gen4_Hopper_loadcheck;
-}
-
-//Gen4_Hopper_Liv0
-spriteset(spriteset_Gen4_Hopper_Liv0_Purchase,   "gfx/Gen4_Hopper_Liv0_0.png") {template_purchase_6(7, 21)}
-
-spriteset(spriteset_Gen4_Hopper_Liv0_0,   "gfx/Gen4_Hopper_Liv0_0.png") {template_6_repeat(7, 39)}
-spriteset(spriteset_Gen4_Hopper_Liv0_1,   "gfx/Gen4_Hopper_Liv0_1.png") {template_6_repeat(7, 39)}
-
- random_switch(FEAT_TRAINS, SELF, switch_Gen4_Hopper_Liv0_Random){
-    1 : spriteset_Gen4_Hopper_Liv0_0;
-	1 : spriteset_Gen4_Hopper_Liv0_1;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen4_Hopper_Liv0_CargoStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen4_Hopper_Liv0_Random;
-    1: switch_Gen4_Hopper_recolour_load;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen4_Hopper_Liv0_RearStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen4_Hopper_Liv0_Random;
-	1: spriteset_6_Old_EOTD;
-    2: switch_Gen4_Hopper_recolour_load;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen4_Hopper_Liv0_rearcheck1, position_in_consist_from_end){
-    0 : switch_Gen4_Hopper_Liv0_RearStack1;
-    return switch_Gen4_Hopper_Liv0_CargoStack1;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen4_Hopper_Liv0_CargoStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen4_Hopper_Liv0_Random;
-    1: switch_Gen4_Hopper_recolour_load;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Gen4_Hopper_Liv0_RearStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Gen4_Hopper_Liv0_Random;
-	1: spriteset_6_Old_EOTD_r;
-    2: switch_Gen4_Hopper_recolour_load;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen4_Hopper_Liv0_rearcheck2, position_in_consist_from_end){
-    0 : switch_Gen4_Hopper_Liv0_RearStack2;
-    return switch_Gen4_Hopper_Liv0_CargoStack2;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Gen4_Hopper_Liv0_position, vehicle_is_flipped) {
- 0: switch_Gen4_Hopper_Liv0_rearcheck1;
- 1: switch_Gen4_Hopper_Liv0_rearcheck2;
-}
-
-
-item (FEAT_TRAINS, Item_Gen4_Hopper_Liv0, 23030) {
-    property {
-        climates_available:             ALL_CLIMATES;
-		refittable_cargo_classes:		bitmask(CC_BULK);
-		non_refittable_cargo_classes:		bitmask(CC_PASSENGERS, CC_COVERED_BULK, CC_POTABLE, CC_HAZARDOUS);
-		default_cargo_type:				COAL;
-		cargo_disallow_refit:			[TOUR, LVST, MAIZ, GRAI, WHEA, CERE, BEAN, CASS, SGBT, CTCD, TOFF];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_CARGO;
-        power:                            0 hp;
-        dual_headed:                    0;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
-
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            6;
-        cost_factor:                    120;
-        running_cost_factor:            1;
-        loading_speed:                    5;
-
-//        variant_group: Item_Gen4_Hopper_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_GEN4_HOPPER);
-        introduction_date:                date(1935, 1, 1);
-
-        speed:                            70 mph;
-        weight:                            19 ton;
-        cargo_capacity:                    76/param_freight_capacity_mod;
-    }
-    graphics {
-    default:                             switch_Gen4_Hopper_Liv0_position;
-    purchase:                            spriteset_Gen4_Hopper_Liv0_Purchase;
-    additional_text: string(STR_INFO_GEN4_HOPPER);
 }
 }
