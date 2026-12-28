@@ -4359,6 +4359,159 @@ item (FEAT_TRAINS, Item_HSC_BiLevel_DT_Liv0, HSC_BiLevel_DT_Liv0_ID) {
 }
 }
 
+//HSC_BiLevel_Liv1
+spriteset(spriteset_HSC_BiLevel_Liv1_Purchase,   "gfx/HSC_BiLevel_Liv1.png") {template_purchase_8(7, 21)}
+spriteset(spriteset_HSC_BiLevel_Liv1,   "gfx/HSC_BiLevel_Liv1.png") {template_8_repeat(7, 39)}
+
+switch (FEAT_TRAINS, SELF, switch_HSC_BiLevel_Liv1_SpriteStack1, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_HSC_BiLevel_Liv1;
+    1: spriteset_HSC_BiLevel_EOTD;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HSC_BiLevel_Liv1_rearcheck1, position_in_consist_from_end){
+    0 : switch_HSC_BiLevel_Liv1_SpriteStack1;
+    return spriteset_HSC_BiLevel_Liv1;
+}
+
+switch (FEAT_TRAINS, SELF, switch_HSC_BiLevel_Liv1_SpriteStack2, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_HSC_BiLevel_Liv1;
+    1: spriteset_HSC_BiLevel_EOTD_r;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HSC_BiLevel_Liv1_rearcheck2, position_in_consist_from_end){
+    0 : switch_HSC_BiLevel_Liv1_SpriteStack2;
+    return spriteset_HSC_BiLevel_Liv1;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HSC_BiLevel_Liv1_position, vehicle_is_flipped) {
+ 0: switch_HSC_BiLevel_Liv1_rearcheck1;
+ 1: switch_HSC_BiLevel_Liv1_rearcheck2;
+}
+
+const HSC_BiLevel_Liv1_ID = (HSC_BiLevel_ID + Liv1_ID);
+
+item (FEAT_TRAINS, Item_HSC_BiLevel_Liv1, HSC_BiLevel_Liv1_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_HSC_BILEVEL);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              HSC_BiLevel_IntroDate;		
+		length:                         HSC_BiLevel_Length;
+		
+		loading_speed:					DD_Suburban_LoadingSpeed;
+		speed:							HSC_BiLevel_Speed mph;
+		cost_factor:					HSC_BiLevel_CostFactor;
+		running_cost_factor:			HSC_BiLevel_RunningCostFactor;
+		cargo_capacity: 				(HSC_BiLevel_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							HSC_BiLevel_Weight ton;
+
+        variant_group: 					Item_HSC_BiLevel_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
+    graphics {
+	name:								sw_HSC_BiLevel_name;
+    default:                            switch_HSC_BiLevel_Liv1_position;
+    purchase:                           spriteset_HSC_BiLevel_Liv1_Purchase;
+    additional_text: 					string(STR_INFO_HSC_BILEVEL);
+	cargo_capacity: 					(HSC_BiLevel_CargoCapacity / param_capacity_mod);
+}
+}
+
+//HSC_BiLevel_DT_Liv1
+spriteset(spriteset_HSC_BiLevel_DT_Liv1_Purchase,   "gfx/HSC_BiLevel_Liv1.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_HSC_BiLevel_DT_Liv1_Fw,   "gfx/HSC_BiLevel_Liv1.png") {template_8(187, 39)}
+spriteset(spriteset_HSC_BiLevel_DT_Liv1_Rw,   "gfx/HSC_BiLevel_Liv1.png") {template_8_r(187, 39)}
+
+random_switch(FEAT_TRAINS, SELF, switch_HSC_BiLevel_DT_Liv1_Random){
+ 1 : spriteset_HSC_BiLevel_DT_Liv1_Fw;
+ 1 : spriteset_HSC_BiLevel_DT_Liv1_Rw;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HSC_BiLevel_DT_Liv1_position, vehicle_is_flipped) {
+ 0: spriteset_HSC_BiLevel_DT_Liv1_Rw;
+ 1: spriteset_HSC_BiLevel_DT_Liv1_Fw;
+}
+
+switch(FEAT_TRAINS, SELF, switch_HSC_BiLevel_DT_Liv1_rearcheck, position_in_consist_from_end){
+    0 : switch_HSC_BiLevel_DT_Liv1_position;
+    return switch_HSC_BiLevel_DT_Liv1_Random;
+}
+
+const HSC_BiLevel_DT_Liv1_ID = (HSC_BiLevel_Liv1_ID + 50);
+
+item (FEAT_TRAINS, Item_HSC_BiLevel_DT_Liv1, HSC_BiLevel_DT_Liv1_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+		engine_class:                   ENGINE_CLASS_DIESEL;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		visual_effect_and_powered: 		VISUAL_EFFECT_DISABLE;
+		
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_HSC_BILEVEL_DT);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		vehicle_life:                   50;
+		tractive_effort_coefficient:	0.1;
+		
+        introduction_date:              HSC_BiLevel_IntroDate;		
+		length:                         HSC_BiLevel_Length;
+		
+		loading_speed:					DD_Suburban_LoadingSpeed;
+		speed:							HSC_BiLevel_Speed mph;
+		cost_factor:					HSC_BiLevel_CostFactor;
+		running_cost_factor:			HSC_BiLevel_RunningCostFactor;
+		cargo_capacity: 				(HSC_BiLevel_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							HSC_BiLevel_Weight ton;
+
+        variant_group: 					Item_HSC_BiLevel_DT_Liv0;
+//		extra_flags:					bitmask(VEHICLE_FLAG_TRAIN_HAS_CAB);
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY, VEHICLE_FLAG_TRAIN_HAS_CAB);
+	}
+    graphics {
+	name:								sw_HSC_BiLevel_DT_name;
+    default:                            switch_HSC_BiLevel_DT_Liv1_rearcheck;
+    purchase:                           spriteset_HSC_BiLevel_DT_Liv1_Purchase;
+    additional_text: 					string(STR_INFO_HSC_BILEVEL_DT);
+	cargo_capacity: 					(HSC_BiLevel_CargoCapacity / param_capacity_mod);
+}
+}
+
 //BuddComeng_DoubleDecker
 spriteset(spriteset_BuddComeng_DoubleDecker_EOTD,   "gfx/BuddComeng_DoubleDecker_EOTD.png") {template_8(7, 39)}
 spriteset(spriteset_BuddComeng_DoubleDecker_EOTD_r,   "gfx/BuddComeng_DoubleDecker_EOTD.png") {template_8_r(7, 39)}
@@ -5931,7 +6084,7 @@ spriteset(spriteset_HeavyweightCar_EOTD_r,   "gfx/HeavyweightCar_EOTD.png") {tem
 spriteset(spriteset_HeavyweightCar_EOTD_Alt,   "gfx/HeavyweightCar_EOTD.png") {template_8(187, 39)}
 
 //ID
-const HeavyweightCar_ID = 10450;
+const HeavyweightCar_ID = 10300;
 //introduction_date
 const HeavyweightCar_IntroDate = date(1893, 1, 1);
 //speed
@@ -5944,7 +6097,7 @@ const HeavyweightCar_RunningCostFactor = 19;
 const HeavyweightCar_CargoCapacity = 62;
 //weight
 const HeavyweightCar_Weight = 65;
-const HeavyweightCar_Mail = 55;
+const HeavyweightCar_Mail_Weight = 55;
 //length
 const HeavyweightCar_Length = 8;
 
@@ -6181,7 +6334,7 @@ item (FEAT_TRAINS, Item_HeavyweightCar_Mail_Liv0, HeavyweightCar_Mail_Liv0_ID) {
 		running_cost_factor:			HeavyweightCar_RunningCostFactor;
 		cargo_capacity: 				(HeavyweightCar_CargoCapacity / param_capacity_mod);
 		power:							0 hp;
-		weight:							HeavyweightCar_Weight ton;
+		weight:							HeavyweightCar_Mail_Weight ton;
 
 //        variant_group: 					Item_HeavyweightCar_Mail_Liv0;
 //        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
@@ -6427,7 +6580,7 @@ item (FEAT_TRAINS, Item_HeavyweightCar_Mail_Liv1, HeavyweightCar_Mail_Liv1_ID) {
 		running_cost_factor:			HeavyweightCar_RunningCostFactor;
 		cargo_capacity: 				(HeavyweightCar_CargoCapacity / param_capacity_mod);
 		power:							0 hp;
-		weight:							HeavyweightCar_Weight ton;
+		weight:							HeavyweightCar_Mail_Weight ton;
 
         variant_group: 					Item_HeavyweightCar_Mail_Liv0;
         extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
@@ -6673,7 +6826,7 @@ item (FEAT_TRAINS, Item_HeavyweightCar_Mail_Liv2, HeavyweightCar_Mail_Liv2_ID) {
 		running_cost_factor:			HeavyweightCar_RunningCostFactor;
 		cargo_capacity: 				(HeavyweightCar_CargoCapacity / param_capacity_mod);
 		power:							0 hp;
-		weight:							HeavyweightCar_Weight ton;
+		weight:							HeavyweightCar_Mail_Weight ton;
 
         variant_group: 					Item_HeavyweightCar_Mail_Liv0;
         extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
@@ -6692,6 +6845,28 @@ spriteset(spriteset_CompositeHeavyweight_EOTD_Alt,   "gfx/CompositeHeavyweight_E
 spriteset(spriteset_CompositeHeavyweight_EOTD_Mail,   "gfx/CompositeHeavyweight_EOTD.png") {template_7(367, 39)}
 spriteset(spriteset_CompositeHeavyweight_EOTD_Mail_r,   "gfx/CompositeHeavyweight_EOTD.png") {template_7_r(367, 39)}
 
+//ID
+const CompositeHeavyweight_ID = 10450;
+//introduction_date
+const CompositeHeavyweight_IntroDate = date(1907, 1, 1);
+//speed
+const CompositeHeavyweight_Speed = 110;
+//cost_factor
+const CompositeHeavyweight_CostFactor = 50;
+const CompositeHeavyweight_Mail_CostFactor = 43;
+//running_cost_factor
+const CompositeHeavyweight_RunningCostFactor = 21;
+const CompositeHeavyweight_Mail_RunningCostFactor = 18;
+//Cargo Capacity
+const CompositeHeavyweight_CargoCapacity = 66;
+const CompositeHeavyweight_Mail_CargoCapacity = 58;
+//weight
+const CompositeHeavyweight_Weight = 24;
+const CompositeHeavyweight_Mail_Weight = 22;
+//length
+const CompositeHeavyweight_Length = 8;
+const CompositeHeavyweight_Mail_Length = 7;
+
 //CompositeHeavyweight_Liv0
 spriteset(spriteset_CompositeHeavyweight_Liv0_Purchase,   "gfx/CompositeHeavyweight_Liv0.png") {template_purchase_8(7, 21)}
 spriteset(spriteset_CompositeHeavyweight_Liv0,   "gfx/CompositeHeavyweight_Liv0.png") {template_8_repeat(7, 39)}
@@ -6706,7 +6881,7 @@ switch (FEAT_TRAINS, SELF, switch_CompositeHeavyweight_Liv0_SpriteStack1, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: switch_CompositeHeavyweight_Liv0_dinerposition;
+    0: spriteset_CompositeHeavyweight_Liv0;
     1: spriteset_CompositeHeavyweight_EOTD;
 }
 
@@ -6719,7 +6894,7 @@ switch (FEAT_TRAINS, SELF, switch_CompositeHeavyweight_Liv0_SpriteStack2, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: switch_CompositeHeavyweight_Liv0_dinerposition;
+    0: spriteset_CompositeHeavyweight_Liv0;
     1: spriteset_CompositeHeavyweight_EOTD_r;
 }
 
@@ -6733,207 +6908,231 @@ switch(FEAT_TRAINS, SELF, switch_CompositeHeavyweight_Liv0_position, vehicle_is_
  1: switch_CompositeHeavyweight_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_CompositeHeavyweight_Liv0, 11000) {
+const CompositeHeavyweight_Liv0_ID = (CompositeHeavyweight_ID + Liv0_ID);
+
+item (FEAT_TRAINS, Item_CompositeHeavyweight_Liv0, CompositeHeavyweight_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_COMPOSITEHEAVYWEIGHT);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              CompositeHeavyweight_IntroDate;		
+		length:                         CompositeHeavyweight_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							CompositeHeavyweight_Speed mph;
+		cost_factor:					CompositeHeavyweight_CostFactor;
+		running_cost_factor:			CompositeHeavyweight_RunningCostFactor;
+		cargo_capacity: 				(CompositeHeavyweight_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							CompositeHeavyweight_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    115;
-        running_cost_factor:            2;
-        loading_speed:                    10;
-
-//        variant_group: Item_CompositeHeavyweight_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_COMPOSITEHEAVYWEIGHT);
-        introduction_date:                date(1907, 1, 1);
-
-        speed:                            110 mph;
-        weight:                            24 ton;
-        cargo_capacity:                    96/param_capacity_mod;
-    }
+//        variant_group: 					Item_CompositeHeavyweight_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_CompositeHeavyweight_Liv0_position;
-    purchase:                            spriteset_CompositeHeavyweight_Liv0_Purchase;
-    additional_text: string(STR_INFO_COMPOSITEHEAVYWEIGHT);
+    default:                            switch_CompositeHeavyweight_Liv0_position;
+    purchase:                           spriteset_CompositeHeavyweight_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_COMPOSITEHEAVYWEIGHT);
+	cargo_capacity: 					(CompositeHeavyweight_CargoCapacity / param_capacity_mod);
 }
 }
 
-//Observation_CompositeHeavyweight_Liv0
-spriteset(spriteset_Observation_CompositeHeavyweight_Liv0_Purchase,   "gfx/CompositeHeavyweight_Liv0.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Observation_CompositeHeavyweight_Liv0,   "gfx/CompositeHeavyweight_Liv0.png") {template_8(187, 39)}
+//CompositeHeavyweight_Observation_Liv0
+spriteset(spriteset_CompositeHeavyweight_Observation_Liv0_Purchase,   "gfx/CompositeHeavyweight_Liv0.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_CompositeHeavyweight_Observation_Liv0,   "gfx/CompositeHeavyweight_Liv0.png") {template_8(187, 39)}
 
-switch (FEAT_TRAINS, SELF, switch_Observation_CompositeHeavyweight_Liv0_SpriteStack1, [
+switch (FEAT_TRAINS, SELF, switch_CompositeHeavyweight_Observation_Liv0_SpriteStack1, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Observation_CompositeHeavyweight_Liv0;
+    0: spriteset_CompositeHeavyweight_Observation_Liv0;
     1: spriteset_CompositeHeavyweight_EOTD_Alt;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Observation_CompositeHeavyweight_Liv0_rearcheck1, position_in_consist_from_end){
-    0 : switch_Observation_CompositeHeavyweight_Liv0_SpriteStack1;
-    return spriteset_Observation_CompositeHeavyweight_Liv0;
+switch(FEAT_TRAINS, SELF, switch_CompositeHeavyweight_Observation_Liv0_rearcheck1, position_in_consist_from_end){
+    0 : switch_CompositeHeavyweight_Observation_Liv0_SpriteStack1;
+    return spriteset_CompositeHeavyweight_Observation_Liv0;
 }
 
-switch (FEAT_TRAINS, SELF, switch_Observation_CompositeHeavyweight_Liv0_SpriteStack2, [
+switch (FEAT_TRAINS, SELF, switch_CompositeHeavyweight_Observation_Liv0_SpriteStack2, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Observation_CompositeHeavyweight_Liv0;
+    0: spriteset_CompositeHeavyweight_Observation_Liv0;
     1: spriteset_CompositeHeavyweight_EOTD_r;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Observation_CompositeHeavyweight_Liv0_rearcheck2, position_in_consist_from_end){
-    0 : switch_Observation_CompositeHeavyweight_Liv0_SpriteStack2;
-    return spriteset_Observation_CompositeHeavyweight_Liv0;
+switch(FEAT_TRAINS, SELF, switch_CompositeHeavyweight_Observation_Liv0_rearcheck2, position_in_consist_from_end){
+    0 : switch_CompositeHeavyweight_Observation_Liv0_SpriteStack2;
+    return spriteset_CompositeHeavyweight_Observation_Liv0;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Observation_CompositeHeavyweight_Liv0_position, vehicle_is_flipped) {
- 0: switch_Observation_CompositeHeavyweight_Liv0_rearcheck1;
- 1: switch_Observation_CompositeHeavyweight_Liv0_rearcheck2;
+switch(FEAT_TRAINS, SELF, switch_CompositeHeavyweight_Observation_Liv0_position, vehicle_is_flipped) {
+ 0: switch_CompositeHeavyweight_Observation_Liv0_rearcheck1;
+ 1: switch_CompositeHeavyweight_Observation_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_Observation_CompositeHeavyweight_Liv0, 11010) {
+const CompositeHeavyweight_Observation_Liv0_ID = (CompositeHeavyweight_Liv0_ID + 50);
+
+item (FEAT_TRAINS, Item_CompositeHeavyweight_Observation_Liv0, CompositeHeavyweight_Observation_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_COMPOSITEHEAVYWEIGHT_OBSERVATION);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              CompositeHeavyweight_IntroDate;		
+		length:                         CompositeHeavyweight_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							CompositeHeavyweight_Speed mph;
+		cost_factor:					CompositeHeavyweight_CostFactor;
+		running_cost_factor:			CompositeHeavyweight_RunningCostFactor;
+		cargo_capacity: 				(CompositeHeavyweight_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							CompositeHeavyweight_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    115;
-        running_cost_factor:            2;
-        loading_speed:                    10;
-
-//        variant_group: Item_Observation_CompositeHeavyweight_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_OBSERVATION_COMPOSITEHEAVYWEIGHT);
-        introduction_date:                date(1907, 1, 1);
-
-        speed:                            110 mph;
-        weight:                            24 ton;
-        cargo_capacity:                    96/param_capacity_mod;
-    }
+//        variant_group: 					Item_CompositeHeavyweight_Observation_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_Observation_CompositeHeavyweight_Liv0_position;
-    purchase:                            spriteset_Observation_CompositeHeavyweight_Liv0_Purchase;
-    additional_text: string(STR_INFO_COMPOSITEHEAVYWEIGHT);
+    default:                            switch_CompositeHeavyweight_Observation_Liv0_position;
+    purchase:                           spriteset_CompositeHeavyweight_Observation_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_COMPOSITEHEAVYWEIGHT);
+	cargo_capacity: 					(CompositeHeavyweight_CargoCapacity / param_capacity_mod);
 }
 }
 
-//Mail_CompositeHeavyweight_Liv0
-spriteset(spriteset_Mail_CompositeHeavyweight_Liv0_Purchase,   "gfx/CompositeHeavyweight_Liv0.png") {template_purchase_7(367, 21)}
-spriteset(spriteset_Mail_CompositeHeavyweight_Liv0,   "gfx/CompositeHeavyweight_Liv0.png") {template_7_repeat(367, 39)}
+//CompositeHeavyweight_Mail_Liv0
+spriteset(spriteset_CompositeHeavyweight_Mail_Liv0_Purchase,   "gfx/CompositeHeavyweight_Liv0.png") {template_purchase_7(367, 21)}
+spriteset(spriteset_CompositeHeavyweight_Mail_Liv0,   "gfx/CompositeHeavyweight_Liv0.png") {template_7_repeat(367, 39)}
 
-
-switch (FEAT_TRAINS, SELF, switch_Mail_CompositeHeavyweight_Liv0_SpriteStack1, [
+switch (FEAT_TRAINS, SELF, switch_CompositeHeavyweight_Mail_Liv0_SpriteStack1, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_CompositeHeavyweight_Liv0;
+    0: spriteset_CompositeHeavyweight_Mail_Liv0;
     1: spriteset_CompositeHeavyweight_EOTD_Mail;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_CompositeHeavyweight_Liv0_rearcheck1, position_in_consist_from_end){
-    0 : switch_Mail_CompositeHeavyweight_Liv0_SpriteStack1;
-    return spriteset_Mail_CompositeHeavyweight_Liv0;
+switch(FEAT_TRAINS, SELF, switch_CompositeHeavyweight_Mail_Liv0_rearcheck1, position_in_consist_from_end){
+    0 : switch_CompositeHeavyweight_Mail_Liv0_SpriteStack1;
+    return spriteset_CompositeHeavyweight_Mail_Liv0;
 }
 
-switch (FEAT_TRAINS, SELF, switch_Mail_CompositeHeavyweight_Liv0_SpriteStack2, [
+switch (FEAT_TRAINS, SELF, switch_CompositeHeavyweight_Mail_Liv0_SpriteStack2, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_CompositeHeavyweight_Liv0;
+    0: spriteset_CompositeHeavyweight_Mail_Liv0;
     1: spriteset_CompositeHeavyweight_EOTD_Mail_r;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_CompositeHeavyweight_Liv0_rearcheck2, position_in_consist_from_end){
-    0 : switch_Mail_CompositeHeavyweight_Liv0_SpriteStack2;
-    return spriteset_Mail_CompositeHeavyweight_Liv0;
+switch(FEAT_TRAINS, SELF, switch_CompositeHeavyweight_Mail_Liv0_rearcheck2, position_in_consist_from_end){
+    0 : switch_CompositeHeavyweight_Mail_Liv0_SpriteStack2;
+    return spriteset_CompositeHeavyweight_Mail_Liv0;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_CompositeHeavyweight_Liv0_position, vehicle_is_flipped) {
- 0: switch_Mail_CompositeHeavyweight_Liv0_rearcheck1;
- 1: switch_Mail_CompositeHeavyweight_Liv0_rearcheck2;
+switch(FEAT_TRAINS, SELF, switch_CompositeHeavyweight_Mail_Liv0_position, vehicle_is_flipped) {
+ 0: switch_CompositeHeavyweight_Mail_Liv0_rearcheck1;
+ 1: switch_CompositeHeavyweight_Mail_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_Mail_CompositeHeavyweight_Liv0, 11020) {
+const CompositeHeavyweight_Mail_Liv0_ID = (CompositeHeavyweight_Observation_Liv0_ID + 50);
+
+item (FEAT_TRAINS, Item_CompositeHeavyweight_Mail_Liv0, CompositeHeavyweight_Mail_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        bitmask(CC_PIECE_GOODS, CC_EXPRESS, CC_ARMOURED);
-        cargo_allow_refit:               [ MAIL, GOOD, FOOD, BEER, FRUT, FISH, VALU, GOLD, DIAM, DYES, ENSP, FERT, MILK, MNSP, FMSP];
-		cargo_disallow_refit: [PASS, TOUR, COAL, OIL_, LVST, GRAI, WOOD, IORE, STEL, PAPR, WHEA, RUBR, MAIZ, CORE, WATR, SUGR, TOYS, BATT, SWET, TOFF, COLA, CTCD, BUBL, PLST, FZDR, AORE, BDMT, BRCK, CERA, CERE, CLAY, CMNT, COPR, FICR, GLAS, GRVL, JAVA, LIME, OLSD, PETR, PLAS, POTA, RCYC, RFPR, SAND, SCMT, SGBT, SGCN, SULP, VEHI, VPTS, WDPR, WOOL, URAN, YETI, YETY];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       bitmask (CC_MAIL, CC_EXPRESS);
+		default_cargo_type:				MAIL;
+//		cargo_allow_refit:              [];    
+
+        name:                           string(STR_NAME_COMPOSITEHEAVYWEIGHT_MAIL);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              CompositeHeavyweight_IntroDate;		
+		length:                         CompositeHeavyweight_Mail_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							CompositeHeavyweight_Speed mph;
+		cost_factor:					CompositeHeavyweight_Mail_CostFactor;
+		running_cost_factor:			CompositeHeavyweight_Mail_RunningCostFactor;
+		cargo_capacity: 				(CompositeHeavyweight_Mail_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							CompositeHeavyweight_Mail_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            7;
-        cost_factor:                    105;
-        running_cost_factor:            1;
-        loading_speed:                    10;
-
-//        variant_group: Item_Mail_CompositeHeavyweight_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_MAIL_COMPOSITEHEAVYWEIGHT);
-        introduction_date:                date(1907, 1, 1);
-
-        speed:                            110 mph;
-        weight:                            24 ton;
-        cargo_capacity:                    45/param_capacity_mod;
-    }
+//        variant_group: 					Item_CompositeHeavyweight_Mail_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_Mail_CompositeHeavyweight_Liv0_position;
-    purchase:                            spriteset_Mail_CompositeHeavyweight_Liv0_Purchase;
-    additional_text: string(STR_INFO_MAIL_COMPOSITEHEAVYWEIGHT);
+    default:                            switch_CompositeHeavyweight_Mail_Liv0_position;
+    purchase:                           spriteset_CompositeHeavyweight_Mail_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_COMPOSITEHEAVYWEIGHT_MAIL);
+	cargo_capacity: 					(CompositeHeavyweight_Mail_CargoCapacity / param_capacity_mod);
 }
 }
 
 spriteset(spriteset_Budd_Lightweight_EOTD,   "gfx/Budd_Lightweight_EOTD.png") {template_8(7, 39)}
 spriteset(spriteset_Budd_Lightweight_EOTD_r,   "gfx/Budd_Lightweight_EOTD.png") {template_8_r(7, 39)}
-spriteset(spriteset_Budd_Lightweight_EOTD_Alt,   "gfx/Budd_Lightweight_EOTD.png") {template_8(187, 39)}
+
+//ID
+const Budd_Lightweight_ID = 10900;
+//introduction_date
+const Budd_Lightweight_IntroDate = date(1936, 1, 1);
+//speed
+const Budd_Lightweight_Speed = 110;
+//cost_factor
+const Budd_Lightweight_CostFactor = 57;
+//running_cost_factor
+const Budd_Lightweight_RunningCostFactor = 24;
+//Cargo Capacity
+const Budd_Lightweight_CargoCapacity = 76;
+//weight
+const Budd_Lightweight_Weight = 28;
+const Budd_Lightweight_Mail_Weight = 28;
+//length
+const Budd_Lightweight_Length = 8;
 
 //Budd_Lightweight_Liv0
 spriteset(spriteset_Budd_Lightweight_Liv0_Purchase,   "gfx/Budd_Lightweight_Liv0.png") {template_purchase_8(7, 21)}
@@ -6970,130 +7169,151 @@ switch(FEAT_TRAINS, SELF, switch_Budd_Lightweight_Liv0_position, vehicle_is_flip
  1: switch_Budd_Lightweight_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_Budd_Lightweight_Liv0, 11320) {
+const Budd_Lightweight_Liv0_ID = (Budd_Lightweight_ID + Liv0_ID);
+
+item (FEAT_TRAINS, Item_Budd_Lightweight_Liv0, Budd_Lightweight_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_BUDD_LIGHTWEIGHT);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              Budd_Lightweight_IntroDate;		
+		length:                         Budd_Lightweight_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							Budd_Lightweight_Speed mph;
+		cost_factor:					Budd_Lightweight_CostFactor;
+		running_cost_factor:			Budd_Lightweight_RunningCostFactor;
+		cargo_capacity: 				(Budd_Lightweight_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Budd_Lightweight_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    115;
-        running_cost_factor:            2;
-        loading_speed:                    5;
-
-//        variant_group: Item_Budd_Lightweight_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_BUDD_LIGHTWEIGHT);
-        introduction_date:                date(1936, 1, 1);
-
-        speed:                            110 mph;
-        weight:                            28 ton;
-        cargo_capacity:                    78/param_capacity_mod;
-    }
+//        variant_group: 					Item_Budd_Lightweight_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_Budd_Lightweight_Liv0_position;
-    purchase:                            spriteset_Budd_Lightweight_Liv0_Purchase;
-    additional_text: string(STR_INFO_BUDD_LIGHTWEIGHT);
+    default:                            switch_Budd_Lightweight_Liv0_position;
+    purchase:                           spriteset_Budd_Lightweight_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_BUDD_LIGHTWEIGHT);
+	cargo_capacity: 					(Budd_Lightweight_CargoCapacity / param_capacity_mod);
 }
 }
 
-//Mail_Budd_Lightweight_Liv0
-spriteset(spriteset_Mail_Budd_Lightweight_Liv0_Purchase,   "gfx/Budd_Lightweight_Liv0.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Mail_Budd_Lightweight_Liv0,   "gfx/Budd_Lightweight_Liv0.png") {template_8_repeat(187, 39)}
+//Budd_Lightweight_Mail_Liv0
+spriteset(spriteset_Budd_Lightweight_Mail_Liv0_Purchase,   "gfx/Budd_Lightweight_Liv0.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_Budd_Lightweight_Mail_Liv0,   "gfx/Budd_Lightweight_Liv0.png") {template_8_repeat(187, 39)}
 
-
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Lightweight_Liv0_SpriteStack1, [
+switch (FEAT_TRAINS, SELF, switch_Budd_Lightweight_Mail_Liv0_SpriteStack1, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_Budd_Lightweight_Liv0;
+    0: spriteset_Budd_Lightweight_Mail_Liv0;
     1: spriteset_Budd_Lightweight_EOTD;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Lightweight_Liv0_rearcheck1, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Lightweight_Liv0_SpriteStack1;
-    return spriteset_Mail_Budd_Lightweight_Liv0;
+switch(FEAT_TRAINS, SELF, switch_Budd_Lightweight_Mail_Liv0_rearcheck1, position_in_consist_from_end){
+    0 : switch_Budd_Lightweight_Mail_Liv0_SpriteStack1;
+    return spriteset_Budd_Lightweight_Mail_Liv0;
 }
 
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Lightweight_Liv0_SpriteStack2, [
+switch (FEAT_TRAINS, SELF, switch_Budd_Lightweight_Mail_Liv0_SpriteStack2, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_Budd_Lightweight_Liv0;
+    0: spriteset_Budd_Lightweight_Mail_Liv0;
     1: spriteset_Budd_Lightweight_EOTD_r;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Lightweight_Liv0_rearcheck2, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Lightweight_Liv0_SpriteStack2;
-    return spriteset_Mail_Budd_Lightweight_Liv0;
+switch(FEAT_TRAINS, SELF, switch_Budd_Lightweight_Mail_Liv0_rearcheck2, position_in_consist_from_end){
+    0 : switch_Budd_Lightweight_Mail_Liv0_SpriteStack2;
+    return spriteset_Budd_Lightweight_Mail_Liv0;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Lightweight_Liv0_position, vehicle_is_flipped) {
- 0: switch_Mail_Budd_Lightweight_Liv0_rearcheck1;
- 1: switch_Mail_Budd_Lightweight_Liv0_rearcheck2;
+switch(FEAT_TRAINS, SELF, switch_Budd_Lightweight_Mail_Liv0_position, vehicle_is_flipped) {
+ 0: switch_Budd_Lightweight_Mail_Liv0_rearcheck1;
+ 1: switch_Budd_Lightweight_Mail_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_Mail_Budd_Lightweight_Liv0, 11330) {
+const Budd_Lightweight_Mail_Liv0_ID = (Budd_Lightweight_Liv0_ID + 50);
+
+item (FEAT_TRAINS, Item_Budd_Lightweight_Mail_Liv0, Budd_Lightweight_Mail_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        bitmask(CC_PIECE_GOODS, CC_EXPRESS, CC_ARMOURED);
-        cargo_allow_refit:               [ MAIL, GOOD, FOOD, BEER, FRUT, FISH, VALU, GOLD, DIAM, DYES, ENSP, FERT, MILK, MNSP, FMSP];
-		cargo_disallow_refit: [PASS, TOUR, COAL, OIL_, LVST, GRAI, WOOD, IORE, STEL, PAPR, WHEA, RUBR, MAIZ, CORE, WATR, SUGR, TOYS, BATT, SWET, TOFF, COLA, CTCD, BUBL, PLST, FZDR, AORE, BDMT, BRCK, CERA, CERE, CLAY, CMNT, COPR, FICR, GLAS, GRVL, JAVA, LIME, OLSD, PETR, PLAS, POTA, RCYC, RFPR, SAND, SCMT, SGBT, SGCN, SULP, VEHI, VPTS, WDPR, WOOL, URAN, YETI, YETY];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       bitmask (CC_MAIL, CC_EXPRESS);
+		default_cargo_type:				MAIL;
+//		cargo_allow_refit:              [];    
+
+        name:                           string(STR_NAME_BUDD_LIGHTWEIGHT_MAIL);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              Budd_Lightweight_IntroDate;		
+		length:                         Budd_Lightweight_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							Budd_Lightweight_Speed mph;
+		cost_factor:					Budd_Lightweight_CostFactor;
+		running_cost_factor:			Budd_Lightweight_RunningCostFactor;
+		cargo_capacity: 				(Budd_Lightweight_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Budd_Lightweight_Mail_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    105;
-        running_cost_factor:            1;
-        loading_speed:                    10;
-
-//        variant_group: Item_Mail_Budd_Lightweight_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_MAIL_BUDD_LIGHTWEIGHT);
-        introduction_date:                date(1936, 1, 1);
-
-        speed:                            110 mph;
-        weight:                            28 ton;
-        cargo_capacity:                    48/param_capacity_mod;
-    }
+//        variant_group: 					Item_Budd_Lightweight_Mail_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_Mail_Budd_Lightweight_Liv0_position;
-    purchase:                            spriteset_Mail_Budd_Lightweight_Liv0_Purchase;
-    additional_text: string(STR_INFO_MAIL_BUDD_LIGHTWEIGHT);
+    default:                            switch_Budd_Lightweight_Mail_Liv0_position;
+    purchase:                           spriteset_Budd_Lightweight_Mail_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_BUDD_LIGHTWEIGHT_MAIL);
+	cargo_capacity: 					(Budd_Lightweight_CargoCapacity / param_capacity_mod);
 }
 }
 
 spriteset(spriteset_Budd_StreamlinerCar_EOTD,   "gfx/Budd_StreamlinerCar_EOTD.png") {template_8(7, 39)}
 spriteset(spriteset_Budd_StreamlinerCar_EOTD_r,   "gfx/Budd_StreamlinerCar_EOTD.png") {template_8_r(7, 39)}
-spriteset(spriteset_Budd_StreamlinerCar_EOTD_Alt,   "gfx/Budd_StreamlinerCar_EOTD.png") {template_8(187, 39)}
+
+//ID
+const Budd_StreamlinerCar_ID = 11000;
+//introduction_date
+const Budd_StreamlinerCar_IntroDate = date(1936, 1, 1);
+//speed
+const Budd_StreamlinerCar_Speed = 115;
+//cost_factor
+const Budd_StreamlinerCar_CostFactor = 57;
+//running_cost_factor
+const Budd_StreamlinerCar_RunningCostFactor = 24;
+//Cargo Capacity
+const Budd_StreamlinerCar_CargoCapacity = 76;
+//weight
+const Budd_StreamlinerCar_Weight = 36;
+const Budd_StreamlinerCar_Mail_Weight = 36;
+//length
+const Budd_StreamlinerCar_Length = 8;
 
 //Budd_StreamlinerCar_Liv0
 spriteset(spriteset_Budd_StreamlinerCar_Liv0_Purchase,   "gfx/Budd_StreamlinerCar_Liv0.png") {template_purchase_8(7, 21)}
@@ -7130,130 +7350,151 @@ switch(FEAT_TRAINS, SELF, switch_Budd_StreamlinerCar_Liv0_position, vehicle_is_f
  1: switch_Budd_StreamlinerCar_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_Budd_StreamlinerCar_Liv0, 11340) {
+const Budd_StreamlinerCar_Liv0_ID = (Budd_StreamlinerCar_ID + Liv0_ID);
+
+item (FEAT_TRAINS, Item_Budd_StreamlinerCar_Liv0, Budd_StreamlinerCar_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_BUDD_STREAMLINERCAR);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              Budd_StreamlinerCar_IntroDate;		
+		length:                         Budd_StreamlinerCar_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							Budd_StreamlinerCar_Speed mph;
+		cost_factor:					Budd_StreamlinerCar_CostFactor;
+		running_cost_factor:			Budd_StreamlinerCar_RunningCostFactor;
+		cargo_capacity: 				(Budd_StreamlinerCar_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Budd_StreamlinerCar_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    115;
-        running_cost_factor:            2;
-        loading_speed:                    5;
-
-//        variant_group: Item_Budd_StreamlinerCar_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_BUDD_STREAMLINERCAR);
-        introduction_date:                date(1936, 1, 1);
-
-        speed:                            115 mph;
-        weight:                            36 ton;
-        cargo_capacity:                    90/param_capacity_mod;
-    }
+//        variant_group: 					Item_Budd_StreamlinerCar_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_Budd_StreamlinerCar_Liv0_position;
-    purchase:                            spriteset_Budd_StreamlinerCar_Liv0_Purchase;
-    additional_text: string(STR_INFO_BUDD_STREAMLINERCAR);
+    default:                            switch_Budd_StreamlinerCar_Liv0_position;
+    purchase:                           spriteset_Budd_StreamlinerCar_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_BUDD_STREAMLINERCAR);
+	cargo_capacity: 					(Budd_StreamlinerCar_CargoCapacity / param_capacity_mod);
 }
 }
 
-//Mail_Budd_StreamlinerCar_Liv0
-spriteset(spriteset_Mail_Budd_StreamlinerCar_Liv0_Purchase,   "gfx/Budd_StreamlinerCar_Liv0.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Mail_Budd_StreamlinerCar_Liv0,   "gfx/Budd_StreamlinerCar_Liv0.png") {template_8_repeat(187, 39)}
+//Budd_StreamlinerCar_Mail_Liv0
+spriteset(spriteset_Budd_StreamlinerCar_Mail_Liv0_Purchase,   "gfx/Budd_StreamlinerCar_Liv0.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_Budd_StreamlinerCar_Mail_Liv0,   "gfx/Budd_StreamlinerCar_Liv0.png") {template_8_repeat(187, 39)}
 
-
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_StreamlinerCar_Liv0_SpriteStack1, [
+switch (FEAT_TRAINS, SELF, switch_Budd_StreamlinerCar_Mail_Liv0_SpriteStack1, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_Budd_StreamlinerCar_Liv0;
+    0: spriteset_Budd_StreamlinerCar_Mail_Liv0;
     1: spriteset_Budd_StreamlinerCar_EOTD;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_StreamlinerCar_Liv0_rearcheck1, position_in_consist_from_end){
-    0 : switch_Mail_Budd_StreamlinerCar_Liv0_SpriteStack1;
-    return spriteset_Mail_Budd_StreamlinerCar_Liv0;
+switch(FEAT_TRAINS, SELF, switch_Budd_StreamlinerCar_Mail_Liv0_rearcheck1, position_in_consist_from_end){
+    0 : switch_Budd_StreamlinerCar_Mail_Liv0_SpriteStack1;
+    return spriteset_Budd_StreamlinerCar_Mail_Liv0;
 }
 
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_StreamlinerCar_Liv0_SpriteStack2, [
+switch (FEAT_TRAINS, SELF, switch_Budd_StreamlinerCar_Mail_Liv0_SpriteStack2, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_Budd_StreamlinerCar_Liv0;
+    0: spriteset_Budd_StreamlinerCar_Mail_Liv0;
     1: spriteset_Budd_StreamlinerCar_EOTD_r;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_StreamlinerCar_Liv0_rearcheck2, position_in_consist_from_end){
-    0 : switch_Mail_Budd_StreamlinerCar_Liv0_SpriteStack2;
-    return spriteset_Mail_Budd_StreamlinerCar_Liv0;
+switch(FEAT_TRAINS, SELF, switch_Budd_StreamlinerCar_Mail_Liv0_rearcheck2, position_in_consist_from_end){
+    0 : switch_Budd_StreamlinerCar_Mail_Liv0_SpriteStack2;
+    return spriteset_Budd_StreamlinerCar_Mail_Liv0;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_StreamlinerCar_Liv0_position, vehicle_is_flipped) {
- 0: switch_Mail_Budd_StreamlinerCar_Liv0_rearcheck1;
- 1: switch_Mail_Budd_StreamlinerCar_Liv0_rearcheck2;
+switch(FEAT_TRAINS, SELF, switch_Budd_StreamlinerCar_Mail_Liv0_position, vehicle_is_flipped) {
+ 0: switch_Budd_StreamlinerCar_Mail_Liv0_rearcheck1;
+ 1: switch_Budd_StreamlinerCar_Mail_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_Mail_Budd_StreamlinerCar_Liv0, 11350) {
+const Budd_StreamlinerCar_Mail_Liv0_ID = (Budd_StreamlinerCar_Liv0_ID + 50);
+
+item (FEAT_TRAINS, Item_Budd_StreamlinerCar_Mail_Liv0, Budd_StreamlinerCar_Mail_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        bitmask(CC_PIECE_GOODS, CC_EXPRESS, CC_ARMOURED);
-        cargo_allow_refit:               [ MAIL, GOOD, FOOD, BEER, FRUT, FISH, VALU, GOLD, DIAM, DYES, ENSP, FERT, MILK, MNSP, FMSP];
-		cargo_disallow_refit: [PASS, TOUR, COAL, OIL_, LVST, GRAI, WOOD, IORE, STEL, PAPR, WHEA, RUBR, MAIZ, CORE, WATR, SUGR, TOYS, BATT, SWET, TOFF, COLA, CTCD, BUBL, PLST, FZDR, AORE, BDMT, BRCK, CERA, CERE, CLAY, CMNT, COPR, FICR, GLAS, GRVL, JAVA, LIME, OLSD, PETR, PLAS, POTA, RCYC, RFPR, SAND, SCMT, SGBT, SGCN, SULP, VEHI, VPTS, WDPR, WOOL, URAN, YETI, YETY];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       bitmask (CC_MAIL, CC_EXPRESS);
+		default_cargo_type:				MAIL;
+//		cargo_allow_refit:              [];    
+
+        name:                           string(STR_NAME_BUDD_STREAMLINERCAR_MAIL);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              Budd_StreamlinerCar_IntroDate;		
+		length:                         Budd_StreamlinerCar_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							Budd_StreamlinerCar_Speed mph;
+		cost_factor:					Budd_StreamlinerCar_CostFactor;
+		running_cost_factor:			Budd_StreamlinerCar_RunningCostFactor;
+		cargo_capacity: 				(Budd_StreamlinerCar_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Budd_StreamlinerCar_Mail_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    105;
-        running_cost_factor:            1;
-        loading_speed:                    10;
-
-//        variant_group: Item_Mail_Budd_StreamlinerCar_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_MAIL_BUDD_STREAMLINERCAR);
-        introduction_date:                date(1936, 1, 1);
-
-        speed:                            115 mph;
-        weight:                            36 ton;
-        cargo_capacity:                    50/param_capacity_mod;
-    }
+//        variant_group: 					Item_Budd_StreamlinerCar_Mail_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_Mail_Budd_StreamlinerCar_Liv0_position;
-    purchase:                            spriteset_Mail_Budd_StreamlinerCar_Liv0_Purchase;
-    additional_text: string(STR_INFO_MAIL_BUDD_STREAMLINERCAR);
+    default:                            switch_Budd_StreamlinerCar_Mail_Liv0_position;
+    purchase:                           spriteset_Budd_StreamlinerCar_Mail_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_BUDD_STREAMLINERCAR_MAIL);
+	cargo_capacity: 					(Budd_StreamlinerCar_CargoCapacity / param_capacity_mod);
 }
 }
 
 spriteset(spriteset_CorTen_LightweightCar_EOTD,   "gfx/CorTen_LightweightCar_EOTD.png") {template_8(7, 39)}
 spriteset(spriteset_CorTen_LightweightCar_EOTD_r,   "gfx/CorTen_LightweightCar_EOTD.png") {template_8_r(7, 39)}
-spriteset(spriteset_CorTen_LightweightCar_EOTD_Alt,   "gfx/CorTen_LightweightCar_EOTD.png") {template_8(187, 39)}
+
+//ID
+const CorTen_LightweightCar_ID = 11450;
+//introduction_date
+const CorTen_LightweightCar_IntroDate = date(1946, 1, 1);
+//speed
+const CorTen_LightweightCar_Speed = 110;
+//cost_factor
+const CorTen_LightweightCar_CostFactor = 59;
+//running_cost_factor
+const CorTen_LightweightCar_RunningCostFactor = 25;
+//Cargo Capacity
+const CorTen_LightweightCar_CargoCapacity = 79;
+//weight
+const CorTen_LightweightCar_Weight = 42;
+const CorTen_LightweightCar_Mail_Weight = 42;
+//length
+const CorTen_LightweightCar_Length = 8;
 
 //CorTen_LightweightCar_Liv0
 spriteset(spriteset_CorTen_LightweightCar_Liv0_Purchase,   "gfx/CorTen_LightweightCar_Liv0.png") {template_purchase_8(7, 21)}
@@ -7290,124 +7531,128 @@ switch(FEAT_TRAINS, SELF, switch_CorTen_LightweightCar_Liv0_position, vehicle_is
  1: switch_CorTen_LightweightCar_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_CorTen_LightweightCar_Liv0, 11440) {
+const CorTen_LightweightCar_Liv0_ID = (CorTen_LightweightCar_ID + Liv0_ID);
+
+item (FEAT_TRAINS, Item_CorTen_LightweightCar_Liv0, CorTen_LightweightCar_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_CORTEN_LIGHTWEIGHTCAR);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              CorTen_LightweightCar_IntroDate;		
+		length:                         CorTen_LightweightCar_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							CorTen_LightweightCar_Speed mph;
+		cost_factor:					CorTen_LightweightCar_CostFactor;
+		running_cost_factor:			CorTen_LightweightCar_RunningCostFactor;
+		cargo_capacity: 				(CorTen_LightweightCar_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							CorTen_LightweightCar_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    115;
-        running_cost_factor:            2;
-        loading_speed:                    5;
-
-//        variant_group: Item_CorTen_LightweightCar_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_CORTEN_LIGHTWEIGHTCAR);
-        introduction_date:                date(1946, 1, 1);
-
-        speed:                            110 mph;
-        weight:                            42 ton;
-        cargo_capacity:                    90/param_capacity_mod;
-    }
+//        variant_group: 					Item_CorTen_LightweightCar_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_CorTen_LightweightCar_Liv0_position;
-    purchase:                            spriteset_CorTen_LightweightCar_Liv0_Purchase;
-    additional_text: string(STR_INFO_CORTEN_LIGHTWEIGHTCAR);
+    default:                            switch_CorTen_LightweightCar_Liv0_position;
+    purchase:                           spriteset_CorTen_LightweightCar_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_CORTEN_LIGHTWEIGHTCAR);
+	cargo_capacity: 					(CorTen_LightweightCar_CargoCapacity / param_capacity_mod);
 }
 }
 
-//Mail_CorTen_LightweightCar_Liv0
-spriteset(spriteset_Mail_CorTen_LightweightCar_Liv0_Purchase,   "gfx/CorTen_LightweightCar_Liv0.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Mail_CorTen_LightweightCar_Liv0,   "gfx/CorTen_LightweightCar_Liv0.png") {template_8_repeat(187, 39)}
+//CorTen_LightweightCar_Mail_Liv0
+spriteset(spriteset_CorTen_LightweightCar_Mail_Liv0_Purchase,   "gfx/CorTen_LightweightCar_Liv0.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_CorTen_LightweightCar_Mail_Liv0,   "gfx/CorTen_LightweightCar_Liv0.png") {template_8_repeat(187, 39)}
 
-
-switch (FEAT_TRAINS, SELF, switch_Mail_CorTen_LightweightCar_Liv0_SpriteStack1, [
+switch (FEAT_TRAINS, SELF, switch_CorTen_LightweightCar_Mail_Liv0_SpriteStack1, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_CorTen_LightweightCar_Liv0;
+    0: spriteset_CorTen_LightweightCar_Mail_Liv0;
     1: spriteset_CorTen_LightweightCar_EOTD;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_CorTen_LightweightCar_Liv0_rearcheck1, position_in_consist_from_end){
-    0 : switch_Mail_CorTen_LightweightCar_Liv0_SpriteStack1;
-    return spriteset_Mail_CorTen_LightweightCar_Liv0;
+switch(FEAT_TRAINS, SELF, switch_CorTen_LightweightCar_Mail_Liv0_rearcheck1, position_in_consist_from_end){
+    0 : switch_CorTen_LightweightCar_Mail_Liv0_SpriteStack1;
+    return spriteset_CorTen_LightweightCar_Mail_Liv0;
 }
 
-switch (FEAT_TRAINS, SELF, switch_Mail_CorTen_LightweightCar_Liv0_SpriteStack2, [
+switch (FEAT_TRAINS, SELF, switch_CorTen_LightweightCar_Mail_Liv0_SpriteStack2, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_CorTen_LightweightCar_Liv0;
+    0: spriteset_CorTen_LightweightCar_Mail_Liv0;
     1: spriteset_CorTen_LightweightCar_EOTD_r;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_CorTen_LightweightCar_Liv0_rearcheck2, position_in_consist_from_end){
-    0 : switch_Mail_CorTen_LightweightCar_Liv0_SpriteStack2;
-    return spriteset_Mail_CorTen_LightweightCar_Liv0;
+switch(FEAT_TRAINS, SELF, switch_CorTen_LightweightCar_Mail_Liv0_rearcheck2, position_in_consist_from_end){
+    0 : switch_CorTen_LightweightCar_Mail_Liv0_SpriteStack2;
+    return spriteset_CorTen_LightweightCar_Mail_Liv0;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_CorTen_LightweightCar_Liv0_position, vehicle_is_flipped) {
- 0: switch_Mail_CorTen_LightweightCar_Liv0_rearcheck1;
- 1: switch_Mail_CorTen_LightweightCar_Liv0_rearcheck2;
+switch(FEAT_TRAINS, SELF, switch_CorTen_LightweightCar_Mail_Liv0_position, vehicle_is_flipped) {
+ 0: switch_CorTen_LightweightCar_Mail_Liv0_rearcheck1;
+ 1: switch_CorTen_LightweightCar_Mail_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_Mail_CorTen_LightweightCar_Liv0, 11450) {
+const CorTen_LightweightCar_Mail_Liv0_ID = (CorTen_LightweightCar_Liv0_ID + 50);
+
+item (FEAT_TRAINS, Item_CorTen_LightweightCar_Mail_Liv0, CorTen_LightweightCar_Mail_Liv0_ID) {
     property {
-        climates_available:                (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        bitmask(CC_PIECE_GOODS, CC_EXPRESS, CC_ARMOURED);
-        cargo_allow_refit:               [ MAIL, GOOD, FOOD, BEER, FRUT, FISH, VALU, GOLD, DIAM, DYES, ENSP, FERT, MILK, MNSP, FMSP];
-		cargo_disallow_refit: [PASS, TOUR, COAL, OIL_, LVST, GRAI, WOOD, IORE, STEL, PAPR, WHEA, RUBR, MAIZ, CORE, WATR, SUGR, TOYS, BATT, SWET, TOFF, COLA, CTCD, BUBL, PLST, FZDR, AORE, BDMT, BRCK, CERA, CERE, CLAY, CMNT, COPR, FICR, GLAS, GRVL, JAVA, LIME, OLSD, PETR, PLAS, POTA, RCYC, RFPR, SAND, SCMT, SGBT, SGCN, SULP, VEHI, VPTS, WDPR, WOOL, URAN, YETI, YETY];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       bitmask (CC_MAIL, CC_EXPRESS);
+		default_cargo_type:				MAIL;
+//		cargo_allow_refit:              [];    
+
+        name:                           string(STR_NAME_CORTEN_LIGHTWEIGHTCAR_MAIL);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              CorTen_LightweightCar_IntroDate;		
+		length:                         CorTen_LightweightCar_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							CorTen_LightweightCar_Speed mph;
+		cost_factor:					CorTen_LightweightCar_CostFactor;
+		running_cost_factor:			CorTen_LightweightCar_RunningCostFactor;
+		cargo_capacity: 				(CorTen_LightweightCar_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							CorTen_LightweightCar_Mail_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    105;
-        running_cost_factor:            1;
-        loading_speed:                    10;
-
-//        variant_group: Item_Mail_CorTen_LightweightCar_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_MAIL_CORTEN_LIGHTWEIGHTCAR);
-        introduction_date:                date(1946, 1, 1);
-
-        speed:                            110 mph;
-        weight:                            42 ton;
-        cargo_capacity:                    50/param_capacity_mod;
-    }
+//        variant_group: 					Item_CorTen_LightweightCar_Mail_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_Mail_CorTen_LightweightCar_Liv0_position;
-    purchase:                            spriteset_Mail_CorTen_LightweightCar_Liv0_Purchase;
-    additional_text: string(STR_INFO_MAIL_CORTEN_LIGHTWEIGHTCAR);
+    default:                            switch_CorTen_LightweightCar_Mail_Liv0_position;
+    purchase:                           spriteset_CorTen_LightweightCar_Mail_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_CORTEN_LIGHTWEIGHTCAR_MAIL);
+	cargo_capacity: 					(CorTen_LightweightCar_CargoCapacity / param_capacity_mod);
 }
 }
 
@@ -7416,7 +7661,7 @@ spriteset(spriteset_Budd_Classic_EOTD,   "gfx/Budd_Classic_EOTD.png") {template_
 spriteset(spriteset_Budd_Classic_EOTD_r,   "gfx/Budd_Classic_EOTD.png") {template_8_r(7, 39)}
 
 //ID
-const Budd_Classic_ID = 11460;
+const Budd_Classic_ID = 11550;
 //introduction_date
 const Budd_Classic_IntroDate = date(1948, 1, 1);
 //speed
@@ -7518,44 +7763,44 @@ item (FEAT_TRAINS, Item_Budd_Classic_Liv0, Budd_Classic_Liv0_ID) {
 }
 }
 
-//Mail_Budd_Classic_Liv0
-spriteset(spriteset_Mail_Budd_Classic_Liv0_Purchase,   "gfx/Budd_Classic_Liv0.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Mail_Budd_Classic_Liv0,   "gfx/Budd_Classic_Liv0.png") {template_8_repeat(187, 39)}
+//Budd_Classic_Mail_Liv0
+spriteset(spriteset_Budd_Classic_Mail_Liv0_Purchase,   "gfx/Budd_Classic_Liv0.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_Budd_Classic_Mail_Liv0,   "gfx/Budd_Classic_Liv0.png") {template_8_repeat(187, 39)}
 
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv0_SpriteStack1, [
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv0_SpriteStack1, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_Budd_Classic_Liv0;
+    0: spriteset_Budd_Classic_Mail_Liv0;
     1: spriteset_Budd_Classic_EOTD;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv0_rearcheck1, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Classic_Liv0_SpriteStack1;
-    return spriteset_Mail_Budd_Classic_Liv0;
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv0_rearcheck1, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Mail_Liv0_SpriteStack1;
+    return spriteset_Budd_Classic_Mail_Liv0;
 }
 
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv0_SpriteStack2, [
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv0_SpriteStack2, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_Budd_Classic_Liv0;
+    0: spriteset_Budd_Classic_Mail_Liv0;
     1: spriteset_Budd_Classic_EOTD_r;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv0_rearcheck2, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Classic_Liv0_SpriteStack2;
-    return spriteset_Mail_Budd_Classic_Liv0;
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv0_rearcheck2, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Mail_Liv0_SpriteStack2;
+    return spriteset_Budd_Classic_Mail_Liv0;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv0_position, vehicle_is_flipped) {
- 0: switch_Mail_Budd_Classic_Liv0_rearcheck1;
- 1: switch_Mail_Budd_Classic_Liv0_rearcheck2;
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv0_position, vehicle_is_flipped) {
+ 0: switch_Budd_Classic_Mail_Liv0_rearcheck1;
+ 1: switch_Budd_Classic_Mail_Liv0_rearcheck2;
 }
 
-const Mail_Budd_Classic_Liv0_ID = (Budd_Classic_Liv0_ID + 10);
+const Budd_Classic_Mail_Liv0_ID = (Budd_Classic_Liv0_ID + 50);
 
-item (FEAT_TRAINS, Item_Mail_Budd_Classic_Liv0, Mail_Budd_Classic_Liv0_ID) {
+item (FEAT_TRAINS, Item_Budd_Classic_Mail_Liv0, Budd_Classic_Mail_Liv0_ID) {
     property {
 		sprite_id:                      SPRITE_ID_NEW_TRAIN;
 		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
@@ -7569,7 +7814,7 @@ item (FEAT_TRAINS, Item_Mail_Budd_Classic_Liv0, Mail_Budd_Classic_Liv0_ID) {
 		default_cargo_type:				MAIL;
 //		cargo_allow_refit:              [];    
 
-        name:                           string(STR_NAME_MAIL_BUDD_CLASSIC);
+        name:                           string(STR_NAME_BUDD_CLASSIC_MAIL);
 		
 		refit_cost:                     0;
         dual_headed:                    0;
@@ -7587,20 +7832,866 @@ item (FEAT_TRAINS, Item_Mail_Budd_Classic_Liv0, Mail_Budd_Classic_Liv0_ID) {
 		power:							0 hp;
 		weight:							Budd_Classic_Weight ton;
 
-//        variant_group: 					Item_Mail_Budd_Classic_Liv0;
+//        variant_group: 					Item_Budd_Classic_Mail_Liv0;
 //        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
 	}
     graphics {
-    default:                            switch_Mail_Budd_Classic_Liv0_position;
-    purchase:                           spriteset_Mail_Budd_Classic_Liv0;
-    additional_text: 					string(STR_INFO_MAIL_BUDD_CLASSIC);
+    default:                            switch_Budd_Classic_Mail_Liv0_position;
+    purchase:                           spriteset_Budd_Classic_Mail_Liv0;
+    additional_text: 					string(STR_INFO_BUDD_CLASSIC_MAIL);
+	cargo_capacity: 					(Budd_Classic_CargoCapacity / param_capacity_mod);
+}
+}
+
+//Budd_Classic_Liv1
+spriteset(spriteset_Budd_Classic_Liv1_Purchase,   "gfx/Budd_Classic_Liv1.png") {template_purchase_8(7, 21)}
+spriteset(spriteset_Budd_Classic_Liv1,   "gfx/Budd_Classic_Liv1.png") {template_8(7, 39)}
+spriteset(spriteset_Budd_Classic_Liv1_Diner,   "gfx/Budd_Classic_Liv1.png") {template_8(7, 69)}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv1_dinerposition, position_in_consist - position_in_consist_from_end) {
+ 0..1: spriteset_Budd_Classic_Liv1_Diner;
+  spriteset_Budd_Classic_Liv1;
+}
+
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Liv1_SpriteStack1, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: switch_Budd_Classic_Liv1_dinerposition;
+    1: spriteset_Budd_Classic_EOTD;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv1_rearcheck1, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Liv1_SpriteStack1;
+    return switch_Budd_Classic_Liv1_dinerposition;
+}
+
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Liv1_SpriteStack2, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: switch_Budd_Classic_Liv1_dinerposition;
+    1: spriteset_Budd_Classic_EOTD_r;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv1_rearcheck2, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Liv1_SpriteStack2;
+    return switch_Budd_Classic_Liv1_dinerposition;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv1_position, vehicle_is_flipped) {
+ 0: switch_Budd_Classic_Liv1_rearcheck1;
+ 1: switch_Budd_Classic_Liv1_rearcheck2;
+}
+
+const Budd_Classic_Liv1_ID = (Budd_Classic_ID + Liv1_ID);
+
+item (FEAT_TRAINS, Item_Budd_Classic_Liv1, Budd_Classic_Liv1_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             ALL_CLIMATES;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_BUDD_CLASSIC);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              Budd_Classic_IntroDate;		
+		length:                         Budd_Classic_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							Budd_Classic_Speed mph;
+		cost_factor:					Budd_Classic_CostFactor;
+		running_cost_factor:			Budd_Classic_RunningCostFactor;
+		cargo_capacity: 				(Budd_Classic_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Budd_Classic_Weight ton;
+
+        variant_group: 					Item_Budd_Classic_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
+    graphics {
+    default:                            switch_Budd_Classic_Liv1_position;
+    purchase:                           spriteset_Budd_Classic_Liv1;
+    additional_text: 					string(STR_INFO_BUDD_CLASSIC);
+	cargo_capacity: 					(Budd_Classic_CargoCapacity / param_capacity_mod);
+}
+}
+
+//Budd_Classic_Mail_Liv1
+spriteset(spriteset_Budd_Classic_Mail_Liv1_Purchase,   "gfx/Budd_Classic_Liv1.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_Budd_Classic_Mail_Liv1,   "gfx/Budd_Classic_Liv1.png") {template_8_repeat(187, 39)}
+
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv1_SpriteStack1, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Budd_Classic_Mail_Liv1;
+    1: spriteset_Budd_Classic_EOTD;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv1_rearcheck1, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Mail_Liv1_SpriteStack1;
+    return spriteset_Budd_Classic_Mail_Liv1;
+}
+
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv1_SpriteStack2, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Budd_Classic_Mail_Liv1;
+    1: spriteset_Budd_Classic_EOTD_r;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv1_rearcheck2, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Mail_Liv1_SpriteStack2;
+    return spriteset_Budd_Classic_Mail_Liv1;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv1_position, vehicle_is_flipped) {
+ 0: switch_Budd_Classic_Mail_Liv1_rearcheck1;
+ 1: switch_Budd_Classic_Mail_Liv1_rearcheck2;
+}
+
+const Budd_Classic_Mail_Liv1_ID = (Budd_Classic_Liv1_ID + 50);
+
+item (FEAT_TRAINS, Item_Budd_Classic_Mail_Liv1, Budd_Classic_Mail_Liv1_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             ALL_CLIMATES;
+		refittable_cargo_classes:       bitmask (CC_MAIL, CC_EXPRESS);
+		default_cargo_type:				MAIL;
+//		cargo_allow_refit:              [];    
+
+        name:                           string(STR_NAME_BUDD_CLASSIC_MAIL);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              Budd_Classic_IntroDate;		
+		length:                         Budd_Classic_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							Budd_Classic_Speed mph;
+		cost_factor:					Budd_Classic_CostFactor;
+		running_cost_factor:			Budd_Classic_RunningCostFactor;
+		cargo_capacity: 				(Budd_Classic_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Budd_Classic_Weight ton;
+
+        variant_group: 					Item_Budd_Classic_Mail_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
+    graphics {
+    default:                            switch_Budd_Classic_Mail_Liv1_position;
+    purchase:                           spriteset_Budd_Classic_Mail_Liv1;
+    additional_text: 					string(STR_INFO_BUDD_CLASSIC_MAIL);
+	cargo_capacity: 					(Budd_Classic_CargoCapacity / param_capacity_mod);
+}
+}
+
+//Budd_Classic_Liv2
+spriteset(spriteset_Budd_Classic_Liv2_Purchase,   "gfx/Budd_Classic_Liv2.png") {template_purchase_8(7, 21)}
+spriteset(spriteset_Budd_Classic_Liv2,   "gfx/Budd_Classic_Liv2.png") {template_8(7, 39)}
+spriteset(spriteset_Budd_Classic_Liv2_Diner,   "gfx/Budd_Classic_Liv2.png") {template_8(7, 69)}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv2_dinerposition, position_in_consist - position_in_consist_from_end) {
+ 0..1: spriteset_Budd_Classic_Liv2_Diner;
+  spriteset_Budd_Classic_Liv2;
+}
+
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Liv2_SpriteStack1, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: switch_Budd_Classic_Liv2_dinerposition;
+    1: spriteset_Budd_Classic_EOTD;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv2_rearcheck1, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Liv2_SpriteStack1;
+    return switch_Budd_Classic_Liv2_dinerposition;
+}
+
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Liv2_SpriteStack2, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: switch_Budd_Classic_Liv2_dinerposition;
+    1: spriteset_Budd_Classic_EOTD_r;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv2_rearcheck2, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Liv2_SpriteStack2;
+    return switch_Budd_Classic_Liv2_dinerposition;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv2_position, vehicle_is_flipped) {
+ 0: switch_Budd_Classic_Liv2_rearcheck1;
+ 1: switch_Budd_Classic_Liv2_rearcheck2;
+}
+
+const Budd_Classic_Liv2_ID = (Budd_Classic_ID + Liv2_ID);
+
+item (FEAT_TRAINS, Item_Budd_Classic_Liv2, Budd_Classic_Liv2_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             ALL_CLIMATES;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_BUDD_CLASSIC);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              Budd_Classic_IntroDate;		
+		length:                         Budd_Classic_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							Budd_Classic_Speed mph;
+		cost_factor:					Budd_Classic_CostFactor;
+		running_cost_factor:			Budd_Classic_RunningCostFactor;
+		cargo_capacity: 				(Budd_Classic_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Budd_Classic_Weight ton;
+
+        variant_group: 					Item_Budd_Classic_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
+    graphics {
+    default:                            switch_Budd_Classic_Liv2_position;
+    purchase:                           spriteset_Budd_Classic_Liv2;
+    additional_text: 					string(STR_INFO_BUDD_CLASSIC);
+	cargo_capacity: 					(Budd_Classic_CargoCapacity / param_capacity_mod);
+}
+}
+
+//Budd_Classic_Mail_Liv2
+spriteset(spriteset_Budd_Classic_Mail_Liv2_Purchase,   "gfx/Budd_Classic_Liv2.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_Budd_Classic_Mail_Liv2,   "gfx/Budd_Classic_Liv2.png") {template_8_repeat(187, 39)}
+
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv2_SpriteStack1, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Budd_Classic_Mail_Liv2;
+    1: spriteset_Budd_Classic_EOTD;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv2_rearcheck1, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Mail_Liv2_SpriteStack1;
+    return spriteset_Budd_Classic_Mail_Liv2;
+}
+
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv2_SpriteStack2, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Budd_Classic_Mail_Liv2;
+    1: spriteset_Budd_Classic_EOTD_r;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv2_rearcheck2, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Mail_Liv2_SpriteStack2;
+    return spriteset_Budd_Classic_Mail_Liv2;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv2_position, vehicle_is_flipped) {
+ 0: switch_Budd_Classic_Mail_Liv2_rearcheck1;
+ 1: switch_Budd_Classic_Mail_Liv2_rearcheck2;
+}
+
+const Budd_Classic_Mail_Liv2_ID = (Budd_Classic_Liv2_ID + 50);
+
+item (FEAT_TRAINS, Item_Budd_Classic_Mail_Liv2, Budd_Classic_Mail_Liv2_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             ALL_CLIMATES;
+		refittable_cargo_classes:       bitmask (CC_MAIL, CC_EXPRESS);
+		default_cargo_type:				MAIL;
+//		cargo_allow_refit:              [];    
+
+        name:                           string(STR_NAME_BUDD_CLASSIC_MAIL);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              Budd_Classic_IntroDate;		
+		length:                         Budd_Classic_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							Budd_Classic_Speed mph;
+		cost_factor:					Budd_Classic_CostFactor;
+		running_cost_factor:			Budd_Classic_RunningCostFactor;
+		cargo_capacity: 				(Budd_Classic_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Budd_Classic_Weight ton;
+
+        variant_group: 					Item_Budd_Classic_Mail_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
+    graphics {
+    default:                            switch_Budd_Classic_Mail_Liv2_position;
+    purchase:                           spriteset_Budd_Classic_Mail_Liv2;
+    additional_text: 					string(STR_INFO_BUDD_CLASSIC_MAIL);
+	cargo_capacity: 					(Budd_Classic_CargoCapacity / param_capacity_mod);
+}
+}
+
+//Budd_Classic_Liv3
+spriteset(spriteset_Budd_Classic_Liv3_Purchase,   "gfx/Budd_Classic_Liv3.png") {template_purchase_8(7, 21)}
+spriteset(spriteset_Budd_Classic_Liv3,   "gfx/Budd_Classic_Liv3.png") {template_8(7, 39)}
+spriteset(spriteset_Budd_Classic_Liv3_Diner,   "gfx/Budd_Classic_Liv3.png") {template_8(7, 69)}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv3_dinerposition, position_in_consist - position_in_consist_from_end) {
+ 0..1: spriteset_Budd_Classic_Liv3_Diner;
+  spriteset_Budd_Classic_Liv3;
+}
+
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Liv3_SpriteStack1, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: switch_Budd_Classic_Liv3_dinerposition;
+    1: spriteset_Budd_Classic_EOTD;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv3_rearcheck1, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Liv3_SpriteStack1;
+    return switch_Budd_Classic_Liv3_dinerposition;
+}
+
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Liv3_SpriteStack2, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: switch_Budd_Classic_Liv3_dinerposition;
+    1: spriteset_Budd_Classic_EOTD_r;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv3_rearcheck2, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Liv3_SpriteStack2;
+    return switch_Budd_Classic_Liv3_dinerposition;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv3_position, vehicle_is_flipped) {
+ 0: switch_Budd_Classic_Liv3_rearcheck1;
+ 1: switch_Budd_Classic_Liv3_rearcheck2;
+}
+
+const Budd_Classic_Liv3_ID = (Budd_Classic_ID + Liv3_ID);
+
+item (FEAT_TRAINS, Item_Budd_Classic_Liv3, Budd_Classic_Liv3_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             ALL_CLIMATES;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_BUDD_CLASSIC);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              Budd_Classic_IntroDate;		
+		length:                         Budd_Classic_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							Budd_Classic_Speed mph;
+		cost_factor:					Budd_Classic_CostFactor;
+		running_cost_factor:			Budd_Classic_RunningCostFactor;
+		cargo_capacity: 				(Budd_Classic_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Budd_Classic_Weight ton;
+
+        variant_group: 					Item_Budd_Classic_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
+    graphics {
+    default:                            switch_Budd_Classic_Liv3_position;
+    purchase:                           spriteset_Budd_Classic_Liv3;
+    additional_text: 					string(STR_INFO_BUDD_CLASSIC);
+	cargo_capacity: 					(Budd_Classic_CargoCapacity / param_capacity_mod);
+}
+}
+
+//Budd_Classic_Mail_Liv3
+spriteset(spriteset_Budd_Classic_Mail_Liv3_Purchase,   "gfx/Budd_Classic_Liv3.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_Budd_Classic_Mail_Liv3,   "gfx/Budd_Classic_Liv3.png") {template_8_repeat(187, 39)}
+
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv3_SpriteStack1, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Budd_Classic_Mail_Liv3;
+    1: spriteset_Budd_Classic_EOTD;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv3_rearcheck1, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Mail_Liv3_SpriteStack1;
+    return spriteset_Budd_Classic_Mail_Liv3;
+}
+
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv3_SpriteStack2, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Budd_Classic_Mail_Liv3;
+    1: spriteset_Budd_Classic_EOTD_r;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv3_rearcheck2, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Mail_Liv3_SpriteStack2;
+    return spriteset_Budd_Classic_Mail_Liv3;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv3_position, vehicle_is_flipped) {
+ 0: switch_Budd_Classic_Mail_Liv3_rearcheck1;
+ 1: switch_Budd_Classic_Mail_Liv3_rearcheck2;
+}
+
+const Budd_Classic_Mail_Liv3_ID = (Budd_Classic_Liv3_ID + 50);
+
+item (FEAT_TRAINS, Item_Budd_Classic_Mail_Liv3, Budd_Classic_Mail_Liv3_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             ALL_CLIMATES;
+		refittable_cargo_classes:       bitmask (CC_MAIL, CC_EXPRESS);
+		default_cargo_type:				MAIL;
+//		cargo_allow_refit:              [];    
+
+        name:                           string(STR_NAME_BUDD_CLASSIC_MAIL);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              Budd_Classic_IntroDate;		
+		length:                         Budd_Classic_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							Budd_Classic_Speed mph;
+		cost_factor:					Budd_Classic_CostFactor;
+		running_cost_factor:			Budd_Classic_RunningCostFactor;
+		cargo_capacity: 				(Budd_Classic_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Budd_Classic_Weight ton;
+
+        variant_group: 					Item_Budd_Classic_Mail_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
+    graphics {
+    default:                            switch_Budd_Classic_Mail_Liv3_position;
+    purchase:                           spriteset_Budd_Classic_Mail_Liv3;
+    additional_text: 					string(STR_INFO_BUDD_CLASSIC_MAIL);
+	cargo_capacity: 					(Budd_Classic_CargoCapacity / param_capacity_mod);
+}
+}
+
+//Budd_Classic_Liv4
+spriteset(spriteset_Budd_Classic_Liv4_Purchase,   "gfx/Budd_Classic_Liv4.png") {template_purchase_8(7, 21)}
+spriteset(spriteset_Budd_Classic_Liv4,   "gfx/Budd_Classic_Liv4.png") {template_8(7, 39)}
+spriteset(spriteset_Budd_Classic_Liv4_Diner,   "gfx/Budd_Classic_Liv4.png") {template_8(7, 69)}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv4_dinerposition, position_in_consist - position_in_consist_from_end) {
+ 0..1: spriteset_Budd_Classic_Liv4_Diner;
+  spriteset_Budd_Classic_Liv4;
+}
+
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Liv4_SpriteStack1, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: switch_Budd_Classic_Liv4_dinerposition;
+    1: spriteset_Budd_Classic_EOTD;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv4_rearcheck1, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Liv4_SpriteStack1;
+    return switch_Budd_Classic_Liv4_dinerposition;
+}
+
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Liv4_SpriteStack2, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: switch_Budd_Classic_Liv4_dinerposition;
+    1: spriteset_Budd_Classic_EOTD_r;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv4_rearcheck2, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Liv4_SpriteStack2;
+    return switch_Budd_Classic_Liv4_dinerposition;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv4_position, vehicle_is_flipped) {
+ 0: switch_Budd_Classic_Liv4_rearcheck1;
+ 1: switch_Budd_Classic_Liv4_rearcheck2;
+}
+
+const Budd_Classic_Liv4_ID = (Budd_Classic_ID + Liv4_ID);
+
+item (FEAT_TRAINS, Item_Budd_Classic_Liv4, Budd_Classic_Liv4_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             ALL_CLIMATES;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_BUDD_CLASSIC);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              Budd_Classic_IntroDate;		
+		length:                         Budd_Classic_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							Budd_Classic_Speed mph;
+		cost_factor:					Budd_Classic_CostFactor;
+		running_cost_factor:			Budd_Classic_RunningCostFactor;
+		cargo_capacity: 				(Budd_Classic_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Budd_Classic_Weight ton;
+
+        variant_group: 					Item_Budd_Classic_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
+    graphics {
+    default:                            switch_Budd_Classic_Liv4_position;
+    purchase:                           spriteset_Budd_Classic_Liv4;
+    additional_text: 					string(STR_INFO_BUDD_CLASSIC);
+	cargo_capacity: 					(Budd_Classic_CargoCapacity / param_capacity_mod);
+}
+}
+
+//Budd_Classic_Mail_Liv4
+spriteset(spriteset_Budd_Classic_Mail_Liv4_Purchase,   "gfx/Budd_Classic_Liv4.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_Budd_Classic_Mail_Liv4,   "gfx/Budd_Classic_Liv4.png") {template_8_repeat(187, 39)}
+
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv4_SpriteStack1, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Budd_Classic_Mail_Liv4;
+    1: spriteset_Budd_Classic_EOTD;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv4_rearcheck1, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Mail_Liv4_SpriteStack1;
+    return spriteset_Budd_Classic_Mail_Liv4;
+}
+
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv4_SpriteStack2, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Budd_Classic_Mail_Liv4;
+    1: spriteset_Budd_Classic_EOTD_r;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv4_rearcheck2, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Mail_Liv4_SpriteStack2;
+    return spriteset_Budd_Classic_Mail_Liv4;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv4_position, vehicle_is_flipped) {
+ 0: switch_Budd_Classic_Mail_Liv4_rearcheck1;
+ 1: switch_Budd_Classic_Mail_Liv4_rearcheck2;
+}
+
+const Budd_Classic_Mail_Liv4_ID = (Budd_Classic_Liv4_ID + 50);
+
+item (FEAT_TRAINS, Item_Budd_Classic_Mail_Liv4, Budd_Classic_Mail_Liv4_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             ALL_CLIMATES;
+		refittable_cargo_classes:       bitmask (CC_MAIL, CC_EXPRESS);
+		default_cargo_type:				MAIL;
+//		cargo_allow_refit:              [];    
+
+        name:                           string(STR_NAME_BUDD_CLASSIC_MAIL);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              Budd_Classic_IntroDate;		
+		length:                         Budd_Classic_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							Budd_Classic_Speed mph;
+		cost_factor:					Budd_Classic_CostFactor;
+		running_cost_factor:			Budd_Classic_RunningCostFactor;
+		cargo_capacity: 				(Budd_Classic_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Budd_Classic_Weight ton;
+
+        variant_group: 					Item_Budd_Classic_Mail_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
+    graphics {
+    default:                            switch_Budd_Classic_Mail_Liv4_position;
+    purchase:                           spriteset_Budd_Classic_Mail_Liv4;
+    additional_text: 					string(STR_INFO_BUDD_CLASSIC_MAIL);
+	cargo_capacity: 					(Budd_Classic_CargoCapacity / param_capacity_mod);
+}
+}
+
+//Budd_Classic_Liv5
+spriteset(spriteset_Budd_Classic_Liv5_Purchase,   "gfx/Budd_Classic_Liv5.png") {template_purchase_8(7, 21)}
+spriteset(spriteset_Budd_Classic_Liv5,   "gfx/Budd_Classic_Liv5.png") {template_8(7, 39)}
+spriteset(spriteset_Budd_Classic_Liv5_Diner,   "gfx/Budd_Classic_Liv5.png") {template_8(7, 69)}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv5_dinerposition, position_in_consist - position_in_consist_from_end) {
+ 0..1: spriteset_Budd_Classic_Liv5_Diner;
+  spriteset_Budd_Classic_Liv5;
+}
+
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Liv5_SpriteStack1, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: switch_Budd_Classic_Liv5_dinerposition;
+    1: spriteset_Budd_Classic_EOTD;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv5_rearcheck1, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Liv5_SpriteStack1;
+    return switch_Budd_Classic_Liv5_dinerposition;
+}
+
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Liv5_SpriteStack2, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: switch_Budd_Classic_Liv5_dinerposition;
+    1: spriteset_Budd_Classic_EOTD_r;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv5_rearcheck2, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Liv5_SpriteStack2;
+    return switch_Budd_Classic_Liv5_dinerposition;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv5_position, vehicle_is_flipped) {
+ 0: switch_Budd_Classic_Liv5_rearcheck1;
+ 1: switch_Budd_Classic_Liv5_rearcheck2;
+}
+
+const Budd_Classic_Liv5_ID = (Budd_Classic_ID + Liv5_ID);
+
+item (FEAT_TRAINS, Item_Budd_Classic_Liv5, Budd_Classic_Liv5_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             ALL_CLIMATES;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_BUDD_CLASSIC);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              Budd_Classic_IntroDate;		
+		length:                         Budd_Classic_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							Budd_Classic_Speed mph;
+		cost_factor:					Budd_Classic_CostFactor;
+		running_cost_factor:			Budd_Classic_RunningCostFactor;
+		cargo_capacity: 				(Budd_Classic_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Budd_Classic_Weight ton;
+
+        variant_group: 					Item_Budd_Classic_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
+    graphics {
+    default:                            switch_Budd_Classic_Liv5_position;
+    purchase:                           spriteset_Budd_Classic_Liv5;
+    additional_text: 					string(STR_INFO_BUDD_CLASSIC);
+	cargo_capacity: 					(Budd_Classic_CargoCapacity / param_capacity_mod);
+}
+}
+
+//Budd_Classic_Mail_Liv5
+spriteset(spriteset_Budd_Classic_Mail_Liv5_Purchase,   "gfx/Budd_Classic_Liv5.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_Budd_Classic_Mail_Liv5,   "gfx/Budd_Classic_Liv5.png") {template_8_repeat(187, 39)}
+
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv5_SpriteStack1, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Budd_Classic_Mail_Liv5;
+    1: spriteset_Budd_Classic_EOTD;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv5_rearcheck1, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Mail_Liv5_SpriteStack1;
+    return spriteset_Budd_Classic_Mail_Liv5;
+}
+
+switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv5_SpriteStack2, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Budd_Classic_Mail_Liv5;
+    1: spriteset_Budd_Classic_EOTD_r;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv5_rearcheck2, position_in_consist_from_end){
+    0 : switch_Budd_Classic_Mail_Liv5_SpriteStack2;
+    return spriteset_Budd_Classic_Mail_Liv5;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Mail_Liv5_position, vehicle_is_flipped) {
+ 0: switch_Budd_Classic_Mail_Liv5_rearcheck1;
+ 1: switch_Budd_Classic_Mail_Liv5_rearcheck2;
+}
+
+const Budd_Classic_Mail_Liv5_ID = (Budd_Classic_Liv5_ID + 50);
+
+item (FEAT_TRAINS, Item_Budd_Classic_Mail_Liv5, Budd_Classic_Mail_Liv5_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             ALL_CLIMATES;
+		refittable_cargo_classes:       bitmask (CC_MAIL, CC_EXPRESS);
+		default_cargo_type:				MAIL;
+//		cargo_allow_refit:              [];    
+
+        name:                           string(STR_NAME_BUDD_CLASSIC_MAIL);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              Budd_Classic_IntroDate;		
+		length:                         Budd_Classic_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							Budd_Classic_Speed mph;
+		cost_factor:					Budd_Classic_CostFactor;
+		running_cost_factor:			Budd_Classic_RunningCostFactor;
+		cargo_capacity: 				(Budd_Classic_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Budd_Classic_Weight ton;
+
+        variant_group: 					Item_Budd_Classic_Mail_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
+    graphics {
+    default:                            switch_Budd_Classic_Mail_Liv5_position;
+    purchase:                           spriteset_Budd_Classic_Mail_Liv5;
+    additional_text: 					string(STR_INFO_BUDD_CLASSIC_MAIL);
 	cargo_capacity: 					(Budd_Classic_CargoCapacity / param_capacity_mod);
 }
 }
 
 spriteset(spriteset_Budd_Keystone_EOTD,   "gfx/Budd_Keystone_EOTD.png") {template_8(7, 39)}
 spriteset(spriteset_Budd_Keystone_EOTD_r,   "gfx/Budd_Keystone_EOTD.png") {template_8_r(7, 39)}
-spriteset(spriteset_Budd_Keystone_EOTD_Alt,   "gfx/Budd_Keystone_EOTD.png") {template_8(187, 39)}
+
+//ID
+const Budd_Keystone_ID = 11750;
+//introduction_date
+const Budd_Keystone_IntroDate = date(1956, 1, 1);
+//speed
+const Budd_Keystone_Speed = 110;
+//cost_factor
+const Budd_Keystone_CostFactor = 61;
+//running_cost_factor
+const Budd_Keystone_RunningCostFactor = 26;
+//Cargo Capacity
+const Budd_Keystone_CargoCapacity = 82;
+//weight
+const Budd_Keystone_Weight = 41;
+//length
+const Budd_Keystone_Length = 8;
 
 //Budd_Keystone_Liv0
 spriteset(spriteset_Budd_Keystone_Liv0_Purchase,   "gfx/Budd_Keystone_Liv0.png") {template_purchase_8(7, 21)}
@@ -7637,51 +8728,70 @@ switch(FEAT_TRAINS, SELF, switch_Budd_Keystone_Liv0_position, vehicle_is_flipped
  1: switch_Budd_Keystone_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_Budd_Keystone_Liv0, 11540) {
+const Budd_Keystone_Liv0_ID = (Budd_Keystone_ID + Liv0_ID);
+
+item (FEAT_TRAINS, Item_Budd_Keystone_Liv0, Budd_Keystone_Liv0_ID) {
     property {
-        climates_available:                (param_PrototypeDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_BUDD_KEYSTONE);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              Budd_Keystone_IntroDate;		
+		length:                         Budd_Keystone_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							Budd_Keystone_Speed mph;
+		cost_factor:					Budd_Keystone_CostFactor;
+		running_cost_factor:			Budd_Keystone_RunningCostFactor;
+		cargo_capacity: 				(Budd_Keystone_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							Budd_Keystone_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    100;
-        running_cost_factor:            4;
-        loading_speed:                    5;
-
-//        variant_group: Item_Budd_Keystone_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_BUDD_KEYSTONE);
-        introduction_date:                date(1956, 1, 1);
-
-        speed:                            100 mph;
-        weight:                            41 ton;
-        cargo_capacity:                    82/param_capacity_mod;
-    }
+//        variant_group: 					Item_Budd_Keystone_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_Budd_Keystone_Liv0_position;
-    purchase:                            spriteset_Budd_Keystone_Liv0_Purchase;
-    additional_text: string(STR_INFO_BUDD_KEYSTONE);
+    default:                            switch_Budd_Keystone_Liv0_position;
+    purchase:                           spriteset_Budd_Keystone_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_BUDD_KEYSTONE);
+	cargo_capacity: 					(Budd_Keystone_CargoCapacity / param_capacity_mod);
 }
 }
 
 spriteset(spriteset_PioneerIII_Intercity_EOTD,   "gfx/PioneerIII_Intercity_EOTD.png") {template_8(7, 39)}
 spriteset(spriteset_PioneerIII_Intercity_EOTD_r,   "gfx/PioneerIII_Intercity_EOTD.png") {template_8_r(7, 39)}
-spriteset(spriteset_PioneerIII_Intercity_EOTD_Alt,   "gfx/PioneerIII_Intercity_EOTD.png") {template_8(187, 39)}
+
+//ID
+const PioneerIII_Intercity_ID = 11750;
+//introduction_date
+const PioneerIII_Intercity_IntroDate = date(1956, 1, 1);
+//speed
+const PioneerIII_Intercity_Speed = 110;
+//cost_factor
+const PioneerIII_Intercity_CostFactor = 61;
+//running_cost_factor
+const PioneerIII_Intercity_RunningCostFactor = 26;
+//Cargo Capacity
+const PioneerIII_Intercity_CargoCapacity = 82;
+//weight
+const PioneerIII_Intercity_Weight = 41;
+//length
+const PioneerIII_Intercity_Length = 8;
 
 //PioneerIII_Intercity_Liv0
 spriteset(spriteset_PioneerIII_Intercity_Liv0_Purchase,   "gfx/PioneerIII_Intercity_Liv0.png") {template_purchase_8(7, 21)}
@@ -7718,45 +8828,48 @@ switch(FEAT_TRAINS, SELF, switch_PioneerIII_Intercity_Liv0_position, vehicle_is_
  1: switch_PioneerIII_Intercity_Liv0_rearcheck2;
 }
 
-item (FEAT_TRAINS, Item_PioneerIII_Intercity_Liv0, 11560) {
+const PioneerIII_Intercity_Liv0_ID = (PioneerIII_Intercity_ID + Liv0_ID);
+
+item (FEAT_TRAINS, Item_PioneerIII_Intercity_Liv0, PioneerIII_Intercity_Liv0_ID) {
     property {
-        climates_available:                (param_PrototypeDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
-        refittable_cargo_classes:        CC_PASSENGERS;
-        cargo_allow_refit:                [PASS, TOUR];
-        sprite_id:                        SPRITE_ID_NEW_TRAIN;
-        misc_flags:                        bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK);
-        refit_cost:                        0;
-        track_type:                        RAIL;
-        ai_special_flag:                AI_FLAG_PASSENGER;
-        power:                            0 hp;
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_PIONEERIII_INTERCITY);
+		
+		refit_cost:                     0;
         dual_headed:                    0;
-        default_cargo_type:                PASS;
-        air_drag_coefficient:            0.08;
-        bitmask_vehicle_info:            0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              PioneerIII_Intercity_IntroDate;		
+		length:                         PioneerIII_Intercity_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							PioneerIII_Intercity_Speed mph;
+		cost_factor:					PioneerIII_Intercity_CostFactor;
+		running_cost_factor:			PioneerIII_Intercity_RunningCostFactor;
+		cargo_capacity: 				(PioneerIII_Intercity_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							PioneerIII_Intercity_Weight ton;
 
-        running_cost_base:                RUNNING_COST_DIESEL;
-
-        model_life:                        30;
-
-        length:                            8;
-        cost_factor:                    125;
-        running_cost_factor:            3;
-        loading_speed:                    5;
-
-//        variant_group: Item_PioneerIII_Intercity_Liv0;
-//        extra_flags:  bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-
-        name:                             string(STR_NAME_PIONEERIII_INTERCITY);
-        introduction_date:                date(1957, 1, 1);
-
-        speed:                            100 mph;
-        weight:                            24 ton;
-        cargo_capacity:                    88/param_capacity_mod;
-    }
+//        variant_group: 					Item_PioneerIII_Intercity_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
     graphics {
-    default:                             switch_PioneerIII_Intercity_Liv0_position;
-    purchase:                            spriteset_PioneerIII_Intercity_Liv0_Purchase;
-    additional_text: string(STR_INFO_PIONEERIII_INTERCITY);
+    default:                            switch_PioneerIII_Intercity_Liv0_position;
+    purchase:                           spriteset_PioneerIII_Intercity_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_PIONEERIII_INTERCITY);
+	cargo_capacity: 					(PioneerIII_Intercity_CargoCapacity / param_capacity_mod);
 }
 }
 
@@ -7765,7 +8878,7 @@ spriteset(spriteset_RapidoCar_EOTD,   "gfx/RapidoCar_EOTD.png") {template_8(7, 3
 spriteset(spriteset_RapidoCar_EOTD_r,   "gfx/RapidoCar_EOTD.png") {template_8_r(7, 39)}
 
 //ID
-const RapidoCar_ID = 11600;
+const RapidoCar_ID = 11950;
 //introduction_date
 const RapidoCar_IntroDate = date(1965, 1, 1);
 //speed
@@ -7869,44 +8982,44 @@ item (FEAT_TRAINS, Item_RapidoCar_Liv0, RapidoCar_Liv0_ID) {
 }
 }
 
-//Mail_RapidoCar_Liv0
-spriteset(spriteset_Mail_RapidoCar_Liv0_Purchase,   "gfx/RapidoCar_Liv0.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Mail_RapidoCar_Liv0,   "gfx/RapidoCar_Liv0.png") {template_8_repeat(187, 39)}
+//RapidoCar_Mail_Liv0
+spriteset(spriteset_RapidoCar_Mail_Liv0_Purchase,   "gfx/RapidoCar_Liv0.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_RapidoCar_Mail_Liv0,   "gfx/RapidoCar_Liv0.png") {template_8_repeat(187, 39)}
 
-switch (FEAT_TRAINS, SELF, switch_Mail_RapidoCar_Liv0_SpriteStack1, [
+switch (FEAT_TRAINS, SELF, switch_RapidoCar_Mail_Liv0_SpriteStack1, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_RapidoCar_Liv0;
+    0: spriteset_RapidoCar_Mail_Liv0;
     1: spriteset_RapidoCar_EOTD;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_RapidoCar_Liv0_rearcheck1, position_in_consist_from_end){
-    0 : switch_Mail_RapidoCar_Liv0_SpriteStack1;
-    return spriteset_Mail_RapidoCar_Liv0;
+switch(FEAT_TRAINS, SELF, switch_RapidoCar_Mail_Liv0_rearcheck1, position_in_consist_from_end){
+    0 : switch_RapidoCar_Mail_Liv0_SpriteStack1;
+    return spriteset_RapidoCar_Mail_Liv0;
 }
 
-switch (FEAT_TRAINS, SELF, switch_Mail_RapidoCar_Liv0_SpriteStack2, [
+switch (FEAT_TRAINS, SELF, switch_RapidoCar_Mail_Liv0_SpriteStack2, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_RapidoCar_Liv0;
+    0: spriteset_RapidoCar_Mail_Liv0;
     1: spriteset_RapidoCar_EOTD_r;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_RapidoCar_Liv0_rearcheck2, position_in_consist_from_end){
-    0 : switch_Mail_RapidoCar_Liv0_SpriteStack2;
-    return spriteset_Mail_RapidoCar_Liv0;
+switch(FEAT_TRAINS, SELF, switch_RapidoCar_Mail_Liv0_rearcheck2, position_in_consist_from_end){
+    0 : switch_RapidoCar_Mail_Liv0_SpriteStack2;
+    return spriteset_RapidoCar_Mail_Liv0;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_RapidoCar_Liv0_position, vehicle_is_flipped) {
- 0: switch_Mail_RapidoCar_Liv0_rearcheck1;
- 1: switch_Mail_RapidoCar_Liv0_rearcheck2;
+switch(FEAT_TRAINS, SELF, switch_RapidoCar_Mail_Liv0_position, vehicle_is_flipped) {
+ 0: switch_RapidoCar_Mail_Liv0_rearcheck1;
+ 1: switch_RapidoCar_Mail_Liv0_rearcheck2;
 }
 
-const Mail_RapidoCar_Liv0_ID = (RapidoCar_Liv0_ID + 10);
+const RapidoCar_Mail_Liv0_ID = (RapidoCar_Liv0_ID + 50);
 
-item (FEAT_TRAINS, Item_Mail_RapidoCar_Liv0, Mail_RapidoCar_Liv0_ID) {
+item (FEAT_TRAINS, Item_RapidoCar_Mail_Liv0, RapidoCar_Mail_Liv0_ID) {
     property {
 		sprite_id:                      SPRITE_ID_NEW_TRAIN;
 		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
@@ -7920,7 +9033,7 @@ item (FEAT_TRAINS, Item_Mail_RapidoCar_Liv0, Mail_RapidoCar_Liv0_ID) {
 		default_cargo_type:				MAIL;
 //		cargo_allow_refit:              [];    
 
-        name:                           string(STR_NAME_MAIL_RAPIDOCAR);
+        name:                           string(STR_NAME_RAPIDOCAR_MAIL);
 		
 		refit_cost:                     0;
         dual_headed:                    0;
@@ -7938,13 +9051,13 @@ item (FEAT_TRAINS, Item_Mail_RapidoCar_Liv0, Mail_RapidoCar_Liv0_ID) {
 		power:							0 hp;
 		weight:							RapidoCar_Weight ton;
 
-//        variant_group: 					Item_Mail_RapidoCar_Liv0;
+//        variant_group: 					Item_RapidoCar_Mail_Liv0;
 //        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
 	}
     graphics {
-    default:                            switch_Mail_RapidoCar_Liv0_position;
-    purchase:                           spriteset_Mail_RapidoCar_Liv0;
-    additional_text: 					string(STR_INFO_MAIL_RAPIDOCAR);
+    default:                            switch_RapidoCar_Mail_Liv0_position;
+    purchase:                           spriteset_RapidoCar_Mail_Liv0;
+    additional_text: 					string(STR_INFO_RAPIDOCAR_MAIL);
 	cargo_capacity: 					(RapidoCar_CargoCapacity / param_capacity_mod);
 }
 }
@@ -8037,44 +9150,44 @@ item (FEAT_TRAINS, Item_RapidoCar_Liv1, RapidoCar_Liv1_ID) {
 }
 }
 
-//Mail_RapidoCar_Liv1
-spriteset(spriteset_Mail_RapidoCar_Liv1_Purchase,   "gfx/RapidoCar_Liv1.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Mail_RapidoCar_Liv1,   "gfx/RapidoCar_Liv1.png") {template_8_repeat(187, 39)}
+//RapidoCar_Mail_Liv1
+spriteset(spriteset_RapidoCar_Mail_Liv1_Purchase,   "gfx/RapidoCar_Liv1.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_RapidoCar_Mail_Liv1,   "gfx/RapidoCar_Liv1.png") {template_8_repeat(187, 39)}
 
-switch (FEAT_TRAINS, SELF, switch_Mail_RapidoCar_Liv1_SpriteStack1, [
+switch (FEAT_TRAINS, SELF, switch_RapidoCar_Mail_Liv1_SpriteStack1, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_RapidoCar_Liv1;
+    0: spriteset_RapidoCar_Mail_Liv1;
     1: spriteset_RapidoCar_EOTD;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_RapidoCar_Liv1_rearcheck1, position_in_consist_from_end){
-    0 : switch_Mail_RapidoCar_Liv1_SpriteStack1;
-    return spriteset_Mail_RapidoCar_Liv1;
+switch(FEAT_TRAINS, SELF, switch_RapidoCar_Mail_Liv1_rearcheck1, position_in_consist_from_end){
+    0 : switch_RapidoCar_Mail_Liv1_SpriteStack1;
+    return spriteset_RapidoCar_Mail_Liv1;
 }
 
-switch (FEAT_TRAINS, SELF, switch_Mail_RapidoCar_Liv1_SpriteStack2, [
+switch (FEAT_TRAINS, SELF, switch_RapidoCar_Mail_Liv1_SpriteStack2, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_RapidoCar_Liv1;
+    0: spriteset_RapidoCar_Mail_Liv1;
     1: spriteset_RapidoCar_EOTD_r;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_RapidoCar_Liv1_rearcheck2, position_in_consist_from_end){
-    0 : switch_Mail_RapidoCar_Liv1_SpriteStack2;
-    return spriteset_Mail_RapidoCar_Liv1;
+switch(FEAT_TRAINS, SELF, switch_RapidoCar_Mail_Liv1_rearcheck2, position_in_consist_from_end){
+    0 : switch_RapidoCar_Mail_Liv1_SpriteStack2;
+    return spriteset_RapidoCar_Mail_Liv1;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_RapidoCar_Liv1_position, vehicle_is_flipped) {
- 0: switch_Mail_RapidoCar_Liv1_rearcheck1;
- 1: switch_Mail_RapidoCar_Liv1_rearcheck2;
+switch(FEAT_TRAINS, SELF, switch_RapidoCar_Mail_Liv1_position, vehicle_is_flipped) {
+ 0: switch_RapidoCar_Mail_Liv1_rearcheck1;
+ 1: switch_RapidoCar_Mail_Liv1_rearcheck2;
 }
 
-const Mail_RapidoCar_Liv1_ID = (RapidoCar_Liv1_ID + 10);
+const RapidoCar_Mail_Liv1_ID = (RapidoCar_Liv1_ID + 50);
 
-item (FEAT_TRAINS, Item_Mail_RapidoCar_Liv1, Mail_RapidoCar_Liv1_ID) {
+item (FEAT_TRAINS, Item_RapidoCar_Mail_Liv1, RapidoCar_Mail_Liv1_ID) {
     property {
 		sprite_id:                      SPRITE_ID_NEW_TRAIN;
 		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
@@ -8088,7 +9201,7 @@ item (FEAT_TRAINS, Item_Mail_RapidoCar_Liv1, Mail_RapidoCar_Liv1_ID) {
 		default_cargo_type:				MAIL;
 //		cargo_allow_refit:              [];    
 
-        name:                           string(STR_NAME_MAIL_RAPIDOCAR);
+        name:                           string(STR_NAME_RAPIDOCAR_MAIL);
 		
 		refit_cost:                     0;
         dual_headed:                    0;
@@ -8106,844 +9219,14 @@ item (FEAT_TRAINS, Item_Mail_RapidoCar_Liv1, Mail_RapidoCar_Liv1_ID) {
 		power:							0 hp;
 		weight:							RapidoCar_Weight ton;
 
-        variant_group: 					Item_Mail_RapidoCar_Liv0;
+        variant_group: 					Item_RapidoCar_Mail_Liv0;
         extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
 	}
     graphics {
-    default:                            switch_Mail_RapidoCar_Liv1_position;
-    purchase:                           spriteset_Mail_RapidoCar_Liv1;
-    additional_text: 					string(STR_INFO_MAIL_RAPIDOCAR);
+    default:                            switch_RapidoCar_Mail_Liv1_position;
+    purchase:                           spriteset_RapidoCar_Mail_Liv1;
+    additional_text: 					string(STR_INFO_RAPIDOCAR_MAIL);
 	cargo_capacity: 					(RapidoCar_CargoCapacity / param_capacity_mod);
-}
-}
-
-//Budd_Classic_Liv1
-spriteset(spriteset_Budd_Classic_Liv1_Purchase,   "gfx/Budd_Classic_Liv1.png") {template_purchase_8(7, 21)}
-spriteset(spriteset_Budd_Classic_Liv1,   "gfx/Budd_Classic_Liv1.png") {template_8(7, 39)}
-spriteset(spriteset_Budd_Classic_Liv1_Diner,   "gfx/Budd_Classic_Liv1.png") {template_8(7, 69)}
-
-switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv1_dinerposition, position_in_consist - position_in_consist_from_end) {
- 0..1: spriteset_Budd_Classic_Liv1_Diner;
-  spriteset_Budd_Classic_Liv1;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Liv1_SpriteStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Budd_Classic_Liv1_dinerposition;
-    1: spriteset_Budd_Classic_EOTD;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv1_rearcheck1, position_in_consist_from_end){
-    0 : switch_Budd_Classic_Liv1_SpriteStack1;
-    return switch_Budd_Classic_Liv1_dinerposition;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Liv1_SpriteStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Budd_Classic_Liv1_dinerposition;
-    1: spriteset_Budd_Classic_EOTD_r;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv1_rearcheck2, position_in_consist_from_end){
-    0 : switch_Budd_Classic_Liv1_SpriteStack2;
-    return switch_Budd_Classic_Liv1_dinerposition;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv1_position, vehicle_is_flipped) {
- 0: switch_Budd_Classic_Liv1_rearcheck1;
- 1: switch_Budd_Classic_Liv1_rearcheck2;
-}
-
-const Budd_Classic_Liv1_ID = (Budd_Classic_ID + Liv1_ID);
-
-item (FEAT_TRAINS, Item_Budd_Classic_Liv1, Budd_Classic_Liv1_ID) {
-    property {
-		sprite_id:                      SPRITE_ID_NEW_TRAIN;
-		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
-		track_type:                     RAIL;
-		running_cost_base:              RUNNING_COST_STEAM;
-//        ai_special_flag:                AI_FLAG_PASSENGER;
-		bitmask_vehicle_info:           0;
-	
-		climates_available:             ALL_CLIMATES;
-		refittable_cargo_classes:       CC_PASSENGERS;
-		default_cargo_type:				PASS;
-		cargo_allow_refit:              [PASS, TOUR];    
-
-        name:                           string(STR_NAME_BUDD_CLASSIC);
-		
-		refit_cost:                     0;
-        dual_headed:                    0;
-        air_drag_coefficient:           0.08;
-        model_life:                     30;
-		
-        introduction_date:              Budd_Classic_IntroDate;		
-		length:                         Budd_Classic_Length;
-		
-		loading_speed:					SD_Intercity_LoadingSpeed;
-		speed:							Budd_Classic_Speed mph;
-		cost_factor:					Budd_Classic_CostFactor;
-		running_cost_factor:			Budd_Classic_RunningCostFactor;
-		cargo_capacity: 				(Budd_Classic_CargoCapacity / param_capacity_mod);
-		power:							0 hp;
-		weight:							Budd_Classic_Weight ton;
-
-        variant_group: 					Item_Budd_Classic_Liv0;
-        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-	}
-    graphics {
-    default:                            switch_Budd_Classic_Liv1_position;
-    purchase:                           spriteset_Budd_Classic_Liv1;
-    additional_text: 					string(STR_INFO_BUDD_CLASSIC);
-	cargo_capacity: 					(Budd_Classic_CargoCapacity / param_capacity_mod);
-}
-}
-
-//Mail_Budd_Classic_Liv1
-spriteset(spriteset_Mail_Budd_Classic_Liv1_Purchase,   "gfx/Budd_Classic_Liv1.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Mail_Budd_Classic_Liv1,   "gfx/Budd_Classic_Liv1.png") {template_8_repeat(187, 39)}
-
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv1_SpriteStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Mail_Budd_Classic_Liv1;
-    1: spriteset_Budd_Classic_EOTD;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv1_rearcheck1, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Classic_Liv1_SpriteStack1;
-    return spriteset_Mail_Budd_Classic_Liv1;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv1_SpriteStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Mail_Budd_Classic_Liv1;
-    1: spriteset_Budd_Classic_EOTD_r;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv1_rearcheck2, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Classic_Liv1_SpriteStack2;
-    return spriteset_Mail_Budd_Classic_Liv1;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv1_position, vehicle_is_flipped) {
- 0: switch_Mail_Budd_Classic_Liv1_rearcheck1;
- 1: switch_Mail_Budd_Classic_Liv1_rearcheck2;
-}
-
-const Mail_Budd_Classic_Liv1_ID = (Budd_Classic_Liv1_ID + 10);
-
-item (FEAT_TRAINS, Item_Mail_Budd_Classic_Liv1, Mail_Budd_Classic_Liv1_ID) {
-    property {
-		sprite_id:                      SPRITE_ID_NEW_TRAIN;
-		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
-		track_type:                     RAIL;
-		running_cost_base:              RUNNING_COST_STEAM;
-//        ai_special_flag:                AI_FLAG_PASSENGER;
-		bitmask_vehicle_info:           0;
-	
-		climates_available:             ALL_CLIMATES;
-		refittable_cargo_classes:       bitmask (CC_MAIL, CC_EXPRESS);
-		default_cargo_type:				MAIL;
-//		cargo_allow_refit:              [];    
-
-        name:                           string(STR_NAME_MAIL_BUDD_CLASSIC);
-		
-		refit_cost:                     0;
-        dual_headed:                    0;
-        air_drag_coefficient:           0.08;
-        model_life:                     30;
-		
-        introduction_date:              Budd_Classic_IntroDate;		
-		length:                         Budd_Classic_Length;
-		
-		loading_speed:					SD_Intercity_LoadingSpeed;
-		speed:							Budd_Classic_Speed mph;
-		cost_factor:					Budd_Classic_CostFactor;
-		running_cost_factor:			Budd_Classic_RunningCostFactor;
-		cargo_capacity: 				(Budd_Classic_CargoCapacity / param_capacity_mod);
-		power:							0 hp;
-		weight:							Budd_Classic_Weight ton;
-
-        variant_group: 					Item_Mail_Budd_Classic_Liv0;
-        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-	}
-    graphics {
-    default:                            switch_Mail_Budd_Classic_Liv1_position;
-    purchase:                           spriteset_Mail_Budd_Classic_Liv1;
-    additional_text: 					string(STR_INFO_MAIL_BUDD_CLASSIC);
-	cargo_capacity: 					(Budd_Classic_CargoCapacity / param_capacity_mod);
-}
-}
-
-//Budd_Classic_Liv2
-spriteset(spriteset_Budd_Classic_Liv2_Purchase,   "gfx/Budd_Classic_Liv2.png") {template_purchase_8(7, 21)}
-spriteset(spriteset_Budd_Classic_Liv2,   "gfx/Budd_Classic_Liv2.png") {template_8(7, 39)}
-spriteset(spriteset_Budd_Classic_Liv2_Diner,   "gfx/Budd_Classic_Liv2.png") {template_8(7, 69)}
-
-switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv2_dinerposition, position_in_consist - position_in_consist_from_end) {
- 0..1: spriteset_Budd_Classic_Liv2_Diner;
-  spriteset_Budd_Classic_Liv2;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Liv2_SpriteStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Budd_Classic_Liv2_dinerposition;
-    1: spriteset_Budd_Classic_EOTD;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv2_rearcheck1, position_in_consist_from_end){
-    0 : switch_Budd_Classic_Liv2_SpriteStack1;
-    return switch_Budd_Classic_Liv2_dinerposition;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Liv2_SpriteStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Budd_Classic_Liv2_dinerposition;
-    1: spriteset_Budd_Classic_EOTD_r;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv2_rearcheck2, position_in_consist_from_end){
-    0 : switch_Budd_Classic_Liv2_SpriteStack2;
-    return switch_Budd_Classic_Liv2_dinerposition;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv2_position, vehicle_is_flipped) {
- 0: switch_Budd_Classic_Liv2_rearcheck1;
- 1: switch_Budd_Classic_Liv2_rearcheck2;
-}
-
-const Budd_Classic_Liv2_ID = (Budd_Classic_ID + Liv2_ID);
-
-item (FEAT_TRAINS, Item_Budd_Classic_Liv2, Budd_Classic_Liv2_ID) {
-    property {
-		sprite_id:                      SPRITE_ID_NEW_TRAIN;
-		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
-		track_type:                     RAIL;
-		running_cost_base:              RUNNING_COST_STEAM;
-//        ai_special_flag:                AI_FLAG_PASSENGER;
-		bitmask_vehicle_info:           0;
-	
-		climates_available:             ALL_CLIMATES;
-		refittable_cargo_classes:       CC_PASSENGERS;
-		default_cargo_type:				PASS;
-		cargo_allow_refit:              [PASS, TOUR];    
-
-        name:                           string(STR_NAME_BUDD_CLASSIC);
-		
-		refit_cost:                     0;
-        dual_headed:                    0;
-        air_drag_coefficient:           0.08;
-        model_life:                     30;
-		
-        introduction_date:              Budd_Classic_IntroDate;		
-		length:                         Budd_Classic_Length;
-		
-		loading_speed:					SD_Intercity_LoadingSpeed;
-		speed:							Budd_Classic_Speed mph;
-		cost_factor:					Budd_Classic_CostFactor;
-		running_cost_factor:			Budd_Classic_RunningCostFactor;
-		cargo_capacity: 				(Budd_Classic_CargoCapacity / param_capacity_mod);
-		power:							0 hp;
-		weight:							Budd_Classic_Weight ton;
-
-        variant_group: 					Item_Budd_Classic_Liv0;
-        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-	}
-    graphics {
-    default:                            switch_Budd_Classic_Liv2_position;
-    purchase:                           spriteset_Budd_Classic_Liv2;
-    additional_text: 					string(STR_INFO_BUDD_CLASSIC);
-	cargo_capacity: 					(Budd_Classic_CargoCapacity / param_capacity_mod);
-}
-}
-
-//Mail_Budd_Classic_Liv2
-spriteset(spriteset_Mail_Budd_Classic_Liv2_Purchase,   "gfx/Budd_Classic_Liv2.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Mail_Budd_Classic_Liv2,   "gfx/Budd_Classic_Liv2.png") {template_8_repeat(187, 39)}
-
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv2_SpriteStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Mail_Budd_Classic_Liv2;
-    1: spriteset_Budd_Classic_EOTD;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv2_rearcheck1, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Classic_Liv2_SpriteStack1;
-    return spriteset_Mail_Budd_Classic_Liv2;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv2_SpriteStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Mail_Budd_Classic_Liv2;
-    1: spriteset_Budd_Classic_EOTD_r;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv2_rearcheck2, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Classic_Liv2_SpriteStack2;
-    return spriteset_Mail_Budd_Classic_Liv2;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv2_position, vehicle_is_flipped) {
- 0: switch_Mail_Budd_Classic_Liv2_rearcheck1;
- 1: switch_Mail_Budd_Classic_Liv2_rearcheck2;
-}
-
-const Mail_Budd_Classic_Liv2_ID = (Budd_Classic_Liv2_ID + 10);
-
-item (FEAT_TRAINS, Item_Mail_Budd_Classic_Liv2, Mail_Budd_Classic_Liv2_ID) {
-    property {
-		sprite_id:                      SPRITE_ID_NEW_TRAIN;
-		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
-		track_type:                     RAIL;
-		running_cost_base:              RUNNING_COST_STEAM;
-//        ai_special_flag:                AI_FLAG_PASSENGER;
-		bitmask_vehicle_info:           0;
-	
-		climates_available:             ALL_CLIMATES;
-		refittable_cargo_classes:       bitmask (CC_MAIL, CC_EXPRESS);
-		default_cargo_type:				MAIL;
-//		cargo_allow_refit:              [];    
-
-        name:                           string(STR_NAME_MAIL_BUDD_CLASSIC);
-		
-		refit_cost:                     0;
-        dual_headed:                    0;
-        air_drag_coefficient:           0.08;
-        model_life:                     30;
-		
-        introduction_date:              Budd_Classic_IntroDate;		
-		length:                         Budd_Classic_Length;
-		
-		loading_speed:					SD_Intercity_LoadingSpeed;
-		speed:							Budd_Classic_Speed mph;
-		cost_factor:					Budd_Classic_CostFactor;
-		running_cost_factor:			Budd_Classic_RunningCostFactor;
-		cargo_capacity: 				(Budd_Classic_CargoCapacity / param_capacity_mod);
-		power:							0 hp;
-		weight:							Budd_Classic_Weight ton;
-
-        variant_group: 					Item_Mail_Budd_Classic_Liv0;
-        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-	}
-    graphics {
-    default:                            switch_Mail_Budd_Classic_Liv2_position;
-    purchase:                           spriteset_Mail_Budd_Classic_Liv2;
-    additional_text: 					string(STR_INFO_MAIL_BUDD_CLASSIC);
-	cargo_capacity: 					(Budd_Classic_CargoCapacity / param_capacity_mod);
-}
-}
-
-//Budd_Classic_Liv3
-spriteset(spriteset_Budd_Classic_Liv3_Purchase,   "gfx/Budd_Classic_Liv3.png") {template_purchase_8(7, 21)}
-spriteset(spriteset_Budd_Classic_Liv3,   "gfx/Budd_Classic_Liv3.png") {template_8(7, 39)}
-spriteset(spriteset_Budd_Classic_Liv3_Diner,   "gfx/Budd_Classic_Liv3.png") {template_8(7, 69)}
-
-switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv3_dinerposition, position_in_consist - position_in_consist_from_end) {
- 0..1: spriteset_Budd_Classic_Liv3_Diner;
-  spriteset_Budd_Classic_Liv3;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Liv3_SpriteStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Budd_Classic_Liv3_dinerposition;
-    1: spriteset_Budd_Classic_EOTD;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv3_rearcheck1, position_in_consist_from_end){
-    0 : switch_Budd_Classic_Liv3_SpriteStack1;
-    return switch_Budd_Classic_Liv3_dinerposition;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Liv3_SpriteStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Budd_Classic_Liv3_dinerposition;
-    1: spriteset_Budd_Classic_EOTD_r;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv3_rearcheck2, position_in_consist_from_end){
-    0 : switch_Budd_Classic_Liv3_SpriteStack2;
-    return switch_Budd_Classic_Liv3_dinerposition;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv3_position, vehicle_is_flipped) {
- 0: switch_Budd_Classic_Liv3_rearcheck1;
- 1: switch_Budd_Classic_Liv3_rearcheck2;
-}
-
-const Budd_Classic_Liv3_ID = (Budd_Classic_ID + Liv3_ID);
-
-item (FEAT_TRAINS, Item_Budd_Classic_Liv3, Budd_Classic_Liv3_ID) {
-    property {
-		sprite_id:                      SPRITE_ID_NEW_TRAIN;
-		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
-		track_type:                     RAIL;
-		running_cost_base:              RUNNING_COST_STEAM;
-//        ai_special_flag:                AI_FLAG_PASSENGER;
-		bitmask_vehicle_info:           0;
-	
-		climates_available:             ALL_CLIMATES;
-		refittable_cargo_classes:       CC_PASSENGERS;
-		default_cargo_type:				PASS;
-		cargo_allow_refit:              [PASS, TOUR];    
-
-        name:                           string(STR_NAME_BUDD_CLASSIC);
-		
-		refit_cost:                     0;
-        dual_headed:                    0;
-        air_drag_coefficient:           0.08;
-        model_life:                     30;
-		
-        introduction_date:              Budd_Classic_IntroDate;		
-		length:                         Budd_Classic_Length;
-		
-		loading_speed:					SD_Intercity_LoadingSpeed;
-		speed:							Budd_Classic_Speed mph;
-		cost_factor:					Budd_Classic_CostFactor;
-		running_cost_factor:			Budd_Classic_RunningCostFactor;
-		cargo_capacity: 				(Budd_Classic_CargoCapacity / param_capacity_mod);
-		power:							0 hp;
-		weight:							Budd_Classic_Weight ton;
-
-        variant_group: 					Item_Budd_Classic_Liv0;
-        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-	}
-    graphics {
-    default:                            switch_Budd_Classic_Liv3_position;
-    purchase:                           spriteset_Budd_Classic_Liv3;
-    additional_text: 					string(STR_INFO_BUDD_CLASSIC);
-	cargo_capacity: 					(Budd_Classic_CargoCapacity / param_capacity_mod);
-}
-}
-
-//Mail_Budd_Classic_Liv3
-spriteset(spriteset_Mail_Budd_Classic_Liv3_Purchase,   "gfx/Budd_Classic_Liv3.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Mail_Budd_Classic_Liv3,   "gfx/Budd_Classic_Liv3.png") {template_8_repeat(187, 39)}
-
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv3_SpriteStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Mail_Budd_Classic_Liv3;
-    1: spriteset_Budd_Classic_EOTD;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv3_rearcheck1, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Classic_Liv3_SpriteStack1;
-    return spriteset_Mail_Budd_Classic_Liv3;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv3_SpriteStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Mail_Budd_Classic_Liv3;
-    1: spriteset_Budd_Classic_EOTD_r;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv3_rearcheck2, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Classic_Liv3_SpriteStack2;
-    return spriteset_Mail_Budd_Classic_Liv3;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv3_position, vehicle_is_flipped) {
- 0: switch_Mail_Budd_Classic_Liv3_rearcheck1;
- 1: switch_Mail_Budd_Classic_Liv3_rearcheck2;
-}
-
-const Mail_Budd_Classic_Liv3_ID = (Budd_Classic_Liv3_ID + 10);
-
-item (FEAT_TRAINS, Item_Mail_Budd_Classic_Liv3, Mail_Budd_Classic_Liv3_ID) {
-    property {
-		sprite_id:                      SPRITE_ID_NEW_TRAIN;
-		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
-		track_type:                     RAIL;
-		running_cost_base:              RUNNING_COST_STEAM;
-//        ai_special_flag:                AI_FLAG_PASSENGER;
-		bitmask_vehicle_info:           0;
-	
-		climates_available:             ALL_CLIMATES;
-		refittable_cargo_classes:       bitmask (CC_MAIL, CC_EXPRESS);
-		default_cargo_type:				MAIL;
-//		cargo_allow_refit:              [];    
-
-        name:                           string(STR_NAME_MAIL_BUDD_CLASSIC);
-		
-		refit_cost:                     0;
-        dual_headed:                    0;
-        air_drag_coefficient:           0.08;
-        model_life:                     30;
-		
-        introduction_date:              Budd_Classic_IntroDate;		
-		length:                         Budd_Classic_Length;
-		
-		loading_speed:					SD_Intercity_LoadingSpeed;
-		speed:							Budd_Classic_Speed mph;
-		cost_factor:					Budd_Classic_CostFactor;
-		running_cost_factor:			Budd_Classic_RunningCostFactor;
-		cargo_capacity: 				(Budd_Classic_CargoCapacity / param_capacity_mod);
-		power:							0 hp;
-		weight:							Budd_Classic_Weight ton;
-
-        variant_group: 					Item_Mail_Budd_Classic_Liv0;
-        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-	}
-    graphics {
-    default:                            switch_Mail_Budd_Classic_Liv3_position;
-    purchase:                           spriteset_Mail_Budd_Classic_Liv3;
-    additional_text: 					string(STR_INFO_MAIL_BUDD_CLASSIC);
-	cargo_capacity: 					(Budd_Classic_CargoCapacity / param_capacity_mod);
-}
-}
-
-//Budd_Classic_Liv4
-spriteset(spriteset_Budd_Classic_Liv4_Purchase,   "gfx/Budd_Classic_Liv4.png") {template_purchase_8(7, 21)}
-spriteset(spriteset_Budd_Classic_Liv4,   "gfx/Budd_Classic_Liv4.png") {template_8(7, 39)}
-spriteset(spriteset_Budd_Classic_Liv4_Diner,   "gfx/Budd_Classic_Liv4.png") {template_8(7, 69)}
-
-switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv4_dinerposition, position_in_consist - position_in_consist_from_end) {
- 0..1: spriteset_Budd_Classic_Liv4_Diner;
-  spriteset_Budd_Classic_Liv4;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Liv4_SpriteStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Budd_Classic_Liv4_dinerposition;
-    1: spriteset_Budd_Classic_EOTD;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv4_rearcheck1, position_in_consist_from_end){
-    0 : switch_Budd_Classic_Liv4_SpriteStack1;
-    return switch_Budd_Classic_Liv4_dinerposition;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Liv4_SpriteStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Budd_Classic_Liv4_dinerposition;
-    1: spriteset_Budd_Classic_EOTD_r;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv4_rearcheck2, position_in_consist_from_end){
-    0 : switch_Budd_Classic_Liv4_SpriteStack2;
-    return switch_Budd_Classic_Liv4_dinerposition;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv4_position, vehicle_is_flipped) {
- 0: switch_Budd_Classic_Liv4_rearcheck1;
- 1: switch_Budd_Classic_Liv4_rearcheck2;
-}
-
-const Budd_Classic_Liv4_ID = (Budd_Classic_ID + Liv4_ID);
-
-item (FEAT_TRAINS, Item_Budd_Classic_Liv4, Budd_Classic_Liv4_ID) {
-    property {
-		sprite_id:                      SPRITE_ID_NEW_TRAIN;
-		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
-		track_type:                     RAIL;
-		running_cost_base:              RUNNING_COST_STEAM;
-//        ai_special_flag:                AI_FLAG_PASSENGER;
-		bitmask_vehicle_info:           0;
-	
-		climates_available:             ALL_CLIMATES;
-		refittable_cargo_classes:       CC_PASSENGERS;
-		default_cargo_type:				PASS;
-		cargo_allow_refit:              [PASS, TOUR];    
-
-        name:                           string(STR_NAME_BUDD_CLASSIC);
-		
-		refit_cost:                     0;
-        dual_headed:                    0;
-        air_drag_coefficient:           0.08;
-        model_life:                     30;
-		
-        introduction_date:              Budd_Classic_IntroDate;		
-		length:                         Budd_Classic_Length;
-		
-		loading_speed:					SD_Intercity_LoadingSpeed;
-		speed:							Budd_Classic_Speed mph;
-		cost_factor:					Budd_Classic_CostFactor;
-		running_cost_factor:			Budd_Classic_RunningCostFactor;
-		cargo_capacity: 				(Budd_Classic_CargoCapacity / param_capacity_mod);
-		power:							0 hp;
-		weight:							Budd_Classic_Weight ton;
-
-        variant_group: 					Item_Budd_Classic_Liv0;
-        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-	}
-    graphics {
-    default:                            switch_Budd_Classic_Liv4_position;
-    purchase:                           spriteset_Budd_Classic_Liv4;
-    additional_text: 					string(STR_INFO_BUDD_CLASSIC);
-	cargo_capacity: 					(Budd_Classic_CargoCapacity / param_capacity_mod);
-}
-}
-
-//Mail_Budd_Classic_Liv4
-spriteset(spriteset_Mail_Budd_Classic_Liv4_Purchase,   "gfx/Budd_Classic_Liv4.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Mail_Budd_Classic_Liv4,   "gfx/Budd_Classic_Liv4.png") {template_8_repeat(187, 39)}
-
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv4_SpriteStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Mail_Budd_Classic_Liv4;
-    1: spriteset_Budd_Classic_EOTD;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv4_rearcheck1, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Classic_Liv4_SpriteStack1;
-    return spriteset_Mail_Budd_Classic_Liv4;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv4_SpriteStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Mail_Budd_Classic_Liv4;
-    1: spriteset_Budd_Classic_EOTD_r;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv4_rearcheck2, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Classic_Liv4_SpriteStack2;
-    return spriteset_Mail_Budd_Classic_Liv4;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv4_position, vehicle_is_flipped) {
- 0: switch_Mail_Budd_Classic_Liv4_rearcheck1;
- 1: switch_Mail_Budd_Classic_Liv4_rearcheck2;
-}
-
-const Mail_Budd_Classic_Liv4_ID = (Budd_Classic_Liv4_ID + 10);
-
-item (FEAT_TRAINS, Item_Mail_Budd_Classic_Liv4, Mail_Budd_Classic_Liv4_ID) {
-    property {
-		sprite_id:                      SPRITE_ID_NEW_TRAIN;
-		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
-		track_type:                     RAIL;
-		running_cost_base:              RUNNING_COST_STEAM;
-//        ai_special_flag:                AI_FLAG_PASSENGER;
-		bitmask_vehicle_info:           0;
-	
-		climates_available:             ALL_CLIMATES;
-		refittable_cargo_classes:       bitmask (CC_MAIL, CC_EXPRESS);
-		default_cargo_type:				MAIL;
-//		cargo_allow_refit:              [];    
-
-        name:                           string(STR_NAME_MAIL_BUDD_CLASSIC);
-		
-		refit_cost:                     0;
-        dual_headed:                    0;
-        air_drag_coefficient:           0.08;
-        model_life:                     30;
-		
-        introduction_date:              Budd_Classic_IntroDate;		
-		length:                         Budd_Classic_Length;
-		
-		loading_speed:					SD_Intercity_LoadingSpeed;
-		speed:							Budd_Classic_Speed mph;
-		cost_factor:					Budd_Classic_CostFactor;
-		running_cost_factor:			Budd_Classic_RunningCostFactor;
-		cargo_capacity: 				(Budd_Classic_CargoCapacity / param_capacity_mod);
-		power:							0 hp;
-		weight:							Budd_Classic_Weight ton;
-
-        variant_group: 					Item_Mail_Budd_Classic_Liv0;
-        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-	}
-    graphics {
-    default:                            switch_Mail_Budd_Classic_Liv4_position;
-    purchase:                           spriteset_Mail_Budd_Classic_Liv4;
-    additional_text: 					string(STR_INFO_MAIL_BUDD_CLASSIC);
-	cargo_capacity: 					(Budd_Classic_CargoCapacity / param_capacity_mod);
-}
-}
-
-//Budd_Classic_Liv5
-spriteset(spriteset_Budd_Classic_Liv5_Purchase,   "gfx/Budd_Classic_Liv5.png") {template_purchase_8(7, 21)}
-spriteset(spriteset_Budd_Classic_Liv5,   "gfx/Budd_Classic_Liv5.png") {template_8(7, 39)}
-spriteset(spriteset_Budd_Classic_Liv5_Diner,   "gfx/Budd_Classic_Liv5.png") {template_8(7, 69)}
-
-switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv5_dinerposition, position_in_consist - position_in_consist_from_end) {
- 0..1: spriteset_Budd_Classic_Liv5_Diner;
-  spriteset_Budd_Classic_Liv5;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Liv5_SpriteStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Budd_Classic_Liv5_dinerposition;
-    1: spriteset_Budd_Classic_EOTD;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv5_rearcheck1, position_in_consist_from_end){
-    0 : switch_Budd_Classic_Liv5_SpriteStack1;
-    return switch_Budd_Classic_Liv5_dinerposition;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Budd_Classic_Liv5_SpriteStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: switch_Budd_Classic_Liv5_dinerposition;
-    1: spriteset_Budd_Classic_EOTD_r;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv5_rearcheck2, position_in_consist_from_end){
-    0 : switch_Budd_Classic_Liv5_SpriteStack2;
-    return switch_Budd_Classic_Liv5_dinerposition;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Budd_Classic_Liv5_position, vehicle_is_flipped) {
- 0: switch_Budd_Classic_Liv5_rearcheck1;
- 1: switch_Budd_Classic_Liv5_rearcheck2;
-}
-
-const Budd_Classic_Liv5_ID = (Budd_Classic_ID + Liv5_ID);
-
-item (FEAT_TRAINS, Item_Budd_Classic_Liv5, Budd_Classic_Liv5_ID) {
-    property {
-		sprite_id:                      SPRITE_ID_NEW_TRAIN;
-		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
-		track_type:                     RAIL;
-		running_cost_base:              RUNNING_COST_STEAM;
-//        ai_special_flag:                AI_FLAG_PASSENGER;
-		bitmask_vehicle_info:           0;
-	
-		climates_available:             ALL_CLIMATES;
-		refittable_cargo_classes:       CC_PASSENGERS;
-		default_cargo_type:				PASS;
-		cargo_allow_refit:              [PASS, TOUR];    
-
-        name:                           string(STR_NAME_BUDD_CLASSIC);
-		
-		refit_cost:                     0;
-        dual_headed:                    0;
-        air_drag_coefficient:           0.08;
-        model_life:                     30;
-		
-        introduction_date:              Budd_Classic_IntroDate;		
-		length:                         Budd_Classic_Length;
-		
-		loading_speed:					SD_Intercity_LoadingSpeed;
-		speed:							Budd_Classic_Speed mph;
-		cost_factor:					Budd_Classic_CostFactor;
-		running_cost_factor:			Budd_Classic_RunningCostFactor;
-		cargo_capacity: 				(Budd_Classic_CargoCapacity / param_capacity_mod);
-		power:							0 hp;
-		weight:							Budd_Classic_Weight ton;
-
-        variant_group: 					Item_Budd_Classic_Liv0;
-        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-	}
-    graphics {
-    default:                            switch_Budd_Classic_Liv5_position;
-    purchase:                           spriteset_Budd_Classic_Liv5;
-    additional_text: 					string(STR_INFO_BUDD_CLASSIC);
-	cargo_capacity: 					(Budd_Classic_CargoCapacity / param_capacity_mod);
-}
-}
-
-//Mail_Budd_Classic_Liv5
-spriteset(spriteset_Mail_Budd_Classic_Liv5_Purchase,   "gfx/Budd_Classic_Liv5.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Mail_Budd_Classic_Liv5,   "gfx/Budd_Classic_Liv5.png") {template_8_repeat(187, 39)}
-
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv5_SpriteStack1, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Mail_Budd_Classic_Liv5;
-    1: spriteset_Budd_Classic_EOTD;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv5_rearcheck1, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Classic_Liv5_SpriteStack1;
-    return spriteset_Mail_Budd_Classic_Liv5;
-}
-
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv5_SpriteStack2, [
-    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
-    getbits(extra_callback_info1, 8, 8)
-    ]) {
-    0: spriteset_Mail_Budd_Classic_Liv5;
-    1: spriteset_Budd_Classic_EOTD_r;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv5_rearcheck2, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Classic_Liv5_SpriteStack2;
-    return spriteset_Mail_Budd_Classic_Liv5;
-}
-
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Classic_Liv5_position, vehicle_is_flipped) {
- 0: switch_Mail_Budd_Classic_Liv5_rearcheck1;
- 1: switch_Mail_Budd_Classic_Liv5_rearcheck2;
-}
-
-const Mail_Budd_Classic_Liv5_ID = (Budd_Classic_Liv5_ID + 10);
-
-item (FEAT_TRAINS, Item_Mail_Budd_Classic_Liv5, Mail_Budd_Classic_Liv5_ID) {
-    property {
-		sprite_id:                      SPRITE_ID_NEW_TRAIN;
-		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
-		track_type:                     RAIL;
-		running_cost_base:              RUNNING_COST_STEAM;
-//        ai_special_flag:                AI_FLAG_PASSENGER;
-		bitmask_vehicle_info:           0;
-	
-		climates_available:             ALL_CLIMATES;
-		refittable_cargo_classes:       bitmask (CC_MAIL, CC_EXPRESS);
-		default_cargo_type:				MAIL;
-//		cargo_allow_refit:              [];    
-
-        name:                           string(STR_NAME_MAIL_BUDD_CLASSIC);
-		
-		refit_cost:                     0;
-        dual_headed:                    0;
-        air_drag_coefficient:           0.08;
-        model_life:                     30;
-		
-        introduction_date:              Budd_Classic_IntroDate;		
-		length:                         Budd_Classic_Length;
-		
-		loading_speed:					SD_Intercity_LoadingSpeed;
-		speed:							Budd_Classic_Speed mph;
-		cost_factor:					Budd_Classic_CostFactor;
-		running_cost_factor:			Budd_Classic_RunningCostFactor;
-		cargo_capacity: 				(Budd_Classic_CargoCapacity / param_capacity_mod);
-		power:							0 hp;
-		weight:							Budd_Classic_Weight ton;
-
-        variant_group: 					Item_Mail_Budd_Classic_Liv0;
-        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
-	}
-    graphics {
-    default:                            switch_Mail_Budd_Classic_Liv5_position;
-    purchase:                           spriteset_Mail_Budd_Classic_Liv5;
-    additional_text: 					string(STR_INFO_MAIL_BUDD_CLASSIC);
-	cargo_capacity: 					(Budd_Classic_CargoCapacity / param_capacity_mod);
 }
 }
 
@@ -8952,7 +9235,7 @@ spriteset(spriteset_Budd_Amfleet_EOTD,   "gfx/Budd_Amfleet_EOTD.png") {template_
 spriteset(spriteset_Budd_Amfleet_EOTD_r,   "gfx/Budd_Amfleet_EOTD.png") {template_8_r(7, 39)}
 
 //ID
-const Budd_Amfleet_ID = 11700;
+const Budd_Amfleet_ID = 12250;
 //introduction_date
 const Budd_Amfleet_IntroDate = date(1975, 1, 1);
 //speed
@@ -9054,44 +9337,44 @@ item (FEAT_TRAINS, Item_Budd_Amfleet_Liv0, Budd_Amfleet_Liv0_ID) {
 }
 }
 
-//Mail_Budd_Amfleet_Liv0
-spriteset(spriteset_Mail_Budd_Amfleet_Liv0_Purchase,   "gfx/Budd_Amfleet_Liv0.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Mail_Budd_Amfleet_Liv0,   "gfx/Budd_Amfleet_Liv0.png") {template_8_repeat(187, 39)}
+//Budd_Amfleet_Mail_Liv0
+spriteset(spriteset_Budd_Amfleet_Mail_Liv0_Purchase,   "gfx/Budd_Amfleet_Liv0.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_Budd_Amfleet_Mail_Liv0,   "gfx/Budd_Amfleet_Liv0.png") {template_8_repeat(187, 39)}
 
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv0_SpriteStack1, [
+switch (FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv0_SpriteStack1, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_Budd_Amfleet_Liv0;
+    0: spriteset_Budd_Amfleet_Mail_Liv0;
     1: spriteset_Budd_Amfleet_EOTD;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv0_rearcheck1, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Amfleet_Liv0_SpriteStack1;
-    return spriteset_Mail_Budd_Amfleet_Liv0;
+switch(FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv0_rearcheck1, position_in_consist_from_end){
+    0 : switch_Budd_Amfleet_Mail_Liv0_SpriteStack1;
+    return spriteset_Budd_Amfleet_Mail_Liv0;
 }
 
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv0_SpriteStack2, [
+switch (FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv0_SpriteStack2, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_Budd_Amfleet_Liv0;
+    0: spriteset_Budd_Amfleet_Mail_Liv0;
     1: spriteset_Budd_Amfleet_EOTD_r;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv0_rearcheck2, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Amfleet_Liv0_SpriteStack2;
-    return spriteset_Mail_Budd_Amfleet_Liv0;
+switch(FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv0_rearcheck2, position_in_consist_from_end){
+    0 : switch_Budd_Amfleet_Mail_Liv0_SpriteStack2;
+    return spriteset_Budd_Amfleet_Mail_Liv0;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv0_position, vehicle_is_flipped) {
- 0: switch_Mail_Budd_Amfleet_Liv0_rearcheck1;
- 1: switch_Mail_Budd_Amfleet_Liv0_rearcheck2;
+switch(FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv0_position, vehicle_is_flipped) {
+ 0: switch_Budd_Amfleet_Mail_Liv0_rearcheck1;
+ 1: switch_Budd_Amfleet_Mail_Liv0_rearcheck2;
 }
 
-const Mail_Budd_Amfleet_Liv0_ID = (Budd_Amfleet_Liv0_ID + 10);
+const Budd_Amfleet_Mail_Liv0_ID = (Budd_Amfleet_Liv0_ID + 50);
 
-item (FEAT_TRAINS, Item_Mail_Budd_Amfleet_Liv0, Mail_Budd_Amfleet_Liv0_ID) {
+item (FEAT_TRAINS, Item_Budd_Amfleet_Mail_Liv0, Budd_Amfleet_Mail_Liv0_ID) {
     property {
 		sprite_id:                      SPRITE_ID_NEW_TRAIN;
 		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
@@ -9105,7 +9388,7 @@ item (FEAT_TRAINS, Item_Mail_Budd_Amfleet_Liv0, Mail_Budd_Amfleet_Liv0_ID) {
 		default_cargo_type:				MAIL;
 //		cargo_allow_refit:              [];    
 
-        name:                           string(STR_NAME_MAIL_BUDD_AMFLEET);
+        name:                           string(STR_NAME_BUDD_AMFLEET_MAIL);
 		
 		refit_cost:                     0;
         dual_headed:                    0;
@@ -9123,13 +9406,13 @@ item (FEAT_TRAINS, Item_Mail_Budd_Amfleet_Liv0, Mail_Budd_Amfleet_Liv0_ID) {
 		power:							0 hp;
 		weight:							Budd_Amfleet_Weight ton;
 
-//        variant_group: 					Item_Mail_Budd_Amfleet_Liv0;
+//        variant_group: 					Item_Budd_Amfleet_Mail_Liv0;
 //        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
 	}
     graphics {
-    default:                            switch_Mail_Budd_Amfleet_Liv0_position;
-    purchase:                           spriteset_Mail_Budd_Amfleet_Liv0;
-    additional_text: 					string(STR_INFO_MAIL_BUDD_AMFLEET);
+    default:                            switch_Budd_Amfleet_Mail_Liv0_position;
+    purchase:                           spriteset_Budd_Amfleet_Mail_Liv0;
+    additional_text: 					string(STR_INFO_BUDD_AMFLEET_MAIL);
 	cargo_capacity: 					(Budd_Amfleet_CargoCapacity / param_capacity_mod);
 }
 }
@@ -9154,7 +9437,7 @@ switch(FEAT_TRAINS, SELF, switch_Budd_Amfleet_Liv0_rearcheck, position_in_consis
     return switch_Budd_Amfleet_DT_Liv0_Random;
 }
 
-const Budd_Amfleet_DT_Liv0_ID = (Mail_Budd_Amfleet_Liv0_ID + 10);
+const Budd_Amfleet_DT_Liv0_ID = (Budd_Amfleet_Mail_Liv0_ID + 50);
 
 item (FEAT_TRAINS, Item_Budd_Amfleet_DT_Liv0, Budd_Amfleet_DT_Liv0_ID) {
     property {
@@ -9291,44 +9574,44 @@ item (FEAT_TRAINS, Item_Budd_Amfleet_Liv1, Budd_Amfleet_Liv1_ID) {
 }
 }
 
-//Mail_Budd_Amfleet_Liv1
-spriteset(spriteset_Mail_Budd_Amfleet_Liv1_Purchase,   "gfx/Budd_Amfleet_Liv1.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Mail_Budd_Amfleet_Liv1,   "gfx/Budd_Amfleet_Liv1.png") {template_8_repeat(187, 39)}
+//Budd_Amfleet_Mail_Liv1
+spriteset(spriteset_Budd_Amfleet_Mail_Liv1_Purchase,   "gfx/Budd_Amfleet_Liv1.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_Budd_Amfleet_Mail_Liv1,   "gfx/Budd_Amfleet_Liv1.png") {template_8_repeat(187, 39)}
 
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv1_SpriteStack1, [
+switch (FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv1_SpriteStack1, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_Budd_Amfleet_Liv1;
+    0: spriteset_Budd_Amfleet_Mail_Liv1;
     1: spriteset_Budd_Amfleet_EOTD;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv1_rearcheck1, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Amfleet_Liv1_SpriteStack1;
-    return spriteset_Mail_Budd_Amfleet_Liv1;
+switch(FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv1_rearcheck1, position_in_consist_from_end){
+    0 : switch_Budd_Amfleet_Mail_Liv1_SpriteStack1;
+    return spriteset_Budd_Amfleet_Mail_Liv1;
 }
 
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv1_SpriteStack2, [
+switch (FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv1_SpriteStack2, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_Budd_Amfleet_Liv1;
+    0: spriteset_Budd_Amfleet_Mail_Liv1;
     1: spriteset_Budd_Amfleet_EOTD_r;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv1_rearcheck2, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Amfleet_Liv1_SpriteStack2;
-    return spriteset_Mail_Budd_Amfleet_Liv1;
+switch(FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv1_rearcheck2, position_in_consist_from_end){
+    0 : switch_Budd_Amfleet_Mail_Liv1_SpriteStack2;
+    return spriteset_Budd_Amfleet_Mail_Liv1;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv1_position, vehicle_is_flipped) {
- 0: switch_Mail_Budd_Amfleet_Liv1_rearcheck1;
- 1: switch_Mail_Budd_Amfleet_Liv1_rearcheck2;
+switch(FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv1_position, vehicle_is_flipped) {
+ 0: switch_Budd_Amfleet_Mail_Liv1_rearcheck1;
+ 1: switch_Budd_Amfleet_Mail_Liv1_rearcheck2;
 }
 
-const Mail_Budd_Amfleet_Liv1_ID = (Budd_Amfleet_Liv1_ID + 10);
+const Budd_Amfleet_Mail_Liv1_ID = (Budd_Amfleet_Liv1_ID + 50);
 
-item (FEAT_TRAINS, Item_Mail_Budd_Amfleet_Liv1, Mail_Budd_Amfleet_Liv1_ID) {
+item (FEAT_TRAINS, Item_Budd_Amfleet_Mail_Liv1, Budd_Amfleet_Mail_Liv1_ID) {
     property {
 		sprite_id:                      SPRITE_ID_NEW_TRAIN;
 		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
@@ -9342,7 +9625,7 @@ item (FEAT_TRAINS, Item_Mail_Budd_Amfleet_Liv1, Mail_Budd_Amfleet_Liv1_ID) {
 		default_cargo_type:				MAIL;
 //		cargo_allow_refit:              [];    
 
-        name:                           string(STR_NAME_MAIL_BUDD_AMFLEET);
+        name:                           string(STR_NAME_BUDD_AMFLEET_MAIL);
 		
 		refit_cost:                     0;
         dual_headed:                    0;
@@ -9360,13 +9643,13 @@ item (FEAT_TRAINS, Item_Mail_Budd_Amfleet_Liv1, Mail_Budd_Amfleet_Liv1_ID) {
 		power:							0 hp;
 		weight:							Budd_Amfleet_Weight ton;
 
-        variant_group: 					Item_Mail_Budd_Amfleet_Liv0;
+        variant_group: 					Item_Budd_Amfleet_Mail_Liv0;
         extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
 	}
     graphics {
-    default:                            switch_Mail_Budd_Amfleet_Liv1_position;
-    purchase:                           spriteset_Mail_Budd_Amfleet_Liv1;
-    additional_text: 					string(STR_INFO_MAIL_BUDD_AMFLEET);
+    default:                            switch_Budd_Amfleet_Mail_Liv1_position;
+    purchase:                           spriteset_Budd_Amfleet_Mail_Liv1;
+    additional_text: 					string(STR_INFO_BUDD_AMFLEET_MAIL);
 	cargo_capacity: 					(Budd_Amfleet_CargoCapacity / param_capacity_mod);
 }
 }
@@ -9391,7 +9674,7 @@ switch(FEAT_TRAINS, SELF, switch_Budd_Amfleet_Liv1_rearcheck, position_in_consis
     return switch_Budd_Amfleet_DT_Liv1_Random;
 }
 
-const Budd_Amfleet_DT_Liv1_ID = (Mail_Budd_Amfleet_Liv1_ID + 10);
+const Budd_Amfleet_DT_Liv1_ID = (Budd_Amfleet_Mail_Liv1_ID + 50);
 
 item (FEAT_TRAINS, Item_Budd_Amfleet_DT_Liv1, Budd_Amfleet_DT_Liv1_ID) {
     property {
@@ -9528,44 +9811,44 @@ item (FEAT_TRAINS, Item_Budd_Amfleet_Liv2, Budd_Amfleet_Liv2_ID) {
 }
 }
 
-//Mail_Budd_Amfleet_Liv2
-spriteset(spriteset_Mail_Budd_Amfleet_Liv2_Purchase,   "gfx/Budd_Amfleet_Liv2.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Mail_Budd_Amfleet_Liv2,   "gfx/Budd_Amfleet_Liv2.png") {template_8_repeat(187, 39)}
+//Budd_Amfleet_Mail_Liv2
+spriteset(spriteset_Budd_Amfleet_Mail_Liv2_Purchase,   "gfx/Budd_Amfleet_Liv2.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_Budd_Amfleet_Mail_Liv2,   "gfx/Budd_Amfleet_Liv2.png") {template_8_repeat(187, 39)}
 
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv2_SpriteStack1, [
+switch (FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv2_SpriteStack1, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_Budd_Amfleet_Liv2;
+    0: spriteset_Budd_Amfleet_Mail_Liv2;
     1: spriteset_Budd_Amfleet_EOTD;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv2_rearcheck1, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Amfleet_Liv2_SpriteStack1;
-    return spriteset_Mail_Budd_Amfleet_Liv2;
+switch(FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv2_rearcheck1, position_in_consist_from_end){
+    0 : switch_Budd_Amfleet_Mail_Liv2_SpriteStack1;
+    return spriteset_Budd_Amfleet_Mail_Liv2;
 }
 
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv2_SpriteStack2, [
+switch (FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv2_SpriteStack2, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_Budd_Amfleet_Liv2;
+    0: spriteset_Budd_Amfleet_Mail_Liv2;
     1: spriteset_Budd_Amfleet_EOTD_r;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv2_rearcheck2, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Amfleet_Liv2_SpriteStack2;
-    return spriteset_Mail_Budd_Amfleet_Liv2;
+switch(FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv2_rearcheck2, position_in_consist_from_end){
+    0 : switch_Budd_Amfleet_Mail_Liv2_SpriteStack2;
+    return spriteset_Budd_Amfleet_Mail_Liv2;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv2_position, vehicle_is_flipped) {
- 0: switch_Mail_Budd_Amfleet_Liv2_rearcheck1;
- 1: switch_Mail_Budd_Amfleet_Liv2_rearcheck2;
+switch(FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv2_position, vehicle_is_flipped) {
+ 0: switch_Budd_Amfleet_Mail_Liv2_rearcheck1;
+ 1: switch_Budd_Amfleet_Mail_Liv2_rearcheck2;
 }
 
-const Mail_Budd_Amfleet_Liv2_ID = (Budd_Amfleet_Liv2_ID + 10);
+const Budd_Amfleet_Mail_Liv2_ID = (Budd_Amfleet_Liv2_ID + 50);
 
-item (FEAT_TRAINS, Item_Mail_Budd_Amfleet_Liv2, Mail_Budd_Amfleet_Liv2_ID) {
+item (FEAT_TRAINS, Item_Budd_Amfleet_Mail_Liv2, Budd_Amfleet_Mail_Liv2_ID) {
     property {
 		sprite_id:                      SPRITE_ID_NEW_TRAIN;
 		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
@@ -9579,7 +9862,7 @@ item (FEAT_TRAINS, Item_Mail_Budd_Amfleet_Liv2, Mail_Budd_Amfleet_Liv2_ID) {
 		default_cargo_type:				MAIL;
 //		cargo_allow_refit:              [];    
 
-        name:                           string(STR_NAME_MAIL_BUDD_AMFLEET);
+        name:                           string(STR_NAME_BUDD_AMFLEET_MAIL);
 		
 		refit_cost:                     0;
         dual_headed:                    0;
@@ -9597,13 +9880,13 @@ item (FEAT_TRAINS, Item_Mail_Budd_Amfleet_Liv2, Mail_Budd_Amfleet_Liv2_ID) {
 		power:							0 hp;
 		weight:							Budd_Amfleet_Weight ton;
 
-        variant_group: 					Item_Mail_Budd_Amfleet_Liv0;
+        variant_group: 					Item_Budd_Amfleet_Mail_Liv0;
         extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
 	}
     graphics {
-    default:                            switch_Mail_Budd_Amfleet_Liv2_position;
-    purchase:                           spriteset_Mail_Budd_Amfleet_Liv2;
-    additional_text: 					string(STR_INFO_MAIL_BUDD_AMFLEET);
+    default:                            switch_Budd_Amfleet_Mail_Liv2_position;
+    purchase:                           spriteset_Budd_Amfleet_Mail_Liv2;
+    additional_text: 					string(STR_INFO_BUDD_AMFLEET_MAIL);
 	cargo_capacity: 					(Budd_Amfleet_CargoCapacity / param_capacity_mod);
 }
 }
@@ -9628,7 +9911,7 @@ switch(FEAT_TRAINS, SELF, switch_Budd_Amfleet_Liv2_rearcheck, position_in_consis
     return switch_Budd_Amfleet_DT_Liv2_Random;
 }
 
-const Budd_Amfleet_DT_Liv2_ID = (Mail_Budd_Amfleet_Liv2_ID + 10);
+const Budd_Amfleet_DT_Liv2_ID = (Budd_Amfleet_Mail_Liv2_ID + 50);
 
 item (FEAT_TRAINS, Item_Budd_Amfleet_DT_Liv2, Budd_Amfleet_DT_Liv2_ID) {
     property {
@@ -9836,44 +10119,44 @@ item (FEAT_TRAINS, Item_Budd_Amfleet_Liv4, Budd_Amfleet_Liv4_ID) {
 }
 }
 
-//Mail_Budd_Amfleet_Liv4
-spriteset(spriteset_Mail_Budd_Amfleet_Liv4_Purchase,   "gfx/Budd_Amfleet_Liv4.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Mail_Budd_Amfleet_Liv4,   "gfx/Budd_Amfleet_Liv4.png") {template_8_repeat(187, 39)}
+//Budd_Amfleet_Mail_Liv4
+spriteset(spriteset_Budd_Amfleet_Mail_Liv4_Purchase,   "gfx/Budd_Amfleet_Liv4.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_Budd_Amfleet_Mail_Liv4,   "gfx/Budd_Amfleet_Liv4.png") {template_8_repeat(187, 39)}
 
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv4_SpriteStack1, [
+switch (FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv4_SpriteStack1, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_Budd_Amfleet_Liv4;
+    0: spriteset_Budd_Amfleet_Mail_Liv4;
     1: spriteset_Budd_Amfleet_EOTD;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv4_rearcheck1, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Amfleet_Liv4_SpriteStack1;
-    return spriteset_Mail_Budd_Amfleet_Liv4;
+switch(FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv4_rearcheck1, position_in_consist_from_end){
+    0 : switch_Budd_Amfleet_Mail_Liv4_SpriteStack1;
+    return spriteset_Budd_Amfleet_Mail_Liv4;
 }
 
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv4_SpriteStack2, [
+switch (FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv4_SpriteStack2, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_Budd_Amfleet_Liv4;
+    0: spriteset_Budd_Amfleet_Mail_Liv4;
     1: spriteset_Budd_Amfleet_EOTD_r;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv4_rearcheck2, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Amfleet_Liv4_SpriteStack2;
-    return spriteset_Mail_Budd_Amfleet_Liv4;
+switch(FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv4_rearcheck2, position_in_consist_from_end){
+    0 : switch_Budd_Amfleet_Mail_Liv4_SpriteStack2;
+    return spriteset_Budd_Amfleet_Mail_Liv4;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv4_position, vehicle_is_flipped) {
- 0: switch_Mail_Budd_Amfleet_Liv4_rearcheck1;
- 1: switch_Mail_Budd_Amfleet_Liv4_rearcheck2;
+switch(FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv4_position, vehicle_is_flipped) {
+ 0: switch_Budd_Amfleet_Mail_Liv4_rearcheck1;
+ 1: switch_Budd_Amfleet_Mail_Liv4_rearcheck2;
 }
 
-const Mail_Budd_Amfleet_Liv4_ID = (Budd_Amfleet_Liv4_ID + 10);
+const Budd_Amfleet_Mail_Liv4_ID = (Budd_Amfleet_Liv4_ID + 50);
 
-item (FEAT_TRAINS, Item_Mail_Budd_Amfleet_Liv4, Mail_Budd_Amfleet_Liv4_ID) {
+item (FEAT_TRAINS, Item_Budd_Amfleet_Mail_Liv4, Budd_Amfleet_Mail_Liv4_ID) {
     property {
 		sprite_id:                      SPRITE_ID_NEW_TRAIN;
 		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
@@ -9887,7 +10170,7 @@ item (FEAT_TRAINS, Item_Mail_Budd_Amfleet_Liv4, Mail_Budd_Amfleet_Liv4_ID) {
 		default_cargo_type:				MAIL;
 //		cargo_allow_refit:              [];    
 
-        name:                           string(STR_NAME_MAIL_BUDD_AMFLEET);
+        name:                           string(STR_NAME_BUDD_AMFLEET_MAIL);
 		
 		refit_cost:                     0;
         dual_headed:                    0;
@@ -9905,13 +10188,13 @@ item (FEAT_TRAINS, Item_Mail_Budd_Amfleet_Liv4, Mail_Budd_Amfleet_Liv4_ID) {
 		power:							0 hp;
 		weight:							Budd_Amfleet_Weight ton;
 
-        variant_group: 					Item_Mail_Budd_Amfleet_Liv0;
+        variant_group: 					Item_Budd_Amfleet_Mail_Liv0;
         extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
 	}
     graphics {
-    default:                            switch_Mail_Budd_Amfleet_Liv4_position;
-    purchase:                           spriteset_Mail_Budd_Amfleet_Liv4;
-    additional_text: 					string(STR_INFO_MAIL_BUDD_AMFLEET);
+    default:                            switch_Budd_Amfleet_Mail_Liv4_position;
+    purchase:                           spriteset_Budd_Amfleet_Mail_Liv4;
+    additional_text: 					string(STR_INFO_BUDD_AMFLEET_MAIL);
 	cargo_capacity: 					(Budd_Amfleet_CargoCapacity / param_capacity_mod);
 }
 }
@@ -9936,7 +10219,7 @@ switch(FEAT_TRAINS, SELF, switch_Budd_Amfleet_Liv4_rearcheck, position_in_consis
     return switch_Budd_Amfleet_DT_Liv4_Random;
 }
 
-const Budd_Amfleet_DT_Liv4_ID = (Mail_Budd_Amfleet_Liv4_ID + 10);
+const Budd_Amfleet_DT_Liv4_ID = (Budd_Amfleet_Mail_Liv4_ID + 50);
 
 item (FEAT_TRAINS, Item_Budd_Amfleet_DT_Liv4, Budd_Amfleet_DT_Liv4_ID) {
     property {
@@ -10073,44 +10356,44 @@ item (FEAT_TRAINS, Item_Budd_Amfleet_Liv5, Budd_Amfleet_Liv5_ID) {
 }
 }
 
-//Mail_Budd_Amfleet_Liv5
-spriteset(spriteset_Mail_Budd_Amfleet_Liv5_Purchase,   "gfx/Budd_Amfleet_Liv5.png") {template_purchase_8(187, 21)}
-spriteset(spriteset_Mail_Budd_Amfleet_Liv5,   "gfx/Budd_Amfleet_Liv5.png") {template_8_repeat(187, 39)}
+//Budd_Amfleet_Mail_Liv5
+spriteset(spriteset_Budd_Amfleet_Mail_Liv5_Purchase,   "gfx/Budd_Amfleet_Liv5.png") {template_purchase_8(187, 21)}
+spriteset(spriteset_Budd_Amfleet_Mail_Liv5,   "gfx/Budd_Amfleet_Liv5.png") {template_8_repeat(187, 39)}
 
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv5_SpriteStack1, [
+switch (FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv5_SpriteStack1, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_Budd_Amfleet_Liv5;
+    0: spriteset_Budd_Amfleet_Mail_Liv5;
     1: spriteset_Budd_Amfleet_EOTD;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv5_rearcheck1, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Amfleet_Liv5_SpriteStack1;
-    return spriteset_Mail_Budd_Amfleet_Liv5;
+switch(FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv5_rearcheck1, position_in_consist_from_end){
+    0 : switch_Budd_Amfleet_Mail_Liv5_SpriteStack1;
+    return spriteset_Budd_Amfleet_Mail_Liv5;
 }
 
-switch (FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv5_SpriteStack2, [
+switch (FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv5_SpriteStack2, [
     STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
     getbits(extra_callback_info1, 8, 8)
     ]) {
-    0: spriteset_Mail_Budd_Amfleet_Liv5;
+    0: spriteset_Budd_Amfleet_Mail_Liv5;
     1: spriteset_Budd_Amfleet_EOTD_r;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv5_rearcheck2, position_in_consist_from_end){
-    0 : switch_Mail_Budd_Amfleet_Liv5_SpriteStack2;
-    return spriteset_Mail_Budd_Amfleet_Liv5;
+switch(FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv5_rearcheck2, position_in_consist_from_end){
+    0 : switch_Budd_Amfleet_Mail_Liv5_SpriteStack2;
+    return spriteset_Budd_Amfleet_Mail_Liv5;
 }
 
-switch(FEAT_TRAINS, SELF, switch_Mail_Budd_Amfleet_Liv5_position, vehicle_is_flipped) {
- 0: switch_Mail_Budd_Amfleet_Liv5_rearcheck1;
- 1: switch_Mail_Budd_Amfleet_Liv5_rearcheck2;
+switch(FEAT_TRAINS, SELF, switch_Budd_Amfleet_Mail_Liv5_position, vehicle_is_flipped) {
+ 0: switch_Budd_Amfleet_Mail_Liv5_rearcheck1;
+ 1: switch_Budd_Amfleet_Mail_Liv5_rearcheck2;
 }
 
-const Mail_Budd_Amfleet_Liv5_ID = (Budd_Amfleet_Liv5_ID + 10);
+const Budd_Amfleet_Mail_Liv5_ID = (Budd_Amfleet_Liv5_ID + 50);
 
-item (FEAT_TRAINS, Item_Mail_Budd_Amfleet_Liv5, Mail_Budd_Amfleet_Liv5_ID) {
+item (FEAT_TRAINS, Item_Budd_Amfleet_Mail_Liv5, Budd_Amfleet_Mail_Liv5_ID) {
     property {
 		sprite_id:                      SPRITE_ID_NEW_TRAIN;
 		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
@@ -10124,7 +10407,7 @@ item (FEAT_TRAINS, Item_Mail_Budd_Amfleet_Liv5, Mail_Budd_Amfleet_Liv5_ID) {
 		default_cargo_type:				MAIL;
 //		cargo_allow_refit:              [];    
 
-        name:                           string(STR_NAME_MAIL_BUDD_AMFLEET);
+        name:                           string(STR_NAME_BUDD_AMFLEET_MAIL);
 		
 		refit_cost:                     0;
         dual_headed:                    0;
@@ -10142,13 +10425,13 @@ item (FEAT_TRAINS, Item_Mail_Budd_Amfleet_Liv5, Mail_Budd_Amfleet_Liv5_ID) {
 		power:							0 hp;
 		weight:							Budd_Amfleet_Weight ton;
 
-        variant_group: 					Item_Mail_Budd_Amfleet_Liv0;
+        variant_group: 					Item_Budd_Amfleet_Mail_Liv0;
         extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
 	}
     graphics {
-    default:                            switch_Mail_Budd_Amfleet_Liv5_position;
-    purchase:                           spriteset_Mail_Budd_Amfleet_Liv5;
-    additional_text: 					string(STR_INFO_MAIL_BUDD_AMFLEET);
+    default:                            switch_Budd_Amfleet_Mail_Liv5_position;
+    purchase:                           spriteset_Budd_Amfleet_Mail_Liv5;
+    additional_text: 					string(STR_INFO_BUDD_AMFLEET_MAIL);
 	cargo_capacity: 					(Budd_Amfleet_CargoCapacity / param_capacity_mod);
 }
 }
@@ -10173,7 +10456,7 @@ switch(FEAT_TRAINS, SELF, switch_Budd_Amfleet_Liv5_rearcheck, position_in_consis
     return switch_Budd_Amfleet_DT_Liv5_Random;
 }
 
-const Budd_Amfleet_DT_Liv5_ID = (Mail_Budd_Amfleet_Liv5_ID + 10);
+const Budd_Amfleet_DT_Liv5_ID = (Budd_Amfleet_Mail_Liv5_ID + 50);
 
 item (FEAT_TRAINS, Item_Budd_Amfleet_DT_Liv5, Budd_Amfleet_DT_Liv5_ID) {
     property {
