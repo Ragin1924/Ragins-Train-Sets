@@ -50,6 +50,38 @@ grf{
             };
         }
 }
+
+//Carry Capacity Parameter
+    param {
+                param_capacities {
+                        type: int;
+                        name: string(STR_PARAM_NAME_CAPACITY);
+                        desc: string(STR_PARAM_DESC_CAPACITY);
+                        min_value: 0;
+                        max_value: 1;
+                        def_value: 0;
+                        names: {
+                                                0: string(STR_PARAM_REAL_CAPACITY);
+                                                1: string(STR_PARAM_NORMAL_REDUCED);
+                        };
+                }
+        }
+	
+	param {
+                param_freight_capacities {
+                        type: int;
+                        name: string(STR_PARAM_NAME_FREIGHT_CAPACITY);
+                        desc: string(STR_PARAM_DESC_CAPACITY);
+                        min_value: 0;
+                        max_value: 1;
+                        def_value: 0;
+                        names: {
+                                                0: string(STR_PARAM_REAL_CAPACITY);
+                                                1: string(STR_PARAM_NORMAL_REDUCED);
+                        };
+                }
+        }
+
 //RealDisable
 	param {
     param_RealDisable {
@@ -91,6 +123,24 @@ grf{
     }
     }
 	}
+	
+	
+//Carry Capacity Variables
+if (param_capacities == 0) {
+    param_capacity_mod = 0;
+}
+
+if (param_capacities == 1) {
+    param_capacity_mod = 2;
+}
+
+if (param_freight_capacities == 0) {
+    param_freight_capacity_mod = 0;
+}
+
+if (param_freight_capacities == 1) {
+    param_freight_capacity_mod = 2;
+}
 
 railtypetable {
     RAIL, 
@@ -111,6 +161,31 @@ railtypetable {
 	NG_RAIL_OHLE_AC: [NAAA, NAAE, SAAA, SAAE, ELRL], 
 	NG_RAIL_ONLY_OHLE_AC: [NAAA, NAAE],
 }
+
+cargotable {
+	//DEFAULT
+    PASS, COAL, MAIL, OIL_, LVST, GOOD, GRAI, WOOD, IORE, STEL, VALU, PAPR, WHEA, FOOD, GOLD, RUBR, FRUT, MAIZ, CORE, WATR, DIAM, 
+	//TOYLAND
+	SUGR, TOYS, BATT, SWET, TOFF, COLA, CTCD, BUBL, PLST, FZDR, 
+	//ECS
+	AORE, BRCK, BDMT, CERA, CERE, CMNT, DYES, FERT, FICR, FISH, GLAS, LIME, OLSD, PETR, PLAS, POTA, RFPR, SAND, SULP, TOUR, VEHI, WDPR, WOOL, 
+	//FIRS3, XIS
+	METL, BEER, CLAY, COPR, ENSP, FMSP, GRVL, MILK, MNSP, PHOS, RCYC, SCMT, SGBT, SGCN, JAVA, CASS, NUTS, 
+	EOIL, ACID, CHLO, ZINC, IRON, SASH, SALT, QLME, SLAG, MNO2, NITR, COKE, BEAN, PORE, PEAT, BOOM, KAOL, VPTS, VBOD, POWR, PIPE, 
+	//FIRS 4
+	CBLK, CSTI, CTAR, FECR, TYRE, COAT, LYE_, NH3_, O2__, SOAP, STAL, STCB, STSE, STSH, STST, STWR, VENG, 
+	C2H4, HYAC, MEOH, NAPH, PHAC, C3H6, SUAC, TEXT, TIN_, TINP, UREA, 
+	//AXIS
+	ALO_, ALUM, COCO, H2__, NHNO, PPAR, ENUM, ACET, BIOM, RAMT,
+	//FIRS 5
+	CCPR, CRAN, FOCA, HWAR, LFEQ, N7__, PPWK, PUMP, RBAR, STBR, STPP, STTP, SWRP, TYCO, WELD, 
+	//OTIS
+	FRVG, URAN, BAKE, CHSE, ELTR, FUEL, FURN, MEAT, MPTS, NKOR, OTI1, OTI2, OYST, PCL_, SEED, SESP, TWOD, TATO, 
+	//ITI, IotC
+	WDCH, SCPR, WSTE, OILI, OILD, CIGR, TBCO, COBL, NICK, MOLS, 
+	//MISC
+	NUKF, NUKW, NWST, YETI, YETY
+	}
 
 //Basecost Paramater Variables
 basecost {
@@ -989,6 +1064,13 @@ const Liv47_ID = 47;
 const Liv48_ID = 48;
 const Liv49_ID = 49;
 
+const Light_Metro_LoadingSpeed = 30;
+const Heavy_Metro_LoadingSpeed = 30;
+const SD_Suburban_LoadingSpeed = 10;
+const DD_Suburban_LoadingSpeed = 8;
+const SD_Intercity_LoadingSpeed = 5;
+const DD_Intercity_LoadingSpeed = 3;
+
 //Trains Below
 
 //ID
@@ -996,7 +1078,7 @@ const GE_U26C_ID = 7450;
 //introduction_date
 const GE_U26C_IntroDate = date(1972, 1, 1);
 //speed
-const GE_U26C_Speed = 105;
+const GE_U26C_Speed = 65;
 //cost_factor
 const GE_U26C_CostFactor = 50;
 //running_cost_factor
@@ -1055,7 +1137,7 @@ item(FEAT_TRAINS, Item_GE_U26C_Liv0, GE_U26C_Liv0_ID) {
         introduction_date:              GE_U26C_IntroDate;		
 		length:                         GE_U26C_Length;
 		
-		speed:							GE_U26C_Speed km/h;
+		speed:							GE_U26C_Speed mph;
 		cost_factor:					GE_U26C_CostFactor;
 		running_cost_factor:			GE_U26C_RunningCostFactor;
 		cargo_capacity: 				0;
@@ -1070,5 +1152,270 @@ item(FEAT_TRAINS, Item_GE_U26C_Liv0, GE_U26C_Liv0_ID) {
 //		sound_effect: 					switch_GE_7FDL12;
         purchase: 						spriteset_GE_U26C_Liv0_Purchase;
         additional_text: 				string(STR_INFO_GE_U26C);
+}
+}
+
+spriteset(spriteset_ClerestoryPassengerCar_EOTD,   "gfx/ClerestoryPassengerCar_EOTD.png") {template_7(7, 39)}
+spriteset(spriteset_ClerestoryPassengerCar_EOTD_r,   "gfx/ClerestoryPassengerCar_EOTD.png") {template_7_r(7, 39)}
+
+//ID
+const ClerestoryPassengerCar_ID = 10100;
+//introduction_date
+const ClerestoryPassengerCar_IntroDate = date(1880, 1, 1);
+//speed
+const ClerestoryPassengerCar_Commuter_Speed = 45;
+const ClerestoryPassengerCar_Intercity_Speed = 65;
+//cost_factor
+const ClerestoryPassengerCar_Commuter_CostFactor = 32;
+const ClerestoryPassengerCar_Intercity_CostFactor = 38;
+//running_cost_factor
+const ClerestoryPassengerCar_Commuter_RunningCostFactor = 13;
+const ClerestoryPassengerCar_Intercity_RunningCostFactor = 16;
+//Cargo Capacity
+const ClerestoryPassengerCar_Commuter_CargoCapacity = 63;
+const ClerestoryPassengerCar_Intercity_CargoCapacity = 50;
+//weight
+const ClerestoryPassengerCar_Commuter_Weight = 18;
+const ClerestoryPassengerCar_Intercity_Weight = 24;
+//length
+const ClerestoryPassengerCar_Length = 7;
+
+//ClerestoryPassengerCar_Commuter_Liv0
+spriteset(spriteset_ClerestoryPassengerCar_Commuter_Liv0_Purchase,   "gfx/ClerestoryPassengerCar_Liv0.png") {template_purchase_7(7, 21)}
+spriteset(spriteset_ClerestoryPassengerCar_Commuter_Liv0,   "gfx/ClerestoryPassengerCar_Liv0.png") {template_7_repeat(7, 39)}
+
+switch (FEAT_TRAINS, SELF, switch_ClerestoryPassengerCar_Commuter_Liv0_SpriteStack1, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_ClerestoryPassengerCar_Commuter_Liv0;
+    1: spriteset_ClerestoryPassengerCar_EOTD;
+}
+
+switch(FEAT_TRAINS, SELF, switch_ClerestoryPassengerCar_Commuter_Liv0_rearcheck1, position_in_consist_from_end){
+    0 : switch_ClerestoryPassengerCar_Commuter_Liv0_SpriteStack1;
+    return spriteset_ClerestoryPassengerCar_Commuter_Liv0;
+}
+
+switch (FEAT_TRAINS, SELF, switch_ClerestoryPassengerCar_Commuter_Liv0_SpriteStack2, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_ClerestoryPassengerCar_Commuter_Liv0;
+    1: spriteset_ClerestoryPassengerCar_EOTD_r;
+}
+
+switch(FEAT_TRAINS, SELF, switch_ClerestoryPassengerCar_Commuter_Liv0_rearcheck2, position_in_consist_from_end){
+    0 : switch_ClerestoryPassengerCar_Commuter_Liv0_SpriteStack2;
+    return spriteset_ClerestoryPassengerCar_Commuter_Liv0;
+}
+
+switch(FEAT_TRAINS, SELF, switch_ClerestoryPassengerCar_Commuter_Liv0_position, vehicle_is_flipped) {
+ 0: switch_ClerestoryPassengerCar_Commuter_Liv0_rearcheck1;
+ 1: switch_ClerestoryPassengerCar_Commuter_Liv0_rearcheck2;
+}
+
+const ClerestoryPassengerCar_Commuter_Liv0_ID = (ClerestoryPassengerCar_ID + Liv0_ID);
+
+item (FEAT_TRAINS, Item_ClerestoryPassengerCar_Commuter_Liv0, ClerestoryPassengerCar_Commuter_Liv0_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     NG_RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_CLERESTORYPASSENGERCAR_COMMUTER);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              ClerestoryPassengerCar_IntroDate;		
+		length:                         ClerestoryPassengerCar_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							ClerestoryPassengerCar_Commuter_Speed mph;
+		cost_factor:					ClerestoryPassengerCar_Commuter_CostFactor;
+		running_cost_factor:			ClerestoryPassengerCar_Commuter_RunningCostFactor;
+		cargo_capacity: 				(ClerestoryPassengerCar_Commuter_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							ClerestoryPassengerCar_Commuter_Weight ton;
+
+//        variant_group: 					Item_ClerestoryPassengerCar_Commuter_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
+    graphics {
+    default:                            switch_ClerestoryPassengerCar_Commuter_Liv0_position;
+    purchase:                           spriteset_ClerestoryPassengerCar_Commuter_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_CLERESTORYPASSENGERCAR_COMMUTER);
+	cargo_capacity: 					(ClerestoryPassengerCar_Commuter_CargoCapacity / param_capacity_mod);
+}
+}
+
+//ClerestoryPassengerCar_Intercity_Liv0
+spriteset(spriteset_ClerestoryPassengerCar_Intercity_Liv0_Purchase,   "gfx/ClerestoryPassengerCar_Liv0.png") {template_purchase_7(187, 21)}
+spriteset(spriteset_ClerestoryPassengerCar_Intercity_Liv0,   "gfx/ClerestoryPassengerCar_Liv0.png") {template_7_repeat(187, 39)}
+
+switch (FEAT_TRAINS, SELF, switch_ClerestoryPassengerCar_Intercity_Liv0_SpriteStack1, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_ClerestoryPassengerCar_Intercity_Liv0;
+    1: spriteset_ClerestoryPassengerCar_EOTD;
+}
+
+switch(FEAT_TRAINS, SELF, switch_ClerestoryPassengerCar_Intercity_Liv0_rearcheck1, position_in_consist_from_end){
+    0 : switch_ClerestoryPassengerCar_Intercity_Liv0_SpriteStack1;
+    return spriteset_ClerestoryPassengerCar_Intercity_Liv0;
+}
+
+switch (FEAT_TRAINS, SELF, switch_ClerestoryPassengerCar_Intercity_Liv0_SpriteStack2, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_ClerestoryPassengerCar_Intercity_Liv0;
+    1: spriteset_ClerestoryPassengerCar_EOTD_r;
+}
+
+switch(FEAT_TRAINS, SELF, switch_ClerestoryPassengerCar_Intercity_Liv0_rearcheck2, position_in_consist_from_end){
+    0 : switch_ClerestoryPassengerCar_Intercity_Liv0_SpriteStack2;
+    return spriteset_ClerestoryPassengerCar_Intercity_Liv0;
+}
+
+switch(FEAT_TRAINS, SELF, switch_ClerestoryPassengerCar_Intercity_Liv0_position, vehicle_is_flipped) {
+ 0: switch_ClerestoryPassengerCar_Intercity_Liv0_rearcheck1;
+ 1: switch_ClerestoryPassengerCar_Intercity_Liv0_rearcheck2;
+}
+
+const ClerestoryPassengerCar_Intercity_Liv0_ID = (ClerestoryPassengerCar_Commuter_Liv0_ID + 50);
+
+item (FEAT_TRAINS, Item_ClerestoryPassengerCar_Intercity_Liv0, ClerestoryPassengerCar_Intercity_Liv0_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     NG_RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];    
+
+        name:                           string(STR_NAME_CLERESTORYPASSENGERCAR_INTERCITY);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              ClerestoryPassengerCar_IntroDate;		
+		length:                         ClerestoryPassengerCar_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							ClerestoryPassengerCar_Intercity_Speed mph;
+		cost_factor:					ClerestoryPassengerCar_Intercity_CostFactor;
+		running_cost_factor:			ClerestoryPassengerCar_Intercity_RunningCostFactor;
+		cargo_capacity: 				(ClerestoryPassengerCar_Intercity_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							ClerestoryPassengerCar_Intercity_Weight ton;
+
+//        variant_group: 					Item_ClerestoryPassengerCar_Intercity_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
+    graphics {
+    default:                            switch_ClerestoryPassengerCar_Intercity_Liv0_position;
+    purchase:                           spriteset_ClerestoryPassengerCar_Intercity_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_CLERESTORYPASSENGERCAR_INTERCITY);
+	cargo_capacity: 					(ClerestoryPassengerCar_Intercity_CargoCapacity / param_capacity_mod);
+}
+}
+
+//ClerestoryPassengerCar_Mail_Liv0
+spriteset(spriteset_ClerestoryPassengerCar_Mail_Liv0_Purchase,   "gfx/ClerestoryPassengerCar_Liv0.png") {template_purchase_7(367, 21)}
+spriteset(spriteset_ClerestoryPassengerCar_Mail_Liv0,   "gfx/ClerestoryPassengerCar_Liv0.png") {template_7_repeat(367, 39)}
+
+switch (FEAT_TRAINS, SELF, switch_ClerestoryPassengerCar_Mail_Liv0_SpriteStack1, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_ClerestoryPassengerCar_Mail_Liv0;
+    1: spriteset_ClerestoryPassengerCar_EOTD;
+}
+
+switch(FEAT_TRAINS, SELF, switch_ClerestoryPassengerCar_Mail_Liv0_rearcheck1, position_in_consist_from_end){
+    0 : switch_ClerestoryPassengerCar_Mail_Liv0_SpriteStack1;
+    return spriteset_ClerestoryPassengerCar_Mail_Liv0;
+}
+
+switch (FEAT_TRAINS, SELF, switch_ClerestoryPassengerCar_Mail_Liv0_SpriteStack2, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 2 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_ClerestoryPassengerCar_Mail_Liv0;
+    1: spriteset_ClerestoryPassengerCar_EOTD_r;
+}
+
+switch(FEAT_TRAINS, SELF, switch_ClerestoryPassengerCar_Mail_Liv0_rearcheck2, position_in_consist_from_end){
+    0 : switch_ClerestoryPassengerCar_Mail_Liv0_SpriteStack2;
+    return spriteset_ClerestoryPassengerCar_Mail_Liv0;
+}
+
+switch(FEAT_TRAINS, SELF, switch_ClerestoryPassengerCar_Mail_Liv0_position, vehicle_is_flipped) {
+ 0: switch_ClerestoryPassengerCar_Mail_Liv0_rearcheck1;
+ 1: switch_ClerestoryPassengerCar_Mail_Liv0_rearcheck2;
+}
+
+const ClerestoryPassengerCar_Mail_Liv0_ID = (ClerestoryPassengerCar_Intercity_Liv0_ID + 50);
+
+item (FEAT_TRAINS, Item_ClerestoryPassengerCar_Mail_Liv0, ClerestoryPassengerCar_Mail_Liv0_ID) {
+    property {
+		sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK, TRAIN_FLAG_AUTOREFIT);
+		track_type:                     NG_RAIL;
+		running_cost_base:              RUNNING_COST_STEAM;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       bitmask (CC_MAIL, CC_EXPRESS);
+		default_cargo_type:				MAIL;
+//		cargo_allow_refit:              [];    
+
+        name:                           string(STR_NAME_CLERESTORYPASSENGERCAR_MAIL);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		
+        introduction_date:              ClerestoryPassengerCar_IntroDate;		
+		length:                         ClerestoryPassengerCar_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							ClerestoryPassengerCar_Intercity_Speed mph;
+		cost_factor:					ClerestoryPassengerCar_Intercity_CostFactor;
+		running_cost_factor:			ClerestoryPassengerCar_Intercity_RunningCostFactor;
+		cargo_capacity: 				(ClerestoryPassengerCar_Intercity_CargoCapacity / param_capacity_mod);
+		power:							0 hp;
+		weight:							ClerestoryPassengerCar_Intercity_Weight ton;
+
+//        variant_group: 					Item_ClerestoryPassengerCar_Mail_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+	}
+    graphics {
+    default:                            switch_ClerestoryPassengerCar_Mail_Liv0_position;
+    purchase:                           spriteset_ClerestoryPassengerCar_Mail_Liv0_Purchase;
+    additional_text: 					string(STR_INFO_CLERESTORYPASSENGERCAR_MAIL);
+	cargo_capacity: 					(ClerestoryPassengerCar_Intercity_CargoCapacity / param_capacity_mod);
 }
 }

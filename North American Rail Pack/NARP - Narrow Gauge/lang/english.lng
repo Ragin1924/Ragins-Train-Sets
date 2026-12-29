@@ -18,6 +18,12 @@ STR_PARAM_TIMES_4                   :4
 STR_PARAM_TIMES_8                   :8
 STR_PARAM_TIMES_16                  :16
 
+STR_PARAM_NAME_CAPACITY:Passenger Car Capacity
+STR_PARAM_NAME_FREIGHT_CAPACITY:Freight Car Capacity
+STR_PARAM_DESC_CAPACITY:You can use this setting to adjust the capacity of trains. Useful for balancing it against sets like NARS or UKRS
+STR_PARAM_REAL_CAPACITY:Realistic Capacity
+STR_PARAM_NORMAL_REDUCED:Reduced Capacity
+
 STR_PARAM_NAME_REALDISABLE:Disable Real Trains
 STR_PARAM_DESC_REALDISABLE:Enable/disable Real trains (Trains that were physically built, and put in service).
 
@@ -32,10 +38,16 @@ STR_PARAM_DESC_FICTIONALDISABLE:Enable/disable Fictional trains (trains that are
 
 STR_BUY_MENU_ADDITIONAL_TEXT_WRAPPER_TWO_SUBSTR:{STRING}{}{STRING}
 STR_POWER_BY_POWER_SOURCE_TWO_SOURCES:{BLACK}Power on {STRING}: {GOLD}{POWER} {}{BLACK}Power on {STRING}: {GOLD}{POWER}
-STR_POWER_SOURCE_DIESEL: {BROWN}Diesel
-STR_POWER_SOURCE_OHLE_DC: {BLUE}DC Overhead Line
-STR_POWER_SOURCE_OHLE_AC: {RED}AC Overhead Line
-STR_POWER_SOURCE_3RAIL:{GREEN}Third Rail
+STR_POWER_SOURCE_DIESEL:Diesel
+STR_POWER_SOURCE_ELRL:Overhead Line
+STR_POWER_SOURCE_3RAIL:3rd Rail
 
 STR_NAME_GE_U26C:GE U26C
 STR_INFO_GE_U26C:{BLACK}Role: {GOLD}Mixed Traffic {}{BLACK}Gauge:{GOLD} Narrow Gauge {}{BLACK}Power: {BROWN}Diesel
+
+STR_NAME_CLERESTORYPASSENGERCAR_COMMUTER:Clerestory Commuter Car
+STR_INFO_CLERESTORYPASSENGERCAR_COMMUTER:{BLACK}Role: {GOLD}Commuter {}{BLACK}Gauge:{GOLD} Narrow Gauge
+STR_NAME_CLERESTORYPASSENGERCAR_INTERCITY:Clerestory Intercity Car
+STR_INFO_CLERESTORYPASSENGERCAR_INTERCITY:{BLACK}Role: {GOLD}Intercity {}{BLACK}Gauge:{GOLD} Narrow Gauge
+STR_NAME_CLERESTORYPASSENGERCAR_MAIL:Clerestory Mail Car
+STR_INFO_CLERESTORYPASSENGERCAR_MAIL:{BLACK}Role: {GOLD}Mail Car {}{BLACK}Gauge:{GOLD} Narrow Gauge
