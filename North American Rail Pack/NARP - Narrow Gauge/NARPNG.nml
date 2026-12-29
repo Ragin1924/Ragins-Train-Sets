@@ -1,0 +1,1074 @@
+disable_item(FEAT_TRAINS);
+
+grf{
+    grfid: "ZM\11\04";
+    name: string(STR_GRF_NAME);
+    desc: string(STR_GRF_DESCRIPTION);
+    version: 4;
+    min_compatible_version: 1;
+//Purchase Cost Parameter
+    param {
+        param_purchase_cost {
+            type: int;
+            name: string(STR_PARAM_PURCHASE_COST);
+            desc: string(STR_PARAM_PURCHASE_COST_DESC);
+            min_value: 0;
+            max_value: 8;
+            def_value: 4;
+            names: {
+                        0: string(STR_PARAM_DIVIDE_16);
+                        1: string(STR_PARAM_DIVIDE_8);
+                        2: string(STR_PARAM_DIVIDE_4);
+                        3: string(STR_PARAM_DIVIDE_2);
+                        4: string(STR_PARAM_NORMAL);
+                        5: string(STR_PARAM_TIMES_2);
+                        6: string(STR_PARAM_TIMES_4);
+                        7: string(STR_PARAM_TIMES_8);
+                        8: string(STR_PARAM_TIMES_16);
+            };
+        }
+    }
+//Running Cost Parameter
+     param {
+        param_running_cost {
+            type: int;
+            name: string(STR_PARAM_RUNNING_COST);
+            desc: string(STR_PARAM_RUNNING_COST_DESC);
+            min_value: 0;
+            max_value: 8;
+            def_value: 4;
+            names: {
+                        0: string(STR_PARAM_DIVIDE_16);
+                        1: string(STR_PARAM_DIVIDE_8);
+                        2: string(STR_PARAM_DIVIDE_4);
+                        3: string(STR_PARAM_DIVIDE_2);
+                        4: string(STR_PARAM_NORMAL);
+                        5: string(STR_PARAM_TIMES_2);
+                        6: string(STR_PARAM_TIMES_4);
+                        7: string(STR_PARAM_TIMES_8);
+                        8: string(STR_PARAM_TIMES_16);
+            };
+        }
+}
+//RealDisable
+	param {
+    param_RealDisable {
+     name: string(STR_PARAM_NAME_REALDISABLE);
+     desc: string(STR_PARAM_DESC_REALDISABLE);
+     type: bool;
+     bit: 0;
+     def_value: 0;
+    }
+  }
+//PrototypeDisable
+	param {
+    param_PrototypeDisable {
+     name: string(STR_PARAM_NAME_PROTOTYPEDISABLE);
+     desc: string(STR_PARAM_DESC_PROTOTYPEDISABLE);
+     type: bool;
+     bit: 0;
+     def_value: 0;
+    }
+  }
+//ProposalDisable
+	param {
+    param_ProposalDisable {
+     name: string(STR_PARAM_NAME_PROPOSALDISABLE);
+     desc: string(STR_PARAM_DESC_PROPOSALDISABLE);
+     type: bool;
+     bit: 0;
+     def_value: 0;
+    }
+  }
+//FictionalDisable
+	param {
+    param_FictionalDisable {
+     name: string(STR_PARAM_NAME_FICTIONALDISABLE);
+     desc: string(STR_PARAM_DESC_FICTIONALDISABLE);
+     type: bool;
+     bit: 0;
+     def_value: 0;
+    }
+    }
+	}
+
+railtypetable {
+    RAIL, 
+	SAA3: [ MTRO, SBA3, SCA3, SDA3, "3RDR", "3RDC", MTRO, ELRL], 
+	OHLE_DC: [SAAD, SAAE, ELRL], 
+	OHLE_AC: [SAAA, SAAE, ELRL], 
+	TR_UNIVERSAL: [_AAE, RAIL], 
+	BG_RAIL: [BAAN, RAIL], 
+	BG_RAIL_ONLY: [BAAN], 
+	BG_RAIL_OHLE_DC: [BAAD, BAAE, SAAD, SAAE, ELRL], 
+	BG_RAIL_ONLY_OHLE_DC: [BAAD, BAAE],
+	BG_RAIL_OHLE_AC: [BAAA, BAAE, SAAA, SAAE, ELRL], 
+	BG_RAIL_ONLY_OHLE_AC: [BAAA, BAAE],
+	NG_RAIL: [NAAN, RAIL], 
+	NG_RAIL_ONLY: [NAAN], 
+	NG_RAIL_OHLE_DC: [NAAD, NAAE, SAAD, SAAE, ELRL], 
+	NG_RAIL_ONLY_OHLE_DC: [NAAD, NAAE],
+	NG_RAIL_OHLE_AC: [NAAA, NAAE, SAAA, SAAE, ELRL], 
+	NG_RAIL_ONLY_OHLE_AC: [NAAA, NAAE],
+}
+
+//Basecost Paramater Variables
+basecost {
+ PR_BUILD_VEHICLE_TRAIN: 	1 + param_purchase_cost - 6;
+ PR_BUILD_VEHICLE_WAGON: 	1 + param_purchase_cost - 4;
+ PR_RUNNING_TRAIN_ELECTRIC: 3 + param_running_cost - 4;
+ PR_RUNNING_TRAIN_DIESEL: 	3 + param_running_cost - 4;
+ PR_RUNNING_TRAIN_STEAM: 	0 + param_running_cost - 4;
+}
+
+// Fix depot view
+traininfo_y_offset = 2;
+train_width_32_px = 1;
+
+
+// Purchase Sprite
+template template_purchase_3(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x     , y, 88, 15, -29, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+template template_purchase_4(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x     , y, 88, 15, -31, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+template template_purchase_5(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x     , y, 88, 15, -33, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+template template_purchase_6(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x   , y, 88, 15, -35, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+template template_purchase_7(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x     , y, 88, 15, -37, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+template template_purchase_8(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x     , y, 88, 15, -39, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+template template_purchase_9(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x     , y, 88, 15, -41, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+template template_purchase_10(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x     , y, 88, 15, -43, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+template template_purchase_11(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x     , y, 88, 15, -45, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+template template_purchase_12(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x     , y, 88, 15, -47, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+template template_purchase_13(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x     , y, 88, 15, -49, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+template template_purchase_14(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x     , y, 88, 15, -47, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+template template_purchase_15(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x     , y, 88, 15, -51, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+template template_purchase_16(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x     , y, 88, 15, -55, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+template template_purchase_44(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x     , y, 88, 15, -39, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+template template_purchase_55(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x     , y, 88, 15, -43, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+template template_purchase_66(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x     , y, 88, 15, -47, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+template template_purchase_77(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x     , y, 88, 15, -51, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+template template_purchase_77mu(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x     , y, 88, 15, -37, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+template template_purchase_88(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x     , y, 88, 15, -55, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+template template_purchase_88mu(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x     , y, 88, 15, -41, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+template template_purchase_88xl(x, y) {
+    //[left_x, upper_y, width, height, offset_x, offset_y]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+    [x     , y, 88, 15, -55, -11, ANIM]
+    [x-2 , y,  1,  1,   0,  0, ANIM]
+}
+
+// 3 Template
+template template_3(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x,        y,        8,        29,        -3,            -25, ANIM]
+    [ x+9,      y,        22,        20,        -6,        -16, ANIM]
+    [ x+32,     y,        33,        16,        4,        -12, ANIM]
+    [ x+66,     y,        22,        20,        -4,            -11, ANIM]
+
+    [ x+89,     y,        8,        29,        -3,            -16, ANIM]
+    [ x+98,     y,        22,        20,        -16,        -11, ANIM]
+    [ x+121,    y,        33,        16,        -17,        -12, ANIM]
+    [ x+155,    y,        22,        20,        -14,        -16, ANIM]
+}
+
+template template_3_r(x, y) { //WIP
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x+89,     y,        8,        29,        -3,            -25, ANIM]
+    [ x+98,     y,        22,        20,        -6,        -16, ANIM]
+    [ x+121,    y,        33,        16,        4,        -12, ANIM]
+    [ x+155,    y,        22,        20,        -4,            -11, ANIM]
+
+    [ x,        y,        8,        29,        -3,            -16, ANIM]
+    [ x+9,      y,        22,        20,        -16,        -11, ANIM]
+    [ x+32,     y,        33,        16,        -16,        -12, ANIM]
+    [ x+66,     y,        22,        20,        -14,        -16, ANIM]
+}
+
+// 4 Template
+template template_4(x, y) {
+ //left_x, upper_y, width, height, offset_x, offset_y
+ //  more negative to shift left
+ //   more negative to shift up
+ [ x,     y, 8,  29, -3,  -24, ANIM]
+ [ x+9,   y, 22, 20, -8,  -15, ANIM]
+ [ x+32,  y, 33, 16, 0,   -12, ANIM]
+ [ x+66,  y, 22, 20, -4,  -11, ANIM]
+
+ [ x+89,  y, 8,  29, -3,  -16, ANIM]
+ [ x+98,  y, 22, 20, -16, -11, ANIM]
+ [ x+121, y, 33, 16, -16, -12, ANIM]
+ [ x+155, y, 22, 20, -12, -15, ANIM]
+}
+
+template template_4_r(x, y) { //WIP
+ //left_x, upper_y, width, height, offset_x, offset_y
+ //  more negative to shift left
+ //   more negative to shift up
+ [ x+89,  y, 8,  29, -3,  -24, ANIM]
+ [ x+98,  y, 22, 20, -8,  -15, ANIM]
+ [ x+121, y, 33, 16, -24, -8,  ANIM]
+ [ x+155, y, 22, 20, -12, -15, ANIM]
+
+ [ x,     y, 8,  29, -3,   -16, ANIM]
+ [ x+9,   y, 22, 20, -16,  -11, ANIM]
+ [ x+32,  y, 33, 16, -16,  -12, ANIM]
+ [ x+66,  y, 22, 20, -12,  -15, ANIM]
+}
+
+template template_4_repeat(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x,        y,        8,        29,        -3,            -24, ANIM]
+    [ x+9,      y,        22,        20,        -8,        -15, ANIM]
+    [ x+32,     y,        33,        16,        0,        -12, ANIM]
+    [ x+66,     y,        22,        20,        -4,            -11, ANIM]
+
+    [ x,     y,        8,        29,        -3,            -16, ANIM]
+    [ x+9,     y,        22,        20,        -16,        -11, ANIM]
+    [ x+32,    y,        33,        16,        -16,        -12, ANIM]
+    [ x+66,    y,        22,        20,        -12,        -15, ANIM]
+}
+
+// 5 Template
+template template_5(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x,        y,        8,        29,        -3,            -22, ANIM]
+    [ x+9,      y,        22,        20,        -10,        -14, ANIM]
+    [ x+32,     y,        33,        16,        -4,        -12, ANIM]
+    [ x+66,     y,        22,        20,        -4,            -11, ANIM]
+
+    [ x+89,     y,        8,        29,        -3,            -16, ANIM]
+    [ x+98,     y,        22,        20,        -16,        -11, ANIM]
+    [ x+121,    y,        33,        16,        -16,        -12, ANIM]
+    [ x+155,    y,        22,        20,        -10,        -14, ANIM]
+}
+
+template template_5_r(x, y) { //fix this
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x,        y,        8,        29,        -3,            -22, ANIM]
+    [ x+9,      y,        22,        20,        -10,        -14, ANIM]
+    [ x+32,     y,        33,        16,        -4,        -12, ANIM]
+    [ x+66,     y,        22,        20,        -4,            -11, ANIM]
+
+    [ x+89,     y,        8,        29,        -3,            -16, ANIM]
+    [ x+98,     y,        22,        20,        -16,        -11, ANIM]
+    [ x+121,    y,        33,        16,        -16,        -12, ANIM]
+    [ x+155,    y,        22,        20,        -10,        -14, ANIM]
+}
+
+template template_5_repeat(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x,        y,        8,        29,        -3,            -22, ANIM]
+    [ x+9,      y,        22,        20,        -10,        -14, ANIM]
+    [ x+32,     y,        33,        16,        -4,        -12, ANIM]
+    [ x+66,     y,        22,        20,        -4,            -11, ANIM]
+
+    [ x,        y,        8,        29,        -3,            -16, ANIM]
+    [ x+9,      y,        22,        20,        -16,        -11, ANIM]
+    [ x+32,     y,        33,        16,        -16,        -12, ANIM]
+    [ x+66,     y,        22,        20,        -10,        -14, ANIM]
+}
+
+// 6 Template
+template template_6(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x,        y,        8,        29,        -3,            -20, ANIM]
+    [ x+9,      y,        22,        20,        -12,        -13, ANIM]
+    [ x+32,     y,        33,        16,        -8,        -12, ANIM]
+    [ x+66,     y,        22,        20,        -4,            -11, ANIM]
+
+    [ x+89,     y,        8,        29,        -3,            -16, ANIM]
+    [ x+98,     y,        22,        20,        -16,        -11, ANIM]
+    [ x+121,    y,        33,        16,        -16,        -12, ANIM]
+    [ x+155,    y,        22,        20,        -8,        -13, ANIM]
+}
+
+template template_6_r(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x+89,     y,        8,        24,        -3,            -20, ANIM]
+    [ x+98,     y,        22,        20,        -12,        -13, ANIM]
+    [ x+121,    y,        33,        16,        -8,        -12, ANIM]
+    [ x+155,    y,        22,        20,        -4,        -11, ANIM]
+
+    [ x,        y,        8,        24,        -3,            -16, ANIM]
+    [ x+9,      y,        22,        20,        -16,        -11, ANIM]
+    [ x+32,     y,        33,        16,        -16,        -12, ANIM]
+    [ x+66,     y,        22,        20,        -8,            -13, ANIM]
+}
+
+template template_6_repeat(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x,        y,        8,        29,        -3,            -20, ANIM]
+    [ x+9,      y,        22,        20,        -12,        -13, ANIM]
+    [ x+32,     y,        33,        16,        -8,        -12, ANIM]
+    [ x+66,     y,        22,        20,        -4,            -11, ANIM]
+
+    [ x,     y,        8,        29,        -3,            -16, ANIM]
+    [ x+9,     y,        22,        20,        -16,        -11, ANIM]
+    [ x+32,    y,        33,        16,        -16,        -12, ANIM]
+    [ x+66,    y,        22,        20,        -8,        -13, ANIM]
+}
+
+//7 Template
+template template_7(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x,        y,        8,        29,        -3,            -18, ANIM]
+    [ x+9,      y,        22,        20,        -14,        -12, ANIM]
+    [ x+32,     y,        33,        16,        -12,        -12, ANIM]
+    [ x+66,     y,        22,        20,        -4,            -11, ANIM]
+
+    [ x+89,     y,        8,        29,        -3,            -15, ANIM]
+    [ x+98,     y,        22,        20,        -16,        -11, ANIM]
+    [ x+121,    y,        33,        16,        -16,        -12, ANIM]
+    [ x+155,    y,        22,        20,        -6,        -12, ANIM]
+}
+
+//7 Template Alt
+template template_7_GR(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x,        y,        8,        29,        -3,            -18, ANIM]
+    [ x+9,      y,        22,        20,        -12,        -12, ANIM]
+    [ x+32,     y,        33,        16,        -8,        -12, ANIM]
+    [ x+66,     y,        22,        20,        -2,            -10, ANIM]
+
+    [ x+89,     y,        8,        29,        -3,            -15, ANIM]
+    [ x+98,     y,        22,        20,        -18,        -10, ANIM]
+    [ x+121,    y,        33,        16,        -20,        -12, ANIM]
+    [ x+155,    y,        22,        20,        -8,        -12, ANIM]
+}
+
+//7 Template Reversed
+template template_7_r(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x+89 , y, 8 , 29,  -3, -18, ANIM]
+    [ x+98 , y, 22, 20, -14, -12, ANIM]
+    [ x+121, y, 33, 16, -12, -12, ANIM]
+    [ x+155, y, 22, 20,  -4, -11, ANIM]
+
+    [ x    , y, 8 , 29,  -3, -15, ANIM]
+    [ x+9  , y, 22, 20, -16, -11, ANIM]
+    [ x+32 , y, 33, 16, -16, -12, ANIM]
+    [ x+66 , y, 22, 20,  -6, -12, ANIM]
+}
+
+//7 Template Reversed Alt
+template template_7_alt_r(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x,        y,        8,        29,        -3,            -15, ANIM]
+    [ x+9,      y,        22,        20,        -16,        -11, ANIM]
+    [ x+32,     y,        33,        16,        -16,        -12, ANIM]
+    [ x+66,     y,        22,        20,        -6,            -12, ANIM]
+
+    [ x+89,     y,        8,        29,        -3,            -16, ANIM]
+    [ x+98,     y,        22,        20,        -14,        -12, ANIM]
+    [ x+121,    y,        33,        16,        -12,        -12, ANIM]
+    [ x+155,    y,        22,        20,        -4,        -11, ANIM]
+}
+
+//7 Template
+template template_7_repeat(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x,        y,        8,        29,        -3,            -18, ANIM]
+    [ x+9,      y,        22,        20,        -14,        -12, ANIM]
+    [ x+32,     y,        33,        16,        -12,        -12, ANIM]
+    [ x+66,     y,        22,        20,        -4,            -11, ANIM]
+
+    [ x,     y,        8,        29,        -3,            -15, ANIM]
+    [ x+9,     y,        22,        20,        -16,        -11, ANIM]
+    [ x+32,    y,        33,        16,        -16,        -12, ANIM]
+    [ x+66,    y,        22,        20,        -6,        -12, ANIM]
+}
+
+// 8 Template
+template template_8(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x,        y,        8,        29,        -3,            -16, ANIM]
+    [ x+9,      y,        22,        20,        -16,        -11, ANIM]
+    [ x+32,     y,        33,        16,        -16,        -12, ANIM]
+    [ x+66,     y,        22,        20,        -4,            -11, ANIM]
+
+    [ x+89,     y,        8,        29,        -3,            -16, ANIM]
+    [ x+98,     y,        22,        20,        -16,        -11, ANIM]
+    [ x+121,    y,        33,        16,        -16,        -12, ANIM]
+    [ x+155,    y,        22,        20,        -4,        -11, ANIM]
+}
+
+template template_8_r(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+
+    [ x+89,     y,        8,        29,        -3,            -16, ANIM]
+    [ x+98,     y,        22,        20,        -16,        -11, ANIM]
+    [ x+121,    y,        33,        16,        -16,        -12, ANIM]
+    [ x+155,    y,        22,        20,        -4,        -11, ANIM]
+
+    [ x,        y,        8,        29,        -3,            -16, ANIM]
+    [ x+9,      y,        22,        20,        -16,        -11, ANIM]
+    [ x+32,     y,        33,        16,        -16,        -12, ANIM]
+    [ x+66,     y,        22,        20,        -4,            -11, ANIM]
+}
+
+template template_8_repeat(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x,        y,        8,        29,        -3,            -16, ANIM]
+    [ x+9,      y,        22,        20,        -16,        -11, ANIM]
+    [ x+32,     y,        33,        16,        -16,        -12, ANIM]
+    [ x+66,     y,        22,        20,        -4,            -11, ANIM]
+
+    [ x,        y,        8,        29,        -3,            -16, ANIM]
+    [ x+9,      y,        22,        20,        -16,        -11, ANIM]
+    [ x+32,     y,        33,        16,        -16,        -12, ANIM]
+    [ x+66,     y,        22,        20,        -4,            -11, ANIM]
+}
+
+//Extra Long Templates
+template template_9(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x,        y,        8,        33,        -3,            -16, ANIM]
+    [ x+9,      y,        26,        22,        -20,        -11, ANIM]
+    [ x+36,     y,        41,        16,        -20,        -12, ANIM]
+    [ x+78,     y,        26,        22,        -8,            -13, ANIM]
+
+    [ x+105,     y,        8,        33,        -3,            -16, ANIM]
+    [ x+114,     y,        26,        22,        -16,        -13, ANIM]
+    [ x+141,    y,        41,        16,        -16,        -12, ANIM]
+    [ x+183,    y,        26,        22,        -4,            -11, ANIM]
+}
+
+template template_9_r(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x+105,     y,        8,        33,        -3,            -16, ANIM]
+    [ x+114,     y,        26,        22,        -20,        -11, ANIM]
+    [ x+141,    y,        41,        16,        -20,        -12, ANIM]
+    [ x+183,    y,        26,        22,        -8,            -13, ANIM]
+
+    [ x,        y,        8,        33,        -3,            -16, ANIM]
+    [ x+9,      y,        26,        22,        -16,        -13, ANIM]
+    [ x+36,     y,        41,        16,        -16,        -12, ANIM]
+    [ x+78,     y,        26,        22,        -4,            -11, ANIM]
+}
+
+template template_9_repeat(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x,        y,        8,        33,        -3,            -18, ANIM]
+    [ x+9,      y,        26,        22,        -18,        -12, ANIM]
+    [ x+36,     y,        41,        16,        -20,        -12, ANIM]
+    [ x+78,     y,        26,        22,        -8,            -13, ANIM]
+
+    [ x,        y,        8,        33,        -3,            -20, ANIM]
+    [ x+9,      y,        26,        22,        -16,        -13, ANIM]
+    [ x+36,     y,        41,        16,        -16,        -12, ANIM]
+    [ x+78,     y,        26,        22,        -6,            -12, ANIM]
+}
+
+template template_10(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x,        y,        8,        33,        -3,            -16, ANIM]
+    [ x+9,      y,        26,        22,        -20,        -11, ANIM]
+    [ x+36,     y,        41,        16,        -24,        -12, ANIM]
+    [ x+78,     y,        26,        22,        -8,            -13, ANIM]
+
+    [ x+105,     y,        8,        33,        -3,            -16, ANIM]
+    [ x+114,     y,        26,        22,        -16,        -13, ANIM]
+    [ x+141,    y,        41,        16,        -16,        -12, ANIM]
+    [ x+183,    y,        26,        22,        -4,            -11, ANIM]
+}
+
+template template_10_r(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x+105,     y,        8,        33,        -3,            -16, ANIM]
+    [ x+114,     y,        26,        22,        -20,        -11, ANIM]
+    [ x+141,    y,        41,        16,        -24,        -12, ANIM]
+    [ x+183,    y,        26,        22,        -8,            -13, ANIM]
+
+    [ x,        y,        8,        33,        -3,            -16, ANIM]
+    [ x+9,      y,        26,        22,        -16,        -13, ANIM]
+    [ x+36,     y,        41,        16,        -16,        -12, ANIM]
+    [ x+78,     y,        26,        22,        -4,            -11, ANIM]
+}
+
+template template_10_repeat(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x,        y,        8,        33,        -3,            -16, ANIM]
+    [ x+9,      y,        26,        22,        -20,        -11, ANIM]
+    [ x+36,     y,        41,        16,        -24,        -12, ANIM]
+    [ x+78,     y,        26,        22,        -8,            -13, ANIM]
+
+    [ x,        y,        8,        33,        -3,            -16, ANIM]
+    [ x+9,      y,        26,        22,        -16,        -13, ANIM]
+    [ x+36,     y,        41,        16,        -16,        -12, ANIM]
+    [ x+78,     y,        26,        22,        -4,            -11, ANIM]
+}
+
+//Generic Diesel
+switch(FEAT_TRAINS, SELF, switch_Generic_Modern_Diesel, getbits(extra_callback_info1, 0, 8)){
+	//SOUND_EVENT_RUNNING_16    : sound("sfx/modern_diesel_run.wav") ;	
+	SOUND_EVENT_START         : sound("sfx/US_Horn_1.wav") ;
+	SOUND_EVENT_BREAKDOWN     : SOUND_BREAKDOWN_TRAIN_SHIP ;
+	SOUND_EVENT_TUNNEL        : sound("sfx/US_Horn_1.wav") ;
+//	SOUND_EVENT_STOPPED       : sound("sfx/modern_diesel_idle.wav");
+}
+
+//ALCO Engines
+switch(FEAT_TRAINS, SELF, switch_ALCO_12_244, getbits(extra_callback_info1, 0, 8)){
+	//SOUND_EVENT_RUNNING_16    : sound("sfx/EMD_16_567_run.wav") ;	
+	SOUND_EVENT_START         : sound("sfx/US_Horn_1.wav") ;
+	SOUND_EVENT_BREAKDOWN     : SOUND_BREAKDOWN_TRAIN_SHIP ;
+	SOUND_EVENT_TUNNEL        : sound("sfx/US_Horn_1.wav") ;
+//	SOUND_EVENT_STOPPED       : sound("sfx/EMD_16_567_idle.wav");
+}
+
+switch(FEAT_TRAINS, SELF, switch_ALCO_16_244, getbits(extra_callback_info1, 0, 8)){
+	//SOUND_EVENT_RUNNING_16    : sound("sfx/EMD_16_567_run.wav") ;	
+	SOUND_EVENT_START         : sound("sfx/US_Horn_1.wav") ;
+	SOUND_EVENT_BREAKDOWN     : SOUND_BREAKDOWN_TRAIN_SHIP ;
+	SOUND_EVENT_TUNNEL        : sound("sfx/US_Horn_1.wav") ;
+//	SOUND_EVENT_STOPPED       : sound("sfx/EMD_16_567_idle.wav");
+}
+
+switch(FEAT_TRAINS, SELF, switch_ALCO_12_251, getbits(extra_callback_info1, 0, 8)){
+	//SOUND_EVENT_RUNNING_16    : sound("sfx/EMD_16_567_run.wav") ;	
+	SOUND_EVENT_START         : sound("sfx/US_Horn_1.wav") ;
+	SOUND_EVENT_BREAKDOWN     : SOUND_BREAKDOWN_TRAIN_SHIP ;
+	SOUND_EVENT_TUNNEL        : sound("sfx/US_Horn_1.wav") ;
+//	SOUND_EVENT_STOPPED       : sound("sfx/EMD_16_567_idle.wav");
+}
+
+switch(FEAT_TRAINS, SELF, switch_ALCO_16_251, getbits(extra_callback_info1, 0, 8)){
+	//SOUND_EVENT_RUNNING_16    : sound("sfx/EMD_16_567_run.wav") ;	
+	SOUND_EVENT_START         : sound("sfx/US_Horn_1.wav") ;
+	SOUND_EVENT_BREAKDOWN     : SOUND_BREAKDOWN_TRAIN_SHIP ;
+	SOUND_EVENT_TUNNEL        : sound("sfx/US_Horn_1.wav") ;
+//	SOUND_EVENT_STOPPED       : sound("sfx/EMD_16_567_idle.wav");
+}
+
+//EMD Engines
+switch(FEAT_TRAINS, SELF, switch_EMD_12_567, getbits(extra_callback_info1, 0, 8)){
+	//SOUND_EVENT_RUNNING_16    : sound("sfx/EMD_16_567_run.wav") ;	
+	SOUND_EVENT_START         : sound("sfx/US_Horn_1.wav") ;
+	SOUND_EVENT_BREAKDOWN     : SOUND_BREAKDOWN_TRAIN_SHIP ;
+	SOUND_EVENT_TUNNEL        : sound("sfx/US_Horn_1.wav") ;
+//	SOUND_EVENT_STOPPED       : sound("sfx/EMD_16_567_idle.wav");
+}
+
+switch(FEAT_TRAINS, SELF, switch_EMD_16_567, getbits(extra_callback_info1, 0, 8)){
+	//SOUND_EVENT_RUNNING_16    : sound("sfx/EMD_16_567_run.wav") ;	
+	SOUND_EVENT_START         : sound("sfx/US_Horn_1.wav") ;
+	SOUND_EVENT_BREAKDOWN     : SOUND_BREAKDOWN_TRAIN_SHIP ;
+	SOUND_EVENT_TUNNEL        : sound("sfx/US_Horn_1.wav") ;
+//	SOUND_EVENT_STOPPED       : sound("sfx/EMD_16_567_idle.wav");
+}
+
+switch(FEAT_TRAINS, SELF, switch_EMD_12_645, getbits(extra_callback_info1, 0, 8)){
+	//SOUND_EVENT_RUNNING_16    : sound("sfx/EMD_16_567_run.wav") ;	
+	SOUND_EVENT_START         : sound("sfx/US_Horn_1.wav") ;
+	SOUND_EVENT_BREAKDOWN     : SOUND_BREAKDOWN_TRAIN_SHIP ;
+	SOUND_EVENT_TUNNEL        : sound("sfx/US_Horn_1.wav") ;
+//	SOUND_EVENT_STOPPED       : sound("sfx/EMD_16_567_idle.wav");
+}
+
+switch(FEAT_TRAINS, SELF, switch_EMD_16_645, getbits(extra_callback_info1, 0, 8)){
+	//SOUND_EVENT_RUNNING_16    : sound("sfx/EMD_16_567_run.wav") ;	
+	SOUND_EVENT_START         : sound("sfx/US_Horn_1.wav") ;
+	SOUND_EVENT_BREAKDOWN     : SOUND_BREAKDOWN_TRAIN_SHIP ;
+	SOUND_EVENT_TUNNEL        : sound("sfx/US_Horn_1.wav") ;
+//	SOUND_EVENT_STOPPED       : sound("sfx/EMD_16_567_idle.wav");
+}
+
+switch(FEAT_TRAINS, SELF, switch_EMD_20_645, getbits(extra_callback_info1, 0, 8)){
+	//SOUND_EVENT_RUNNING_16    : sound("sfx/EMD_16_567_run.wav") ;	
+	SOUND_EVENT_START         : sound("sfx/US_Horn_1.wav") ;
+	SOUND_EVENT_BREAKDOWN     : SOUND_BREAKDOWN_TRAIN_SHIP ;
+	SOUND_EVENT_TUNNEL        : sound("sfx/US_Horn_1.wav") ;
+//	SOUND_EVENT_STOPPED       : sound("sfx/EMD_16_567_idle.wav");
+}
+
+switch(FEAT_TRAINS, SELF, switch_EMD_12_710, getbits(extra_callback_info1, 0, 8)){
+	//SOUND_EVENT_RUNNING_16    : sound("sfx/EMD_12_710_run.wav") ;	
+	SOUND_EVENT_START         : sound("sfx/US_Horn_1.wav") ;
+	SOUND_EVENT_BREAKDOWN     : SOUND_BREAKDOWN_TRAIN_SHIP ;
+	SOUND_EVENT_TUNNEL        : sound("sfx/US_Horn_1.wav") ;
+//	SOUND_EVENT_STOPPED       : sound("sfx/EMD_12_710_idle.wav");
+}
+
+switch(FEAT_TRAINS, SELF, switch_EMD_16_710, getbits(extra_callback_info1, 0, 8)){
+	//SOUND_EVENT_RUNNING_16    : sound("sfx/EMD_12_710_run.wav") ;	
+	SOUND_EVENT_START         : sound("sfx/US_Horn_1.wav") ;
+	SOUND_EVENT_BREAKDOWN     : SOUND_BREAKDOWN_TRAIN_SHIP ;
+	SOUND_EVENT_TUNNEL        : sound("sfx/US_Horn_1.wav") ;
+//	SOUND_EVENT_STOPPED       : sound("sfx/EMD_12_710_idle.wav");
+}
+
+//GE Engines
+switch(FEAT_TRAINS, SELF, switch_GE_7FDL12, getbits(extra_callback_info1, 0, 8)){
+	//SOUND_EVENT_RUNNING_16    : sound("sfx/modern_diesel_run.wav") ;	
+	SOUND_EVENT_START         : sound("sfx/US_Horn_1.wav") ;
+	SOUND_EVENT_BREAKDOWN     : SOUND_BREAKDOWN_TRAIN_SHIP ;
+	SOUND_EVENT_TUNNEL        : sound("sfx/US_Horn_1.wav") ;
+//	SOUND_EVENT_STOPPED       : sound("sfx/modern_diesel_idle.wav");
+}
+
+switch(FEAT_TRAINS, SELF, switch_GE_7FDL16, getbits(extra_callback_info1, 0, 8)){
+	//SOUND_EVENT_RUNNING_16    : sound("sfx/modern_diesel_run.wav") ;	
+	SOUND_EVENT_START         : sound("sfx/US_Horn_1.wav") ;
+	SOUND_EVENT_BREAKDOWN     : SOUND_BREAKDOWN_TRAIN_SHIP ;
+	SOUND_EVENT_TUNNEL        : sound("sfx/US_Horn_1.wav") ;
+//	SOUND_EVENT_STOPPED       : sound("sfx/modern_diesel_idle.wav");
+}
+
+switch(FEAT_TRAINS, PARENT, switch_sfx_gec_run, current_speed){
+	0..16 : sound("sfx/GEC_slow.wav", 70) ;
+	17..26 : sound("sfx/GEC_med.wav", 70) ;
+	sound("sfx/GEC_fast.wav", 70) ;
+}
+
+
+//Electric Locomotives
+switch(FEAT_TRAINS, SELF, switch_Early_Electric_Whistle, getbits(extra_callback_info1, 0, 8)){
+	//SOUND_EVENT_RUNNING_16    : switch_sfx_gec_run ;	
+	SOUND_EVENT_START         : sound("sfx/gronk_whistle.wav") ;
+	SOUND_EVENT_BREAKDOWN     : SOUND_BREAKDOWN_TRAIN_SHIP ;
+	SOUND_EVENT_TUNNEL        : sound("sfx/gronk_whistle.wav") ;
+//	SOUND_EVENT_STOPPED       : sound("sfx/86_idle.wav");
+}
+
+switch(FEAT_TRAINS, SELF, switch_Early_Electric_Leslie_A200, getbits(extra_callback_info1, 0, 8)){
+	//SOUND_EVENT_RUNNING_16    : switch_sfx_gec_run ;	
+	SOUND_EVENT_START         : sound("sfx/Leslie_A200.wav") ;
+	SOUND_EVENT_BREAKDOWN     : SOUND_BREAKDOWN_TRAIN_SHIP ;
+	SOUND_EVENT_TUNNEL        : sound("sfx/Leslie_A200.wav") ;
+//	SOUND_EVENT_STOPPED       : sound("sfx/86_idle.wav");
+}
+
+switch(FEAT_TRAINS, SELF, switch_Early_Electric_Wabco_E2, getbits(extra_callback_info1, 0, 8)){
+	//SOUND_EVENT_RUNNING_16    : switch_sfx_gec_run ;	
+	SOUND_EVENT_START         : sound("sfx/WABCO_E2.wav") ;
+	SOUND_EVENT_BREAKDOWN     : SOUND_BREAKDOWN_TRAIN_SHIP ;
+	SOUND_EVENT_TUNNEL        : sound("sfx/WABCO_E2.wav") ;
+//	SOUND_EVENT_STOPPED       : sound("sfx/86_idle.wav");
+}
+
+switch(FEAT_TRAINS, SELF, switch_Modern_Electric_Horn, getbits(extra_callback_info1, 0, 8)){
+	//SOUND_EVENT_RUNNING_16    : switch_sfx_gec_run ;	
+	SOUND_EVENT_START         : sound("sfx/US_Horn_1.wav") ;
+	SOUND_EVENT_BREAKDOWN     : SOUND_BREAKDOWN_TRAIN_SHIP ;
+	SOUND_EVENT_TUNNEL        : sound("sfx/US_Horn_1.wav") ;
+//	SOUND_EVENT_STOPPED       : sound("sfx/86_idle.wav");
+}
+
+//Blankspriteset
+spriteset(spriteset_8_Blank, "gfx/Blank.png") {template_8_repeat(7, 39)} //ANGERY >:////
+
+//Livery constants
+const Liv0_ID = 0;
+const Liv1_ID = 1;
+const Liv2_ID = 2;
+const Liv3_ID = 3;
+const Liv4_ID = 4;
+const Liv5_ID = 5;
+const Liv6_ID = 6;
+const Liv7_ID = 7;
+const Liv8_ID = 8;
+const Liv9_ID = 9;
+const Liv10_ID = 10;
+const Liv11_ID = 11;
+const Liv12_ID = 12;
+const Liv13_ID = 13;
+const Liv14_ID = 14;
+const Liv15_ID = 15;
+const Liv16_ID = 16;
+const Liv17_ID = 17;
+const Liv18_ID = 18;
+const Liv19_ID = 19;
+const Liv20_ID = 20;
+const Liv21_ID = 21;
+const Liv22_ID = 22;
+const Liv23_ID = 23;
+const Liv24_ID = 24;
+const Liv25_ID = 25;
+const Liv26_ID = 26;
+const Liv27_ID = 27;
+const Liv28_ID = 28;
+const Liv29_ID = 29;
+const Liv30_ID = 30;
+const Liv31_ID = 31;
+const Liv32_ID = 32;
+const Liv33_ID = 33;
+const Liv34_ID = 34;
+const Liv35_ID = 35;
+const Liv36_ID = 36;
+const Liv37_ID = 37;
+const Liv38_ID = 38;
+const Liv39_ID = 39;
+const Liv40_ID = 40;
+const Liv41_ID = 41;
+const Liv42_ID = 42;
+const Liv43_ID = 43;
+const Liv44_ID = 44;
+const Liv45_ID = 45;
+const Liv46_ID = 46;
+const Liv47_ID = 47;
+const Liv48_ID = 48;
+const Liv49_ID = 49;
+
+//Trains Below
+
+//ID
+const GE_U26C_ID = 7450;
+//introduction_date
+const GE_U26C_IntroDate = date(1972, 1, 1);
+//speed
+const GE_U26C_Speed = 105;
+//cost_factor
+const GE_U26C_CostFactor = 50;
+//running_cost_factor
+const GE_U26C_RunningCostFactor = 135;
+//power
+const GE_U26C_Power = 2500;
+//weight
+const GE_U26C_Weight = 98;
+//length
+const GE_U26C_Length = 7;
+
+//GE_U26C_Liv0
+spriteset(spriteset_GE_U26C_Liv0_Purchase,   "gfx/GE_U26C_Liv0.png") {template_purchase_7(7, 21)}
+spriteset(spriteset_GE_U26C_Liv0,   "gfx/GE_U26C_Liv0.png") {template_7(7, 39)}
+spriteset(spriteset_GE_U26C_Liv0_r,   "gfx/GE_U26C_Liv0.png") {template_7_r(7, 39)}
+
+switch(FEAT_TRAINS, SELF, switch_GE_U26C_Liv0_pair, position_in_vehid_chain % 2) {
+ 1: spriteset_GE_U26C_Liv0_r;
+  spriteset_GE_U26C_Liv0;
+}
+
+switch(FEAT_TRAINS, SELF, switch_GE_U26C_Liv0_rear, position_in_vehid_chain_from_end) {
+ 0: spriteset_GE_U26C_Liv0_r;
+  switch_GE_U26C_Liv0_pair;
+}
+
+switch(FEAT_TRAINS, SELF, switch_GE_U26C_Liv0_position, position_in_consist) {
+ 0: spriteset_GE_U26C_Liv0;
+  switch_GE_U26C_Liv0_rear;
+}
+
+const GE_U26C_Liv0_ID = (GE_U26C_ID + Liv0_ID);
+//GE_U26C_Liv0
+item(FEAT_TRAINS, Item_GE_U26C_Liv0, GE_U26C_Liv0_ID) {
+    property {
+        sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK); // <- Train Flag MU needed here
+		track_type:                     NG_RAIL;
+		running_cost_base:              RUNNING_COST_DIESEL;
+        engine_class:                   ENGINE_CLASS_DIESEL;
+//        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		visual_effect_and_powered: 		visual_effect_and_powered(VISUAL_EFFECT_DIESEL, 3, DISABLE_WAGON_POWER);
+
+        name:                           string(STR_NAME_GE_U26C);
+		
+		refit_cost:                     0;
+        dual_headed:                    0;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		vehicle_life:                   50;
+		tractive_effort_coefficient:	0.3;
+		
+        introduction_date:              GE_U26C_IntroDate;		
+		length:                         GE_U26C_Length;
+		
+		speed:							GE_U26C_Speed km/h;
+		cost_factor:					GE_U26C_CostFactor;
+		running_cost_factor:			GE_U26C_RunningCostFactor;
+		cargo_capacity: 				0;
+		power:							GE_U26C_Power;
+		weight:							GE_U26C_Weight;
+		
+//        variant_group: 					Item_GE_U26C_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+    }
+    graphics {
+        default: 						switch_GE_U26C_Liv0_position;
+//		sound_effect: 					switch_GE_7FDL12;
+        purchase: 						spriteset_GE_U26C_Liv0_Purchase;
+        additional_text: 				string(STR_INFO_GE_U26C);
+}
+}
