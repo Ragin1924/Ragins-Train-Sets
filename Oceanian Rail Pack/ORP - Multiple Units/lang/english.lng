@@ -267,14 +267,8 @@ STR_INFO_SDD_EMU_TULLOCHDD:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}
 STR_NAME_COMENG_SSET:Comeng S-Set
 STR_INFO_COMENG_SSET:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Sydney S-Set EMUs
 
-STR_NAME_SDD_EMU_AUPTDD:Comeng AUPT Double-Decker
-STR_INFO_SDD_EMU_AUPTDD:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {LTBLUE}Overhead Line
-
-STR_NAME_SDD_EMU_VSSET:Comeng VS-Set
-STR_INFO_SDD_EMU_VSSET:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {LTBLUE}Overhead Line {}{GOLD}We put bigger doors in your interurban
-
-STR_NAME_SDD_EMU_GONINANKSET:Goninan K-Set
-STR_INFO_SDD_EMU_GONINANKSET:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {LTBLUE}Overhead Line {}{GOLD}We finally managed to put AC in some of these...
+STR_NAME_GONINAN_KSET:Goninan K-Set
+STR_INFO_GONINAN_KSET:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{GOLD}We finally managed to put AC in some of these...
 
 STR_NAME_SDD_EMU_COMENGKSET:Comeng K-Set
 STR_INFO_SDD_EMU_COMENGKSET:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {LTBLUE}Overhead Line {}{GOLD}Raised cabs are pretty cool
