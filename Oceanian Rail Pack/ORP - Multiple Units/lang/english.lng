@@ -271,13 +271,13 @@ STR_NAME_GONINAN_KSET:Goninan K-Set
 STR_INFO_GONINAN_KSET:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{GOLD}We finally managed to put AC in some of these...
 
 STR_NAME_SDD_EMU_COMENGKSET:Comeng K-Set
-STR_INFO_SDD_EMU_COMENGKSET:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {LTBLUE}Overhead Line {}{GOLD}Raised cabs are pretty cool
-
-STR_NAME_SDD_EMU_GONINANCHOPPER:Goninan Chopper Set
-STR_INFO_SDD_EMU_GONINANCHOPPER:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {LTBLUE}Overhead Line {}{GOLD}Chopper Chopper Chopper
+STR_INFO_SDD_EMU_COMENGKSET:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {LTBLUE}Overhead Line {}{BLACK}Based on: {GOLD}Sydney K-Set EMUs {}{GOLD}Raised cabs are pretty cool
 
 STR_NAME_COMENG_2000DDPROPOSAL_AC:Comeng Double-Deck Suburban Electric Multiple Unit
 STR_INFO_COMENG_2000DDPROPOSAL_AC:{BLACK}Role: {GOLD}Suburban Service {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {RED}AC Overhead Line  {}{BLACK}Based on: {GOLD}Proposed double-deck design for the SA 2000 class contract.
+
+STR_NAME_GONINAN_CHOPPER:Goninan Chopper
+STR_INFO_GONINAN_CHOPPER:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Sydney C-Set EMUs
 
 STR_NAME_GONINAN_TANGARA:Goninan Tangara
 STR_INFO_GONINAN_TANGARA:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Sydney Tangara Tains

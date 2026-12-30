@@ -15429,6 +15429,142 @@ item(FEAT_TRAINS, Item_Goninan_KSet_Liv1, Goninan_KSet_ID_Liv1) {
 }
 }
 
+//Goninan_KSet_Liv2
+spriteset(spriteset_Goninan_KSet_Liv2_purchase,   "gfx/Goninan_KSet_Liv2.png") {template_purchase_88mu(7, 21)}
+spriteset(spriteset_Goninan_KSet_Liv2_Control,   "gfx/Goninan_KSet_Liv2.png") {template_8(7, 39)}
+spriteset(spriteset_Goninan_KSet_Liv2_Control_r,   "gfx/Goninan_KSet_Liv2.png") {template_8_r(7, 39)}
+spriteset(spriteset_Goninan_KSet_Liv2_Trailer,   "gfx/Goninan_KSet_Liv2.png") {template_8(7, 69)}
+spriteset(spriteset_Goninan_KSet_Liv2_Trailer_r,   "gfx/Goninan_KSet_Liv2.png") {template_8_r(7, 69)}
+
+//Purchase Stack
+switch (FEAT_TRAINS, SELF, switch_Goninan_KSet_Liv2_PurchaseStack, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Goninan_KSet_Liv2_purchase;
+	1: spriteset_Goninan_KSet_Panto_Purchase;
+}
+
+//Control with pantograph
+//Swap normal & _r cars to swap pantograph arrangements
+switch (FEAT_TRAINS, SELF, switch_Goninan_KSet_Liv2_ControlPantographStack, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Goninan_KSet_Liv2_Control;
+	1: switch_Goninan_KSet_Fw_railtype;
+}
+
+//Trailer with pantograph
+switch (FEAT_TRAINS, SELF, switch_Goninan_KSet_Liv2_TrailerPantographStack, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Goninan_KSet_Liv2_Trailer;
+	1: switch_Goninan_KSet_Rw_railtype;
+}
+
+switch (FEAT_TRAINS, SELF, switch_Goninan_KSet_Liv2_TrailerPantographStack_r, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Goninan_KSet_Liv2_Trailer_r;
+	1: switch_Goninan_KSet_Fw_railtype;
+}
+
+/* Midcars */
+// 5 cars: D-<N-N>-T-D
+switch (FEAT_TRAINS, SELF, switch_Goninan_KSet_Liv2_layout_5, position_in_vehid_chain) {
+    0: switch_Goninan_KSet_Liv2_TrailerPantographStack;
+    1: spriteset_Goninan_KSet_Liv2_Trailer;
+    2: switch_Goninan_KSet_Liv2_TrailerPantographStack_r;
+}
+
+// Other lengths, counting from the rear: N>, <N, <T, T>, repeating
+switch (FEAT_TRAINS, SELF, switch_Goninan_KSet_Liv2_layout_pattern,
+        (position_in_vehid_chain == 0) ? (position_in_vehid_chain_from_end % 4 != 2) :
+        (position_in_vehid_chain_from_end % 4 == 0) ? 2 :
+        (position_in_vehid_chain_from_end % 4 == 1) ? 1 :
+        (position_in_vehid_chain_from_end % 4 == 3) ? 3 : 0) {
+    1: switch_Goninan_KSet_Liv2_TrailerPantographStack;
+    2: switch_Goninan_KSet_Liv2_TrailerPantographStack_r;
+    3: spriteset_Goninan_KSet_Liv2_Trailer_r;
+    spriteset_Goninan_KSet_Liv2_Trailer;
+}
+
+// num_vehs_in_vehid_chain counts midcars only, so 3 = a 5 car set
+switch (FEAT_TRAINS, SELF, switch_Goninan_KSet_Liv2_midcars, num_vehs_in_vehid_chain) {
+    3: switch_Goninan_KSet_Liv2_layout_5;
+    switch_Goninan_KSet_Liv2_layout_pattern;
+}
+
+//End Car Controls
+switch(FEAT_TRAINS, SELF, switch_Goninan_KSet_Liv2_panto_flipcheck, vehicle_is_flipped){
+    0 : spriteset_Goninan_KSet_Liv2_Control;
+    return switch_Goninan_KSet_Liv2_ControlPantographStack;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Goninan_KSet_Liv2_endcars, position_in_vehid_chain){
+    0: spriteset_Goninan_KSet_Liv2_Control; //We need a pantograph, guaranteed
+    return switch_Goninan_KSet_Liv2_panto_flipcheck; //More Checks
+}
+
+const Goninan_KSet_ID_Liv2 = (Goninan_KSet_ID + Liv2_ID);
+
+item(FEAT_TRAINS, Item_Goninan_KSet_Liv2, Goninan_KSet_ID_Liv2) {
+    property {
+        sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_TILT,TRAIN_FLAG_MU,TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK); // <- Train Flag MU needed here
+		track_type:                     OHLE_DC;
+		running_cost_base:              RUNNING_COST_ELECTRIC;
+        engine_class:                   ENGINE_CLASS_ELECTRIC;
+        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];
+		visual_effect_and_powered: 		VISUAL_EFFECT_ELECTRIC;
+
+        name:                           string(STR_NAME_GONINAN_KSET);
+		
+		refit_cost:                     0;
+        dual_headed:                    1;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		vehicle_life:                   50;
+		tractive_effort_coefficient:	0.3;
+		
+        introduction_date:              Goninan_KSet_IntroDate;		
+		length:                         Goninan_KSet_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							Goninan_KSet_Speed km/h;
+		cost_factor:					(Goninan_KSet_CostFactor * 2);
+		running_cost_factor:			(Goninan_KSet_RunningCostFactor * 2);
+		cargo_capacity: 				(Goninan_KSet_CargoCapacity / param_capacity_mod);
+		power:							(Goninan_KSet_Power * 2);
+		weight:							Goninan_KSet_Weight ton;
+
+        variant_group: 					Item_Goninan_KSet_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+    }
+    graphics {
+        default: 						switch_Goninan_KSet_Liv2_endcars;
+        purchase: 						switch_Goninan_KSet_Liv2_PurchaseStack;
+        additional_text: 				string(STR_INFO_GONINAN_KSET);
+    }
+    livery_override (Item_MU_Trailer){
+        default:						switch_Goninan_KSet_Liv2_midcars;
+        length:							Goninan_KSet_Length;
+        cargo_capacity:                 [Goninan_KSet_CargoCapacity / param_capacity_mod];
+        power:                          Goninan_KSet_Power;
+		weight:                        	Goninan_KSet_Weight;
+		running_cost_factor:            Goninan_KSet_RunningCostFactor;
+}
+}
+
 spriteset(spriteset_Comeng_2000DDProposal_AC_Pantograph_Purchase,   "gfx/Comeng_2000DDProposal_AC_Pantographs.png") {template_purchase_8(7, 21)}
 
 spriteset(spriteset_Comeng_2000DDProposal_AC_PantoDown,   "gfx/Comeng_2000DDProposal_AC_Pantographs.png") {template_8(7, 39)}
@@ -15562,6 +15698,315 @@ item(FEAT_TRAINS, Item_Comeng_2000DDProposal_AC_Liv0, Comeng_2000DDProposal_AC_I
         power:                          0;
 		weight:                        	Comeng_2000DDProposal_AC_Weight_T;
 		running_cost_factor:            (Comeng_2000DDProposal_AC_RunningCostFactor / 2);
+}
+}
+
+//ID
+const Goninan_Chopper_ID = 12200;
+//introduction_date
+const Goninan_Chopper_IntroDate = date(1986, 1, 1);
+//speed
+const Goninan_Chopper_Speed = 115;
+//cost_factor
+const Goninan_Chopper_CostFactor = 36;
+//running_cost_factor
+const Goninan_Chopper_RunningCostFactor = 93;
+//Cargo Capacity
+const Goninan_Chopper_CargoCapacity = 172;
+//power
+const Goninan_Chopper_Power = 456;
+//weight
+const Goninan_Chopper_Weight = 48;
+//length
+const Goninan_Chopper_Length = 8;
+
+//Pantographs
+spriteset(spriteset_Goninan_Chopper_Panto_Purchase,   "gfx/Goninan_Chopper_Pantographs.png") {template_purchase_88mu(7, 21)}
+spriteset(spriteset_Goninan_Chopper_PantoDown,   "gfx/Goninan_Chopper_Pantographs.png") {template_8(7, 39)}
+spriteset(spriteset_Goninan_Chopper_PantoDown_r,   "gfx/Goninan_Chopper_Pantographs.png") {template_8_r(7, 39)}
+spriteset(spriteset_Goninan_Chopper_PantoUp,   "gfx/Goninan_Chopper_Pantographs.png") {template_8(7, 69)}
+spriteset(spriteset_Goninan_Chopper_PantoUp_r,   "gfx/Goninan_Chopper_Pantographs.png") {template_8_r(7, 69)}
+
+//Pantograph Controls
+switch(FEAT_TRAINS, SELF, switch_Goninan_Chopper_Fw_railtype, tile_powers_railtype("OHLE_DC")) {
+ 0: spriteset_Goninan_Chopper_PantoDown;
+ 1: spriteset_Goninan_Chopper_PantoUp;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Goninan_Chopper_Rw_railtype, tile_powers_railtype("OHLE_DC")) {
+ 0: spriteset_Goninan_Chopper_PantoDown_r; //might need switching back to just panto down
+ 1: spriteset_Goninan_Chopper_PantoUp_r;
+}
+
+//Goninan_Chopper_Liv0
+spriteset(spriteset_Goninan_Chopper_Liv0_purchase,   "gfx/Goninan_Chopper_Liv0.png") {template_purchase_88mu(7, 21)}
+spriteset(spriteset_Goninan_Chopper_Liv0_Control,   "gfx/Goninan_Chopper_Liv0.png") {template_8(7, 39)}
+spriteset(spriteset_Goninan_Chopper_Liv0_Control_r,   "gfx/Goninan_Chopper_Liv0.png") {template_8_r(7, 39)}
+spriteset(spriteset_Goninan_Chopper_Liv0_Trailer,   "gfx/Goninan_Chopper_Liv0.png") {template_8(7, 69)}
+spriteset(spriteset_Goninan_Chopper_Liv0_Trailer_r,   "gfx/Goninan_Chopper_Liv0.png") {template_8_r(7, 69)}
+
+//Purchase Stack
+switch (FEAT_TRAINS, SELF, switch_Goninan_Chopper_Liv0_PurchaseStack, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Goninan_Chopper_Liv0_purchase;
+	1: spriteset_Goninan_Chopper_Panto_Purchase;
+}
+
+//Control with pantograph
+//Swap normal & _r cars to swap pantograph arrangements
+switch (FEAT_TRAINS, SELF, switch_Goninan_Chopper_Liv0_ControlPantographStack, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Goninan_Chopper_Liv0_Control;
+	1: switch_Goninan_Chopper_Fw_railtype;
+}
+
+//Trailer with pantograph
+switch (FEAT_TRAINS, SELF, switch_Goninan_Chopper_Liv0_TrailerPantographStack, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Goninan_Chopper_Liv0_Trailer;
+	1: switch_Goninan_Chopper_Rw_railtype;
+}
+
+switch (FEAT_TRAINS, SELF, switch_Goninan_Chopper_Liv0_TrailerPantographStack_r, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Goninan_Chopper_Liv0_Trailer_r;
+	1: switch_Goninan_Chopper_Fw_railtype;
+}
+
+/* Midcars */
+// 5 cars: D-<N-N>-T-D
+switch (FEAT_TRAINS, SELF, switch_Goninan_Chopper_Liv0_layout_5, position_in_vehid_chain) {
+    0: switch_Goninan_Chopper_Liv0_TrailerPantographStack;
+    1: spriteset_Goninan_Chopper_Liv0_Trailer;
+    2: switch_Goninan_Chopper_Liv0_TrailerPantographStack_r;
+}
+
+// Other lengths, counting from the rear: N>, <N, <T, T>, repeating
+switch (FEAT_TRAINS, SELF, switch_Goninan_Chopper_Liv0_layout_pattern,
+        (position_in_vehid_chain == 0) ? (position_in_vehid_chain_from_end % 4 != 2) :
+        (position_in_vehid_chain_from_end % 4 == 0) ? 2 :
+        (position_in_vehid_chain_from_end % 4 == 1) ? 1 :
+        (position_in_vehid_chain_from_end % 4 == 3) ? 3 : 0) {
+    1: switch_Goninan_Chopper_Liv0_TrailerPantographStack;
+    2: switch_Goninan_Chopper_Liv0_TrailerPantographStack_r;
+    3: spriteset_Goninan_Chopper_Liv0_Trailer_r;
+    spriteset_Goninan_Chopper_Liv0_Trailer;
+}
+
+// num_vehs_in_vehid_chain counts midcars only, so 3 = a 5 car set
+switch (FEAT_TRAINS, SELF, switch_Goninan_Chopper_Liv0_midcars, num_vehs_in_vehid_chain) {
+    3: switch_Goninan_Chopper_Liv0_layout_5;
+    switch_Goninan_Chopper_Liv0_layout_pattern;
+}
+
+//End Car Controls
+switch(FEAT_TRAINS, SELF, switch_Goninan_Chopper_Liv0_panto_flipcheck, vehicle_is_flipped){
+    0 : spriteset_Goninan_Chopper_Liv0_Control;
+    return switch_Goninan_Chopper_Liv0_ControlPantographStack;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Goninan_Chopper_Liv0_endcars, position_in_vehid_chain){
+    0: spriteset_Goninan_Chopper_Liv0_Control; //We need a pantograph, guaranteed
+    return switch_Goninan_Chopper_Liv0_panto_flipcheck; //More Checks
+}
+
+const Goninan_Chopper_ID_Liv0 = (Goninan_Chopper_ID + Liv0_ID);
+
+item(FEAT_TRAINS, Item_Goninan_Chopper_Liv0, Goninan_Chopper_ID_Liv0) {
+    property {
+        sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_TILT,TRAIN_FLAG_MU,TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK); // <- Train Flag MU needed here
+		track_type:                     OHLE_DC;
+		running_cost_base:              RUNNING_COST_ELECTRIC;
+        engine_class:                   ENGINE_CLASS_ELECTRIC;
+        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];
+		visual_effect_and_powered: 		VISUAL_EFFECT_ELECTRIC;
+
+        name:                           string(STR_NAME_GONINAN_CHOPPER);
+		
+		refit_cost:                     0;
+        dual_headed:                    1;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		vehicle_life:                   50;
+		tractive_effort_coefficient:	0.3;
+		
+        introduction_date:              Goninan_Chopper_IntroDate;		
+		length:                         Goninan_Chopper_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							Goninan_Chopper_Speed km/h;
+		cost_factor:					(Goninan_Chopper_CostFactor * 2);
+		running_cost_factor:			(Goninan_Chopper_RunningCostFactor * 2);
+		cargo_capacity: 				(Goninan_Chopper_CargoCapacity / param_capacity_mod);
+		power:							(Goninan_Chopper_Power * 2);
+		weight:							Goninan_Chopper_Weight ton;
+
+//        variant_group: 					Item_Goninan_Chopper_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+    }
+    graphics {
+        default: 						switch_Goninan_Chopper_Liv0_endcars;
+        purchase: 						switch_Goninan_Chopper_Liv0_PurchaseStack;
+        additional_text: 				string(STR_INFO_GONINAN_CHOPPER);
+    }
+    livery_override (Item_MU_Trailer){
+        default:						switch_Goninan_Chopper_Liv0_midcars;
+        length:							Goninan_Chopper_Length;
+        cargo_capacity:                 [Goninan_Chopper_CargoCapacity / param_capacity_mod];
+        power:                          Goninan_Chopper_Power;
+		weight:                        	Goninan_Chopper_Weight;
+		running_cost_factor:            Goninan_Chopper_RunningCostFactor;
+}
+}
+
+//Goninan_Chopper_Liv1
+spriteset(spriteset_Goninan_Chopper_Liv1_purchase,   "gfx/Goninan_Chopper_Liv1.png") {template_purchase_88mu(7, 21)}
+spriteset(spriteset_Goninan_Chopper_Liv1_Control,   "gfx/Goninan_Chopper_Liv1.png") {template_8(7, 39)}
+spriteset(spriteset_Goninan_Chopper_Liv1_Control_r,   "gfx/Goninan_Chopper_Liv1.png") {template_8_r(7, 39)}
+spriteset(spriteset_Goninan_Chopper_Liv1_Trailer,   "gfx/Goninan_Chopper_Liv1.png") {template_8(7, 69)}
+spriteset(spriteset_Goninan_Chopper_Liv1_Trailer_r,   "gfx/Goninan_Chopper_Liv1.png") {template_8_r(7, 69)}
+
+//Purchase Stack
+switch (FEAT_TRAINS, SELF, switch_Goninan_Chopper_Liv1_PurchaseStack, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Goninan_Chopper_Liv1_purchase;
+	1: spriteset_Goninan_Chopper_Panto_Purchase;
+}
+
+//Control with pantograph
+//Swap normal & _r cars to swap pantograph arrangements
+switch (FEAT_TRAINS, SELF, switch_Goninan_Chopper_Liv1_ControlPantographStack, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Goninan_Chopper_Liv1_Control;
+	1: switch_Goninan_Chopper_Fw_railtype;
+}
+
+//Trailer with pantograph
+switch (FEAT_TRAINS, SELF, switch_Goninan_Chopper_Liv1_TrailerPantographStack, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Goninan_Chopper_Liv1_Trailer;
+	1: switch_Goninan_Chopper_Rw_railtype;
+}
+
+switch (FEAT_TRAINS, SELF, switch_Goninan_Chopper_Liv1_TrailerPantographStack_r, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_Goninan_Chopper_Liv1_Trailer_r;
+	1: switch_Goninan_Chopper_Fw_railtype;
+}
+
+/* Midcars */
+// 5 cars: D-<N-N>-T-D
+switch (FEAT_TRAINS, SELF, switch_Goninan_Chopper_Liv1_layout_5, position_in_vehid_chain) {
+    0: switch_Goninan_Chopper_Liv1_TrailerPantographStack;
+    1: spriteset_Goninan_Chopper_Liv1_Trailer;
+    2: switch_Goninan_Chopper_Liv1_TrailerPantographStack_r;
+}
+
+// Other lengths, counting from the rear: N>, <N, <T, T>, repeating
+switch (FEAT_TRAINS, SELF, switch_Goninan_Chopper_Liv1_layout_pattern,
+        (position_in_vehid_chain == 0) ? (position_in_vehid_chain_from_end % 4 != 2) :
+        (position_in_vehid_chain_from_end % 4 == 0) ? 2 :
+        (position_in_vehid_chain_from_end % 4 == 1) ? 1 :
+        (position_in_vehid_chain_from_end % 4 == 3) ? 3 : 0) {
+    1: switch_Goninan_Chopper_Liv1_TrailerPantographStack;
+    2: switch_Goninan_Chopper_Liv1_TrailerPantographStack_r;
+    3: spriteset_Goninan_Chopper_Liv1_Trailer_r;
+    spriteset_Goninan_Chopper_Liv1_Trailer;
+}
+
+// num_vehs_in_vehid_chain counts midcars only, so 3 = a 5 car set
+switch (FEAT_TRAINS, SELF, switch_Goninan_Chopper_Liv1_midcars, num_vehs_in_vehid_chain) {
+    3: switch_Goninan_Chopper_Liv1_layout_5;
+    switch_Goninan_Chopper_Liv1_layout_pattern;
+}
+
+//End Car Controls
+switch(FEAT_TRAINS, SELF, switch_Goninan_Chopper_Liv1_panto_flipcheck, vehicle_is_flipped){
+    0 : spriteset_Goninan_Chopper_Liv1_Control;
+    return switch_Goninan_Chopper_Liv1_ControlPantographStack;
+}
+
+switch(FEAT_TRAINS, SELF, switch_Goninan_Chopper_Liv1_endcars, position_in_vehid_chain){
+    0: spriteset_Goninan_Chopper_Liv1_Control; //We need a pantograph, guaranteed
+    return switch_Goninan_Chopper_Liv1_panto_flipcheck; //More Checks
+}
+
+const Goninan_Chopper_ID_Liv1 = (Goninan_Chopper_ID + Liv1_ID);
+
+item(FEAT_TRAINS, Item_Goninan_Chopper_Liv1, Goninan_Chopper_ID_Liv1) {
+    property {
+        sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_TILT,TRAIN_FLAG_MU,TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK); // <- Train Flag MU needed here
+		track_type:                     OHLE_DC;
+		running_cost_base:              RUNNING_COST_ELECTRIC;
+        engine_class:                   ENGINE_CLASS_ELECTRIC;
+        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];
+		visual_effect_and_powered: 		VISUAL_EFFECT_ELECTRIC;
+
+        name:                           string(STR_NAME_GONINAN_CHOPPER);
+		
+		refit_cost:                     0;
+        dual_headed:                    1;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		vehicle_life:                   50;
+		tractive_effort_coefficient:	0.3;
+		
+        introduction_date:              Goninan_Chopper_IntroDate;		
+		length:                         Goninan_Chopper_Length;
+		
+		loading_speed:					SD_Suburban_LoadingSpeed;
+		speed:							Goninan_Chopper_Speed km/h;
+		cost_factor:					(Goninan_Chopper_CostFactor * 2);
+		running_cost_factor:			(Goninan_Chopper_RunningCostFactor * 2);
+		cargo_capacity: 				(Goninan_Chopper_CargoCapacity / param_capacity_mod);
+		power:							(Goninan_Chopper_Power * 2);
+		weight:							Goninan_Chopper_Weight ton;
+
+        variant_group: 					Item_Goninan_Chopper_Liv0;
+        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+    }
+    graphics {
+        default: 						switch_Goninan_Chopper_Liv1_endcars;
+        purchase: 						switch_Goninan_Chopper_Liv1_PurchaseStack;
+        additional_text: 				string(STR_INFO_GONINAN_CHOPPER);
+    }
+    livery_override (Item_MU_Trailer){
+        default:						switch_Goninan_Chopper_Liv1_midcars;
+        length:							Goninan_Chopper_Length;
+        cargo_capacity:                 [Goninan_Chopper_CargoCapacity / param_capacity_mod];
+        power:                          Goninan_Chopper_Power;
+		weight:                        	Goninan_Chopper_Weight;
+		running_cost_factor:            Goninan_Chopper_RunningCostFactor;
 }
 }
 
