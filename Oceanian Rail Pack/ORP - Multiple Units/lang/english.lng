@@ -50,289 +50,282 @@ STR_POWER_SOURCE_3RAIL:{GREEN}Third Rail
 
 
 
-STR_NO_COUPLE_MU:Only attach Multiple Unit trains or trains of the same type!
+STR_NO_COUPLE_MU:Only attach Multiple-Unit trains or trains of the same type!
 
 STR_MU_TRAILER:MU Car (ORP-Passenger Set)
-STR_MU_TRAILER_INFO: {GOLD}Attach this to a another multiple unit to make it longer
+STR_MU_TRAILER_INFO: {GOLD}Attach this to another multiple unit to make it longer
 
 STR_NAME_KATHLEEN:Kathleen Railmotor
-STR_INFO_KATHLEEN:{BLACK}Role: {GOLD}Suburban & Country Service {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Formation: {GOLD}Single Car {}{BLACK}Power: {BROWN}Petrol {}{BLACK}Based on: {GOLD}NSW Prototype Railmotor No.2  {}{GOLD}"It may be for years and it may be forever"
+STR_INFO_KATHLEEN:{BLACK}Role: {GOLD}Suburban & Country {}{BLACK}Formation: {GOLD}Single-Car {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Petrol {}{BLACK}Based on: {GOLD}NSW Prototype Railmotor No.2  {}{GOLD}"It may be for years and it may be forever"
 
 STR_NAME_SSD_DMU_CPH:CPH Railmotor
-STR_INFO_SSD_DMU_CPH:{BLACK}Role: {GOLD}Suburban & Country Service{}{BLACK}Formation: {GOLD}Single Car {}{BLACK}Power: {BROWN}Petrol
+STR_INFO_SSD_DMU_CPH:{BLACK}Role: {GOLD}Suburban & Country {}{BLACK}Formation: {GOLD}Single-Car {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Petrol
 
 STR_NAME_NZR_EDISON:Edison Railmotor
-STR_INFO_NZR_EDISON:{BLACK}Role: {GOLD}Suburban {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Formation: {GOLD}Single Car {}{BLACK}Power: {GREEN}Battery {}{BLACK}Based on: {GOLD}NZR Prototype Battery-Electric Railmotor {}{GOLD}When it's done, just chuck it in the ocean
+STR_INFO_NZR_EDISON:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Single-Car {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {GREEN}Battery {}{BLACK}Based on: {GOLD}NZR Prototype Battery-Electric Railmotor {}{GOLD}When it's done, just chuck it in the ocean
 
 STR_NAME_VR_PERM:Petrol-Electric Railmotor
-STR_INFO_VR_PERM:{BLACK}Role: {GOLD}Suburban & Country Service {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Formation: {GOLD}Single Car {}{BLACK}Power: {BROWN}Petrol {}{BLACK}Based on: {GOLD}VR PERM Railmotors, later converted to Diesel and renamed "DERMS"
+STR_INFO_VR_PERM:{BLACK}Role: {GOLD}Suburban & Country {}{BLACK}Formation: {GOLD}Single-Car {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BROWN}Petrol {}{BLACK}Based on: {GOLD}VR PERM Railmotors, later converted to Diesel and renamed "DERMS"
 
-STR_NAME_NZR_STANDARD:Hutt WorkshopsStandard Railmotor
-STR_INFO_NZR_STANDARD:{BLACK}Role: {GOLD}Country Service {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Formation: {GOLD}Single Car {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}NZR Standard Railmotors
+STR_NAME_NZR_STANDARD:Hutt Workshops Standard Railmotor
+STR_INFO_NZR_STANDARD:{BLACK}Role: {GOLD}Country {}{BLACK}Formation: {GOLD}Single-Car {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}NZR Standard Railmotors
 
 STR_NAME_NZR_VULCAN:Vulcan Railmotor
-STR_INFO_NZR_VULCAN:{BLACK}Role: {GOLD}Country Service {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Formation: {GOLD}Single Car {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}NZR Vulcan Railmotors {}{GOLD}One of these may or may not be at the bottom of the ocean.
+STR_INFO_NZR_VULCAN:{BLACK}Role: {GOLD}Country {}{BLACK}Formation: {GOLD}Single-Car {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}NZR Vulcan Railmotors {}{GOLD}One of these may or may not be at the bottom of the ocean.
 
 STR_NAME_NSW600700RAILMOTOR:600/700 Railmotor
-STR_INFO_NSW600700RAILMOTOR:{BLACK}Role: {GOLD}Suburban/Country Service {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}NSW 600/700 class railmotors.
+STR_INFO_NSW600700RAILMOTOR:{BLACK}Role: {GOLD}Suburban/Country {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}NSW 600/700 class railmotors.
 
 STR_NAME_CRAVENS_SUBURBANRAILCAR:Cravens Suburban Railmotor
-STR_INFO_CRAVENS_SUBURBANRAILCAR:{BLACK}Role: {GOLD}Country Service {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Formation: {GOLD}Single Car {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}WAGR ADG Class railmotors.
+STR_INFO_CRAVENS_SUBURBANRAILCAR:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Single-Car {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}WAGR ADG Class railmotors.
 
 STR_NAME_QR_1900:Comeng 1900 Class
-STR_INFO_QR_1900:{BLACK}Role: {GOLD}Suburban/Country Service {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Formation: {GOLD}Single Car {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}QR 1900 Class.
+STR_INFO_QR_1900:{BLACK}Role: {GOLD}Suburban/Country {}{BLACK}Formation: {GOLD}Single-Car {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}QR 1900 Class.
 
 STR_NAME_TULLOCH_RAILMOTOR:Tulloch Railmotor
-STR_INFO_TULLOCH_RAILMOTOR:{BLACK}Role: {GOLD}Suburban/Country Service {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Formation: {GOLD}Single Car {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}South Maitland Railway railcars.
+STR_INFO_TULLOCH_RAILMOTOR:{BLACK}Role: {GOLD}Suburban/Country {}{BLACK}Formation: {GOLD}Single-Car {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}South Maitland Railway railcars.
 
 STR_NAME_COMENG_ADK:Comeng ADK/ADB Suburban Railmotor
-STR_INFO_COMENG_ADK:{BLACK}Role: {GOLD}Suburban Service {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}WAGR ADK/ADB railmotors used in Perth, Auckland and Mozambique.
+STR_INFO_COMENG_ADK:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}WAGR ADK/ADB railmotors used in Perth, Auckland and Mozambique.
 
 STR_NAME_COMENG_2000CLASSDMU:Comeng 2000 Class Suburban DMU
-STR_INFO_COMENG_2000CLASSDMU:{BLACK}Role: {GOLD}Suburban Service {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Formation: {GOLD}Single Car {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}SA 2000/2100 Class Suburban DMUs. {}{GOLD}Unholy child of an NS Koploper and a Budd Metroliner.
+STR_INFO_COMENG_2000CLASSDMU:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Single-Car {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}SA 2000/2100 Class Suburban DMUs. {}{GOLD}Unholy child of an NS Koploper and a Budd Metroliner.
 
-STR_NAME_EVELEIGH_NWC:Evelight NWC Railmotor
-STR_INFO_EVELEIGH_NWC:{BLACK}Role: {GOLD}Suburban/Country Service {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}Proposed Newcastle, Wollongong and Canberra railmotors.
+STR_NAME_EVELEIGH_NWC:Eveleigh NWC Railmotor
+STR_INFO_EVELEIGH_NWC:{BLACK}Role: {GOLD}Suburban/Country {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}Proposed Newcastle, Wollongong and Canberra railmotors.
 
 STR_NAME_COMENG_RAILCAR:Comeng Railcar
-STR_INFO_COMENG_RAILCAR:{BLACK}Role: {GOLD}Country Service {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Formation: {GOLD}Single Car {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}Proposed country railcar proposed by Comeng to replace 1920s CPH railmotors.
+STR_INFO_COMENG_RAILCAR:{BLACK}Role: {GOLD}Country {}{BLACK}Formation: {GOLD}Single-Car {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}Country railcar proposed by Comeng to replace 1920s CPH railmotors.
 
 STR_NAME_GONINAN_ADL:Goninan ADL/ADC Suburban Railmotor
-STR_INFO_GONINAN_ADL:{BLACK}Role: {GOLD}Suburban Service {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Formation: {GOLD}Multiple Unit  {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}WAGR ADL/ADC Railcars used in Perth and Auckland.
+STR_INFO_GONINAN_ADL:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}WAGR ADL/ADC Railcars used in Perth and Auckland.
 
 STR_NAME_COMENG_3000CLASS:Comeng 3000 Class Railmotor
-STR_INFO_COMENG_3000CLASS:{BLACK}Role: {GOLD}Suburban Service {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Formation: {GOLD}Single Car {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}SA 3000 Class Suburban Railmotors.
+STR_INFO_COMENG_3000CLASS:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Single-Car {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}SA 3000 Class Suburban Railmotors.
 
 STR_NAME_COMENG_3000CLASS_DMU:Comeng 3100 Class DMU
-STR_INFO_COMENG_3000CLASS_DMU:{BLACK}Role: {GOLD}Suburban Service {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}SA 3100 Class Suburban Railmotors.
+STR_INFO_COMENG_3000CLASS_DMU:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}SA 3100 Class Suburban Railmotors.
 
 STR_NAME_GONINAN_SPRINTER:Goninan Sprinter
-STR_INFO_GONINAN_SPRINTER:{BLACK}Role: {GOLD}Suburban/Country Service {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Formation: {GOLD}Single Car {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}V/Line Sprinters.
+STR_INFO_GONINAN_SPRINTER:{BLACK}Role: {GOLD}Suburban/Country {}{BLACK}Formation: {GOLD}Single-Car {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}V/Line Sprinters.
 
 STR_NAME_GONINAN_HUNTERRAILCAR:UGL Hunter Railcar
-STR_INFO_GONINAN_HUNTERRAILCAR:{BLACK}Role: {GOLD}Suburban Service {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}NSW Hunter Railcars.
+STR_INFO_GONINAN_HUNTERRAILCAR:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}NSW Hunter Railcars.
 
 
 
-STR_NAME_COMENG_2000DDPROPOSAL:Comeng Double-Deck Suburban Diesel Multiple Unit
-STR_INFO_COMENG_2000DDPROPOSAL:{BLACK}Role: {GOLD}Suburban Service {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}Proposed double-deck design for the SA 2000 class contract.
+STR_NAME_COMENG_2000DDPROPOSAL:Comeng Double-Deck Suburban Diesel Multiple-Unit
+STR_INFO_COMENG_2000DDPROPOSAL:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}Proposed double-deck design for the SA 2000 class contract.
 
 
 
 STR_NAME_DEBSET:DEB Set
-STR_INFO_DEBSET:{BLACK}Role: {GOLD}Intercity Service {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}NSW DEB Sets
+STR_INFO_DEBSET:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}NSW DEB Sets
 
 STR_NAME_COMENG_1100CLASS:Budd-Comeng 1100 Class
-STR_INFO_COMENG_1100CLASS:{BLACK}Role: {GOLD}Intercity Service {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Formation: {GOLD}Single Car {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}NSW 1100 Class Railcars
+STR_INFO_COMENG_1100CLASS:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Single-Car {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}NSW 1100 Class Railcars
 
 STR_NAME_TULLOCH_DRC:Tulloch Diesel Railcar
-STR_INFO_TULLOCH_DRC:{BLACK}Role: {GOLD}Intercity Service {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Formation: {GOLD}Single Car {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}NSW 1200 Class Railcars and VR DRC Railmotors.
+STR_INFO_TULLOCH_DRC:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Single-Car {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}NSW 1200 Class Railcars and VR DRC Railmotors.
 STR_NAME_TULLOCH_DRC_BG:Tulloch Diesel Railcar
-STR_INFO_TULLOCH_DRC_BG:{BLACK}Role: {GOLD}Intercity Service {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Formation: {GOLD}Single Car {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}NSW 1200 Class Railcars and VR DRC Railmotors.
+STR_INFO_TULLOCH_DRC_BG:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Single-Car {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}NSW 1200 Class Railcars and VR DRC Railmotors.
 
 
 
 STR_NAME_SILVERFERN:Kawasaki Silver Fern
-STR_INFO_SILVERFERN:{BLACK}Role: {GOLD}Intercity Service {}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}NZR Silver Fern Railcars.
+STR_INFO_SILVERFERN:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}NZR Silver Fern Railcars.
 
 STR_NAME_COMENG_ADPADQ:Comeng ADP/ADQ DMU
-STR_INFO_COMENG_ADPADQ:{BLACK}Role: {GOLD}Intercity Service {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}Transwa ADP/ADQ Railcars.
+STR_INFO_COMENG_ADPADQ:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}Transwa ADP/ADQ Railcars.
 
 STR_NAME_COMENG_HPTREGIONAL:Comeng HPT Regional
-STR_INFO_COMENG_HPTREGIONAL:{BLACK}Role: {GOLD}Intercity Service {}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}Proposed centre locomotive HPT design.
+STR_INFO_COMENG_HPTREGIONAL:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}Proposed centre locomotive HPT design.
 
 STR_NAME_ABB_XPLORER:ABB Xplorer/Endeavour Railcar
-STR_INFO_ABB_XPLORER:{BLACK}Role: {GOLD}Intercity Service {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}NSW Xplorer/Endeavour Railcars.
+STR_INFO_ABB_XPLORER:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}NSW Xplorer/Endeavour Railcars.
 
-STR_NAME_BOMBARDIER_VLOCITY:Bombardier Vlocity
-STR_INFO_BOMBARDIER_VLOCITY:{BLACK}Role: {GOLD}Intercity Service {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}Victorian VLocity DMUs.
-STR_NAME_BOMBARDIER_VLOCITY_BG:Bombardier Vlocity
-STR_INFO_BOMBARDIER_VLOCITY_BG:{BLACK}Role: {GOLD}Intercity Service {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}Victorian VLocity DMUs.
+STR_NAME_BOMBARDIER_VLOCITY:Bombardier VLocity
+STR_INFO_BOMBARDIER_VLOCITY:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}Victorian VLocity DMUs.
+STR_NAME_BOMBARDIER_VLOCITY_BG:Bombardier VLocity
+STR_INFO_BOMBARDIER_VLOCITY_BG:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}Victorian VLocity DMUs.
 
 
 
 STR_NAME_XPTINTERURBAN:Comeng Interurban HST
-STR_INFO_XPTINTERURBAN:{BLACK}Role: {GOLD}Express Service{}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Power: {BROWN}Diesel
+STR_INFO_XPTINTERURBAN:{BLACK}Role: {GOLD}Express {}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Diesel
 
 STR_NAME_COMENG_PROSPECTOR:Comeng Prospector Railcar
-STR_INFO_COMENG_PROSPECTOR:{BLACK}Role: {GOLD}Express Service {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Formation: {GOLD}Single Car {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}WAGR WCA/WCE Class Railcars {}{GOLD}Surprisingly, these are still underscaled
+STR_INFO_COMENG_PROSPECTOR:{BLACK}Role: {GOLD}Express {}{BLACK}Formation: {GOLD}Single-Car {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}WAGR WCA/WCE Class Railcars {}{GOLD}Surprisingly, these are still underscaled
 
 STR_NAME_COMENG_XPT:Comeng XPT
-STR_INFO_COMENG_XPT:{BLACK}Role: {GOLD}Express Service {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Power: {BROWN}Diesel {}{GOLD}Specification 2542 Appendix D
+STR_INFO_COMENG_XPT:{BLACK}Role: {GOLD}Express {}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Diesel {}{GOLD}Specification 2542 Appendix D
 
 STR_NAME_HPTINTRASTATE:Comeng HPT Intrastate
-STR_INFO_HPTINTRASTATE:{BLACK}Role: {GOLD}Express Service{}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Power: {BROWN}Diesel
+STR_INFO_HPTINTRASTATE:{BLACK}Role: {GOLD}Express {}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Diesel
 
 STR_NAME_HPTINTERSTATE:Comeng HPT Interstate
-STR_INFO_HPTINTERSTATE:{BLACK}Role: {GOLD}Express Service{}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Power: {BROWN}Diesel
+STR_INFO_HPTINTERSTATE:{BLACK}Role: {GOLD}Express {}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Diesel
 
 STR_NAME_EXP_DMU_DTT:EDi Diesel Tilt Train
-STR_INFO_EXP_DMU_DTT:{BLACK}Role: {GOLD}Express Service{}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Power: {BROWN}Diesel{}{BLACK}Special: {GOLD}Tilt train (20% faster through curves)
+STR_INFO_EXP_DMU_DTT:{BLACK}Role: {GOLD}Express {}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Special: {GOLD}Tilt train (20% faster through curves)
+
 
 
 STR_NAME_TAIT:Tait Set (Single)
-STR_INFO_TAIT:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Single Car {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}VR Tait-Set EMUs. {}{GOLD}Subscribe to Taitset on Youtube.
+STR_INFO_TAIT:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Single-Car {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}VR Tait-Set EMUs. {}{GOLD}Subscribe to Taitset on Youtube.
 STR_NAME_TAIT_MU:Tait Set
-STR_INFO_TAIT_MU:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}VR Tait-Set EMUs. {}{GOLD}Subscribe to Taitset on Youtube.
+STR_INFO_TAIT_MU:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}VR Tait-Set EMUs. {}{GOLD}Subscribe to Taitset on Youtube.
 
 STR_NAME_SSD_EMU_BRADFIELD:Bradfield Set
-STR_INFO_SSD_EMU_BRADFIELD:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {LTBLUE}Overhead Line
+STR_INFO_SSD_EMU_BRADFIELD:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {LTBLUE}Overhead Line
 
 STR_NAME_SYDNEYSTANDARDEMU:Standard EMU
-STR_INFO_SYDNEYSTANDARDEMU:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Sydney Standard EMUs.
+STR_INFO_SYDNEYSTANDARDEMU:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Sydney Standard EMUs.
 
 STR_NAME_NZ_DMD:English Electric DM/D Class
-STR_INFO_NZ_DMD:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Wellington DM/D Class EMUs {}{GOLD}Good ol' Cyclops.
+STR_INFO_NZ_DMD:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Wellington DM/D Class EMUs {}{GOLD}Good ol' Cyclops.
 
 STR_NAME_TULLOCHSUBURBANEMU:Tulloch Suburban EMU
-STR_INFO_TULLOCHSUBURBANEMU:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Tulloch Single-Deck EMUs.
+STR_INFO_TULLOCHSUBURBANEMU:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Tulloch Single-Deck EMUs.
 
 STR_NAME_HARRIS:M&K Harris Set
-STR_INFO_HARRIS:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Melbourne Harris Trains.
+STR_INFO_HARRIS:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Melbourne Harris Trains.
 
 STR_NAME_SPUTNIKSUBURBANEMU:Comeng Sputnik EMU
-STR_INFO_SPUTNIKSUBURBANEMU:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}NSW Sputnik EMUs.
+STR_INFO_SPUTNIKSUBURBANEMU:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}NSW Sputnik EMUs.
 
 STR_NAME_SXEMU:Comeng SX EMU
-STR_INFO_SXEMU:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {LTBLUE}Overhead Line {}{GOLD}If only the Banana Benders put up the wires...
+STR_INFO_SXEMU:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {LTBLUE}Overhead Line {}{GOLD}If only the Banana Benders put up the wires...
 
 STR_NAME_HITACHI:Comeng-M&K Hitachi EMU
-STR_INFO_HITACHI:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Melbourne Hitachi Trains. {}{GOLD}Surprisingly, not built by Hitachi.
+STR_INFO_HITACHI:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Melbourne Hitachi Trains. {}{GOLD}Surprisingly, not built by Hitachi.
 
 STR_NAME_AUCKLANDART:Auckland ART EMU
-STR_INFO_AUCKLANDART:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}Proposed EMUs for Auckland ART Service.
-
-STR_NAME_SSD_EMU_AUPTMKI:Comeng AUPT Mk I
-STR_INFO_SSD_EMU_AUPTMKI:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {LTBLUE}Overhead Line {}{GOLD}The guy that designed these was a former spy.
-
-STR_NAME_SSD_EMU_AUPTMKII:Comeng-Walkers AUPT Mk II
-STR_INFO_SSD_EMU_AUPTMKII:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {LTBLUE}Overhead Line
+STR_INFO_AUCKLANDART:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}Proposed EMUs for Auckland ART Service.
 
 STR_NAME_WALKERS_EMU:Walkers-ASEA EMU
-STR_INFO_WALKERS_EMU:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}QR Suburban EMUs.
+STR_INFO_WALKERS_EMU:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}QR Suburban EMUs.
 
 STR_NAME_COMENG_SMU:Comeng EMU
-STR_INFO_COMENG_SMU:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Melbourne Comeng Trains.
+STR_INFO_COMENG_SMU:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Melbourne Comeng Trains.
 
 STR_NAME_NZ_GANZMAVAG:Ganz-Mavag EMU
-STR_INFO_NZ_GANZMAVAG:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Wellington EM/ET Class EMUs.
+STR_INFO_NZ_GANZMAVAG:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Wellington EM/ET Class EMUs.
 
 STR_NAME_GREYGHOST:Comeng-M&K Refurbished Harris "Grey Ghost"
-STR_INFO_GREYGHOST:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Prototype refurbish of Melbourne Harris Trains.
+STR_INFO_GREYGHOST:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Prototype refurbish of Melbourne Harris Trains.
 
 STR_NAME_WALKERS_ASERIES:Walkers-ABB A-Series
-STR_INFO_WALKERS_ASERIES:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}Transperth A-Series.
+STR_INFO_WALKERS_ASERIES:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}Transperth A-Series.
 
-STR_NAME_WALKERS_SMU200:Walkers-ABB Suburban Multiple Unit
-STR_INFO_WALKERS_SMU200:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}QR 200 & 220 Series suburban multiple units.
+STR_NAME_WALKERS_SMU200:Walkers-ABB Suburban Multiple-Unit
+STR_INFO_WALKERS_SMU200:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}QR 200 & 220 Series suburban multiple units.
 
 STR_NAME_XTRAPOLIS100:Alstom X-Trapolis 100
-STR_INFO_XTRAPOLIS100:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Melbourne X'trapolis Trains. {}{GOLD}Who needs suspension?.
+STR_INFO_XTRAPOLIS100:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Melbourne X'trapolis Trains. {}{GOLD}Who needs suspension?
 
 STR_NAME_SIEMENS_NEXAS:Siemens Nexas
-STR_INFO_SIEMENS_NEXAS:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Melbourne Nexas Trains. {}{GOLD}Who needs brakes?.
+STR_INFO_SIEMENS_NEXAS:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Melbourne Nexas Trains. {}{GOLD}Who needs brakes?
 
-STR_NAME_BOMBARDIER_BSERIES:Bombardier-Downer EDi Suburban Multiple Unit
-STR_INFO_BOMBARDIER_BSERIES:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}Transperth B-Series & QR SMU260 Series.
+STR_NAME_BOMBARDIER_BSERIES:Bombardier-Downer EDi Suburban Multiple-Unit
+STR_INFO_BOMBARDIER_BSERIES:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}Transperth B-Series & QR SMU260 Series.
 
 STR_NAME_MATANGI:Hyundai Rotem Matangi EMU
-STR_INFO_MATANGI:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Wellington FP/FT Class EMUs.
+STR_INFO_MATANGI:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Wellington FP/FT Class EMUs.
 
 STR_NAME_CAF_CXK:CAF CxK Suburban EMU
-STR_INFO_CAF_CXK:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {RED}AC Overhead Line  {}{BLACK}Based on: {GOLD}Auckland AM Class EMUs.
+STR_INFO_CAF_CXK:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}Auckland AM Class EMUs.
 
-STR_NAME_BOMBARDIER_ACITY:Bombardier A-City Suburban Multiple Unit
-STR_INFO_BOMBARDIER_ACITY:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}Adelaide Metro 4000 Class EMUs.
-STR_NAME_BOMBARDIER_ACITY_BG:Bombardier A-City Suburban Multiple Unit
-STR_INFO_BOMBARDIER_ACITY_BG:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}Adelaide Metro 4000 Class EMUs.
+STR_NAME_BOMBARDIER_ACITY:Bombardier A-City Suburban Multiple-Unit
+STR_INFO_BOMBARDIER_ACITY:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}Adelaide Metro 4000 Class EMUs.
+STR_NAME_BOMBARDIER_ACITY_BG:Bombardier A-City Suburban Multiple-Unit
+STR_INFO_BOMBARDIER_ACITY_BG:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}Adelaide Metro 4000 Class EMUs.
 
 STR_NAME_BOMBARDIER_NGR:Bombardier New Generation Rolling Stock
-STR_INFO_BOMBARDIER_NGR:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}QR NGR Stock.
+STR_INFO_BOMBARDIER_NGR:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}QR NGR Stock.
 
 STR_NAME_CRRC_HCMT:CRRC High Capacity Metro Train
-STR_INFO_CRRC_HCMT:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Melbourne HCMT trains.
+STR_INFO_CRRC_HCMT:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Melbourne HCMT trains.
 
-STR_NAME_ALSTOM_CSERIES:Alstom Suburban Multiple Unit
-STR_INFO_ALSTOM_CSERIES:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}Transperth C-Series.
+STR_NAME_ALSTOM_CSERIES:Alstom Suburban Multiple-Unit
+STR_INFO_ALSTOM_CSERIES:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}Transperth C-Series.
 
 STR_NAME_XTRAP2:Alstom X-Trapolis 2.0
-STR_INFO_XTRAP2:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Melbourne X-Trapolis 2.0 trains. {}{GOLD}We added suspension this time.
-
+STR_INFO_XTRAP2:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Melbourne X-Trapolis 2.0 trains. {}{GOLD}We added suspension this time.
 
 
 
 STR_NAME_SDD_EMU_TULLOCHDD:Tulloch Double-Decker
-STR_INFO_SDD_EMU_TULLOCHDD:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {LTBLUE}Overhead Line {}{GOLD}First Double-Deck EMUs in the world
+STR_INFO_SDD_EMU_TULLOCHDD:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {LTBLUE}Overhead Line {}{GOLD}First Double-Deck EMUs in the world.
 
 STR_NAME_COMENG_SSET:Comeng S-Set
-STR_INFO_COMENG_SSET:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Sydney S-Set EMUs
+STR_INFO_COMENG_SSET:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Sydney S-Set EMUs.
 
 STR_NAME_GONINAN_KSET:Goninan K-Set
-STR_INFO_GONINAN_KSET:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{GOLD}We finally managed to put AC in some of these...
+STR_INFO_GONINAN_KSET:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{GOLD}We finally managed to put AC in some of these...
 
 STR_NAME_SDD_EMU_COMENGKSET:Comeng K-Set
-STR_INFO_SDD_EMU_COMENGKSET:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {LTBLUE}Overhead Line {}{BLACK}Based on: {GOLD}Sydney K-Set EMUs {}{GOLD}Raised cabs are pretty cool
+STR_INFO_SDD_EMU_COMENGKSET:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {LTBLUE}Overhead Line {}{BLACK}Based on: {GOLD}Sydney K-Set EMUs {}{GOLD}Raised cabs are pretty cool.
 
-STR_NAME_COMENG_2000DDPROPOSAL_AC:Comeng Double-Deck Suburban Electric Multiple Unit
-STR_INFO_COMENG_2000DDPROPOSAL_AC:{BLACK}Role: {GOLD}Suburban Service {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {RED}AC Overhead Line  {}{BLACK}Based on: {GOLD}Proposed double-deck design for the SA 2000 class contract.
+STR_NAME_COMENG_2000DDPROPOSAL_AC:Comeng Double-Deck Suburban Electric Multiple-Unit
+STR_INFO_COMENG_2000DDPROPOSAL_AC:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}Proposed double-deck design for the SA 2000 class contract.
 
 STR_NAME_GONINAN_CHOPPER:Goninan Chopper
-STR_INFO_GONINAN_CHOPPER:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Sydney C-Set EMUs
+STR_INFO_GONINAN_CHOPPER:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Sydney C-Set EMUs.
 
 STR_NAME_GONINAN_TANGARA:Goninan Tangara
-STR_INFO_GONINAN_TANGARA:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Sydney Tangara Tains
+STR_INFO_GONINAN_TANGARA:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Sydney Tangara EMUs.
 
 STR_NAME_COMENG_TANGARA:Comeng Tangara
-STR_INFO_COMENG_TANGARA:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Proposed Comeng Tangara design.
+STR_INFO_COMENG_TANGARA:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Proposed Comeng Tangara design.
 STR_NAME_COMENG_TANGARA_BG:Comeng Tangara
-STR_INFO_COMENG_TANGARA_BG:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Proposed Comeng Tangara design.
-
+STR_INFO_COMENG_TANGARA_BG:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Proposed Comeng Tangara design.
 
 STR_NAME_GONINAN_4D:Goninan 4D
-STR_INFO_GONINAN_4D:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Melbourne 4 D, Double-Deck Demonstrator & Development Train
+STR_INFO_GONINAN_4D:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Melbourne 4 D, Double-Deck Demonstrator & Development Train
 
 STR_NAME_SDD_EMU_COMENGABBVRDD:ABB-Comeng VR Double-Decker
-STR_INFO_SDD_EMU_COMENGABBVRDD:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {LTBLUE}Overhead Line
+STR_INFO_SDD_EMU_COMENGABBVRDD:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {LTBLUE}Overhead Line
 
 STR_NAME_SDD_EMU_ABBVRDD:ABB VR Double-Decker
-STR_INFO_SDD_EMU_ABBVRDD:{BLACK}Role: {GOLD}Suburban{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {LTBLUE}Overhead Line{}{GOLD}More Doors, More Better
+STR_INFO_SDD_EMU_ABBVRDD:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {LTBLUE}Overhead Line {}{GOLD}More Doors, More Better.
 
-STR_NAME_EDI_MILLENIUM:Downer EDi Millenium
-STR_INFO_EDI_MILLENIUM:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Sydney Millenium Trains {}{GOLD}Crew *hate* these
+STR_NAME_EDI_MILLENNIUM:Downer EDi Millennium
+STR_INFO_EDI_MILLENNIUM:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Sydney Millenium Trains {}{GOLD}Crews *hate* these.
 
 STR_NAME_DOWNER_WARATAH:Downer EDi Waratah
-STR_INFO_DOWNER_WARATAH:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Sydney Waratah Trains
+STR_INFO_DOWNER_WARATAH:{BLACK}Role: {GOLD}Suburban {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Sydney Waratah Trains.
 
 
 
 STR_NAME_TAITINTERURBAN:Tait Interurban
-STR_INFO_TAITINTERURBAN:{BLACK}Role: {GOLD}Intercity Service {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge{}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Fictional long distance version of the Tait Suburban EMU
+STR_INFO_TAITINTERURBAN:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Fictional long distance version of the Tait Suburban EMU
 
 STR_NAME_TULLOCHINTERURBAN:Tulloch Interurban
-STR_INFO_TULLOCHINTERURBAN:{BLACK}Role: {GOLD}Intercity Service {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Fictional, based on early Carbon Steel U-Set design mixed with a Tulloch Suburban EMU
+STR_INFO_TULLOCHINTERURBAN:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Fictional, based on early Carbon Steel U-Set design mixed with a Tulloch Suburban EMU
 
 STR_NAME_COMENGINTERURBAN:Comeng Interurban
-STR_INFO_COMENGINTERURBAN:{BLACK}Role: {GOLD}Intercity Service {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}NSW U-Set EMUs {}{GOLD}The Fish & the Chips
+STR_INFO_COMENGINTERURBAN:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}NSW U-Set EMUs {}{GOLD}The Fish & the Chips
 
 STR_NAME_WALKERS_ICE:Walkers-ASEA ICE
-STR_INFO_WALKERS_ICE:{BLACK}Role: {GOLD}Intercity Service {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}QR Intercity Express EMUs.
+STR_INFO_WALKERS_ICE:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}QR Intercity Express EMUs.
 
 STR_NAME_COMENG_HPTREGIONAL_OHLE:Comeng HPT Regional EMU
-STR_INFO_COMENG_HPTREGIONAL_OHLE:{BLACK}Role: {GOLD}Intercity Service {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}Fictional OHLE version of the HPT regional DMU.
+STR_INFO_COMENG_HPTREGIONAL_OHLE:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}Fictional OHLE version of the HPT regional DMU.
 
 STR_NAME_COMENGINTERURBANMK2:Comeng Interurban Mk2
-STR_INFO_COMENGINTERURBANMK2:{BLACK}Role: {GOLD}Intercity Service{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {LTBLUE}Overhead Line {}{BLACK}Based on: {GOLD}Proposed Gippsland line EMU
+STR_INFO_COMENGINTERURBANMK2:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {LTBLUE}Overhead Line {}{BLACK}Based on: {GOLD}Proposed Gippsland line EMU
 
 
 
 STR_NAME_TULLOCHDDINTERURBAN:Tulloch Double-Deck Interurban
-STR_INFO_TULLOCHDDINTERURBAN:{BLACK}Role: {GOLD}Intercity Service{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Power: {LTBLUE}Overhead Line {}{BLACK}Based on: {GOLD}Early V-Set Design (NSWGR Specification 2384)
+STR_INFO_TULLOCHDDINTERURBAN:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {LTBLUE}Overhead Line {}{BLACK}Based on: {GOLD}Early V-Set Design (NSWGR Specification 2384)
 
 STR_NAME_COMENG_VSET:Comeng V-Set
-STR_INFO_COMENG_VSET:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Multiple-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}NSW V-Sets
+STR_INFO_COMENG_VSET:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}NSW V-Sets
 
 STR_NAME_COMENG_DKVSET:Comeng DK V-Set
-STR_INFO_COMENG_DKVSET:{BLACK}Role: {GOLD}Intercity Service {}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Proposed Tangara V-Set Hybrid
+STR_INFO_COMENG_DKVSET:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}Proposed Tangara V-Set Hybrid
 
 STR_NAME_UGL_OSCAR:UGL OSCAR
 STR_INFO_UGL_OSCAR:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}NSW H-Set "Outer-Suburban Cars"
@@ -341,22 +334,20 @@ STR_NAME_HYUNDAI_MARIYUNG:Hyundai-Rotem Mariyung
 STR_INFO_HYUNDAI_MARIYUNG:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {}{BLACK}Based on: {GOLD}NSW Mariyung Trains {}{GOLD}Mariyung translates to Emu.
 
 
-STR_NAME_EXP_EMU_XPTE:Comeng XPT-E
-STR_INFO_EXP_EMU_XPTE:{BLACK}Role: {GOLD}Express Service{}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Power: {LTBLUE}Overhead Line
 
 STR_NAME_COMENG_XPTE:Comeng XPT-E
-STR_INFO_COMENG_XPTE:{BLACK}Role: {GOLD}Express Service {}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {RED}AC Overhead Line {}{BLACK}Based on: Proposed electric XPT.
+STR_INFO_COMENG_XPTE:{BLACK}Role: {GOLD}Express {}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {RED}AC Overhead Line {}{BLACK}Based on: {GOLD}Proposed electric XPT.
 
 STR_NAME_X2000:Adtranz X2000
-STR_INFO_X2000:{BLACK}Role: {GOLD}Express Service {}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {RED}AC Overhead Line {}{BLACK}Special: {GOLD}Tilt train (20% faster through curves)
+STR_INFO_X2000:{BLACK}Role: {GOLD}Express {}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line {RED}AC Overhead Line {}{BLACK}Special: {GOLD}Tilt train (20% faster through curves)
 
 STR_NAME_ELECTRICTILTTRAIN:Walkers Electric Tilt Train
-STR_INFO_ELECTRICTILTTRAIN:{BLACK}Role: {GOLD}Express Service{}{BLACK}Formation: {GOLD}Multiple Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Special: {GOLD}Tilt train (20% faster through curves) {}{BLACK}Based on: {GOLD}QR Electric Tilt Trains
+STR_INFO_ELECTRICTILTTRAIN:{BLACK}Role: {GOLD}Express {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Special: {GOLD}Tilt train (20% faster through curves) {}{BLACK}Based on: {GOLD}QR Electric Tilt Trains
 
 STR_NAME_VFT:Alstom-Comeng VFT
-STR_INFO_VFT:{BLACK}Role: {GOLD}High Speed Services{}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Power: {LTBLUE}Overhead Line{}{BLACK}
+STR_INFO_VFT:{BLACK}Role: {GOLD}High Speed {}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {LTBLUE}Overhead Line
 
 
 
 STR_NAME_COMENG_THAIXPT:Comeng Thai XPT
-STR_INFO_COMENG_THAIXPT:{BLACK}Role: {GOLD}Express Service {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}Proposed XPT derivative for Thailand
+STR_INFO_COMENG_THAIXPT:{BLACK}Role: {GOLD}Express {}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}Proposed XPT derivative for Thailand

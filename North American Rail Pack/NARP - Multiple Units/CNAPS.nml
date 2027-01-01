@@ -291,7 +291,7 @@ template template_purchase_77mu(x, y) {
     [x-2 , y,  1,  1,   0,  0, ANIM]
     [x-2 , y,  1,  1,   0,  0, ANIM]
     [x-2 , y,  1,  1,   0,  0, ANIM]
-    [x     , y, 88, 15, -37, -11, ANIM]
+    [x     , y, 88, 15, -35, -11, ANIM]
     [x-2 , y,  1,  1,   0,  0, ANIM]
 }
 
@@ -303,7 +303,7 @@ template template_purchase_78mu(x, y) {
     [x-2 , y,  1,  1,   0,  0, ANIM]
     [x-2 , y,  1,  1,   0,  0, ANIM]
     [x-2 , y,  1,  1,   0,  0, ANIM]
-    [x     , y, 88, 15, -39, -11, ANIM]
+    [x     , y, 88, 15, -35, -11, ANIM]
     [x-2 , y,  1,  1,   0,  0, ANIM]
 }
 
@@ -327,19 +327,7 @@ template template_purchase_88mu(x, y) {
     [x-2 , y,  1,  1,   0,  0, ANIM]
     [x-2 , y,  1,  1,   0,  0, ANIM]
     [x-2 , y,  1,  1,   0,  0, ANIM]
-    [x   , y, 88, 15, -41, -11, ANIM]
-    [x-2 , y,  1,  1,   0,  0, ANIM]
-}
-
-template template_purchase_88xl(x, y) {
-    //[left_x, upper_y, width, height, offset_x, offset_y]
-    [x-2 , y,  1,  1,   0,  0, ANIM]
-    [x-2 , y,  1,  1,   0,  0, ANIM]
-    [x-2 , y,  1,  1,   0,  0, ANIM]
-    [x-2 , y,  1,  1,   0,  0, ANIM]
-    [x-2 , y,  1,  1,   0,  0, ANIM]
-    [x-2 , y,  1,  1,   0,  0, ANIM]
-    [x     , y, 88, 15, -55, -11, ANIM]
+    [x   , y, 88, 15, -39, -11, ANIM]
     [x-2 , y,  1,  1,   0,  0, ANIM]
 }
 
@@ -450,6 +438,21 @@ template template_6(x, y) {
     [ x+98,     y,        22,        20,        -16,        -11, ANIM]
     [ x+121,    y,        33,        16,        -16,        -12, ANIM]
     [ x+155,    y,        22,        20,        -8,        -13, ANIM]
+}
+
+template template_6_alt(x, y) {
+    //left_x, upper_y, width, height, offset_x, offset_y
+    //                            more negative to shift left
+    //                                            more negative to shift up
+    [ x,     y, 8,  29, -3,  -16, ANIM]
+    [ x+9,   y, 22, 20, -16, -11, ANIM]
+    [ x+32,  y, 33, 16, -16, -12, ANIM]
+    [ x+66,  y, 22, 20, -8,  -13, ANIM]
+
+    [ x+89,  y, 8,  29, -3,  -20, ANIM]
+    [ x+98,  y, 22, 20, -12, -13, ANIM]
+    [ x+121, y, 33, 16, -8,  -12, ANIM]
+    [ x+155, y, 22, 20, -4,  -11, ANIM]
 }
 
 template template_6_r(x, y) {

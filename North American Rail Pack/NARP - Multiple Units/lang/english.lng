@@ -43,131 +43,95 @@ STR_POWER_SOURCE_OHLE_AC: {RED}AC Overhead Line
 STR_POWER_SOURCE_3RAIL:{GREEN}Third Rail
 
 STR_MU_TRAILER:MU Car (NARP-Multiple Units)
-STR_MU_TRAILER_INFO:{GOLD}Attach this to a another multiple unit to make it longer
+STR_MU_TRAILER_INFO:{GOLD}Attach this to another multiple unit to make it longer
 
 STR_NAME_BUDD_RDC:Budd RDC
-STR_INFO_BUDD_RDC:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Single-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {BROWN}Diesel
+STR_INFO_BUDD_RDC:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Single-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Diesel
 
 STR_NAME_BUDD_SPV2000:Budd SPV-2000
-STR_INFO_BUDD_SPV2000:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Single-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {BROWN}Diesel
+STR_INFO_BUDD_SPV2000:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Single-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BROWN}Diesel
 
 
 STR_NAME_JETTRAIN:Bombardier Jet Train
-STR_INFO_JETTRAIN:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Single-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {WHITE}Turbine
-
-
-
-STR_NAME_EMDFLYLINER:EMD-Pullman Flyliner
-STR_INFO_EMDFLYLINER:{BLACK}Role:{GOLD}Express {}{BLACK}Formation:{GOLD}Push-Pull Train{}{BLACK}Power:{BROWN}Diesel
-
-STR_NAME_BUDDELSARGENTO:Budd El Sargento
-STR_INFO_BUDDELSARGENTO:{BLACK}Role:{GOLD}Express {}{BLACK}Formation:{GOLD}Multiple Unit{}{BLACK}Power:{BROWN}Diesel
-
-STR_NAME_BUDDCOMENG_XPT:Budd-Comeng XPT
-STR_INFO_BUDDCOMENG_XPT:{BLACK}Role:{GOLD}Express {}{BLACK}Formation:{GOLD}Push-Pull Train{}{BLACK}Power:{BROWN}Diesel
+STR_INFO_JETTRAIN:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Single-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {WHITE}Turbine
 
 
 
 STR_NAME_CEMU1:Commuter Car
-STR_INFO_CEMU1:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Single-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {BLUE}DC Overhead Line
+STR_INFO_CEMU1:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Single-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line
 
 STR_NAME_PRR_MP54_OHLE:PRR MP54E
-STR_INFO_PRR_MP54_OHLE:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Single-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {RED}AC Overhead Line
+STR_INFO_PRR_MP54_OHLE:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Single-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {RED}AC Overhead Line
 
 STR_NAME_PRR_MP54_ALT:PRR MP54D
-STR_INFO_PRR_MP54_ALT:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Single-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {RED}AC Overhead Line {GREEN}Third Rail
+STR_INFO_PRR_MP54_ALT:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Single-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {RED}AC Overhead Line {GREEN}Third Rail
 
 STR_NAME_PULLMAN_WICKERLINER:Pullman Wickerliner
-STR_INFO_PULLMAN_WICKERLINER:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {BLUE}DC Overhead Line
+STR_INFO_PULLMAN_WICKERLINER:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line
 
 STR_NAME_LACKAWANNAEMU:Pullman Lackawanna EMU
-STR_INFO_LACKAWANNAEMU:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Power:{LTBLUE}Overhead Line
+STR_INFO_LACKAWANNAEMU:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {LTBLUE}Overhead Line
 
 STR_NAME_BLUEBIRDEMU:Bethlehem Steel Blueliner EMU
-STR_INFO_BLUEBIRDEMU:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Single-Unit{}{BLACK}Power:{LTBLUE}Overhead Line
+STR_INFO_BLUEBIRDEMU:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Single-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {LTBLUE}Overhead Line
 
 STR_NAME_CCF_EMU:CC&F EMU
-STR_INFO_CCF_EMU:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {BLUE}DC Overhead Line
+STR_INFO_CCF_EMU:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line
 
 STR_NAME_PULLMAN_WASHBOARD:Pullman Washboard EMU
-STR_INFO_PULLMAN_WASHBOARD:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Single-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {RED}AC Overhead Line {GREEN}Third Rail
+STR_INFO_PULLMAN_WASHBOARD:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Single-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {RED}AC Overhead Line {GREEN}Third Rail
 
 STR_NAME_BUDD_PIONEERIII:Budd Pioneer III Railmotor
-STR_INFO_BUDD_PIONEERIII:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Single-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {RED}AC Overhead Line
-
-STR_NAME_PANAMALINER:Budd PanamaLiner
-STR_INFO_PANAMALINER:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Power:{LTBLUE}Overhead Line
-
-STR_NAME_JERSEYARROW:SLCC Arrow
-STR_INFO_JERSEYARROW:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Single-Unit{}{BLACK}Power:{LTBLUE}Overhead Line
+STR_INFO_BUDD_PIONEERIII:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Single-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {RED}AC Overhead Line
 
 STR_NAME_BUDD_COSMOPOLITAN:Budd Cosmopolitan
-STR_INFO_BUDD_COSMOPOLITAN:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {RED}AC Overhead Line {GREEN}Third Rail
-
-STR_NAME_SILVERLINERIV_RM:GE Silverliner IV (Single Car)
-STR_NAME_SILVERLINERIV_MU:GE Silverliner IV (Multiple Unit)
-STR_INFO_SILVERLINERIV_RM:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Single-Unit{}{BLACK}Power:{LTBLUE}Overhead Line
-STR_INFO_SILVERLINERIV_MU:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Power:{LTBLUE}Overhead Line
-
-STR_NAME_JERSEYARROWII_RM:GE Arrow II (Single Car)
-STR_NAME_JERSEYARROWII_MU:GE Arrow II (Multiple Unit)
-STR_INFO_JERSEYARROWII_RM:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Single-Unit{}{BLACK}Power:{LTBLUE}Overhead Line
-STR_INFO_JERSEYARROWII_MU:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Power:{LTBLUE}Overhead Line
+STR_INFO_BUDD_COSMOPOLITAN:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {RED}AC Overhead Line {GREEN}Third Rail
 
 STR_NAME_NIPPONSHARYO_EMU:Nippon Sharyo EMU
-STR_INFO_NIPPONSHARYO_EMU:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {BLUE}DC Overhead Line
+STR_INFO_NIPPONSHARYO_EMU:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line
 
 STR_NAME_BOMBARDIER_MR90:Bombardier MR-90
-STR_INFO_BOMBARDIER_MR90:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {RED}AC Overhead Line
+STR_INFO_BOMBARDIER_MR90:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {RED}AC Overhead Line
 
 STR_NAME_KAWASAKI_M8:Kawasaki M8
-STR_INFO_KAWASAKI_M8:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {RED}AC Overhead Line {GREEN}Third Rail
+STR_INFO_KAWASAKI_M8:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {RED}AC Overhead Line {GREEN}Third Rail
 
 
 
 STR_NAME_HIGHLINERI:SLCC Highliner I
-STR_INFO_HIGHLINERI:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {BLUE}DC Overhead Line
+STR_INFO_HIGHLINERI:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line
 
 STR_NAME_HIGHLINERII:Nippon Sharyo Highliner II
-STR_INFO_HIGHLINERII:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {BLUE}DC Overhead Line
+STR_INFO_HIGHLINERII:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {BLUE}DC Overhead Line
 
 STR_NAME_BOMBARDIER_MULTILEVELEMU:Alstom Addessia Multi-Level EMU
-STR_INFO_BOMBARDIER_MULTILEVELEMU:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {RED}AC Overhead Line 
-
-
-STR_NAME_BOMBARDIERRAILSTAR:Bombardier Railstar
-STR_INFO_BOMBARDIERRAILSTAR:{BLACK}Role:{GOLD}Intercity{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Power:{LTBLUE}Overhead Line
-
-
-
-STR_NAME_SUPERLINEREMU:Pullman Superliner EMU
-STR_INFO_SUPERLINEREMU:{BLACK}Role:{GOLD}Intercity{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Power:{LTBLUE}Overhead Line
+STR_INFO_BOMBARDIER_MULTILEVELEMU:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {RED}AC Overhead Line
 
 
 
 STR_NAME_BUDD_METROLINERI:Budd Metroliner I
-STR_INFO_BUDD_METROLINERI:{BLACK}Role:{GOLD}Express{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {RED}AC Overhead Line
+STR_INFO_BUDD_METROLINERI:{BLACK}Role: {GOLD}Express {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {RED}AC Overhead Line
 
 STR_NAME_BUDD_METROLINERII:Budd Metroliner II
-STR_INFO_BUDD_METROLINERII:{BLACK}Role:{GOLD}Express{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {RED}AC Overhead Line
+STR_INFO_BUDD_METROLINERII:{BLACK}Role: {GOLD}Express {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {RED}AC Overhead Line
 
 STR_NAME_X2000:Adtranz X2000
-STR_INFO_X2000:{BLACK}Role: {GOLD}Express Service {}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Special: {GOLD}Tilt train (20% faster through curves)
+STR_INFO_X2000:{BLACK}Role: {GOLD}Express {}{BLACK}Formation: {GOLD}Push-Pull Trainset {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Special: {GOLD}Tilt train (20% faster through curves)
 
 
 
 STR_NAME_ACELAEXPRESS:Alstom-Bombardier Acela Express
-STR_INFO_ACELAEXPRESS:{BLACK}Role:{GOLD}High Speed{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {RED}AC Overhead Line{}{BLACK}Special:{GOLD}Tilt train (20% faster through curves)
+STR_INFO_ACELAEXPRESS:{BLACK}Role: {GOLD}High Speed {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {RED}AC Overhead Line {}{BLACK}Special: {GOLD}Tilt train (20% faster through curves)
 
 
 STR_NAME_PRR_MP54_3R:PRR MP54
-STR_INFO_PRR_MP54_3R:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Single-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {GREEN}Third Rail
+STR_INFO_PRR_MP54_3R:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Single-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {GREEN}Third Rail
 
 STR_NAME_ACMU:SLCC-Pullman ACMU
-STR_INFO_ACMU:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Single-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {GREEN}Third Rail
+STR_INFO_ACMU:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Single-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {GREEN}Third Rail
 
 STR_NAME_BUDD_METROPOLITAN:Budd Metropolitan
-STR_INFO_BUDD_METROPOLITAN:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {GREEN}Third Rail
+STR_INFO_BUDD_METROPOLITAN:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {GREEN}Third Rail
 
 STR_NAME_BOMBARDIER_M7:Bombardier M7
-STR_INFO_BOMBARDIER_M7:{BLACK}Role:{GOLD}Commuter{}{BLACK}Formation:{GOLD}Multiple-Unit{}{BLACK}Gauge: {GOLD}Standard Gauge{}{BLACK}Power: {GREEN}Third Rail
+STR_INFO_BOMBARDIER_M7:{BLACK}Role: {GOLD}Commuter {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Standard Gauge {}{BLACK}Power: {GREEN}Third Rail
