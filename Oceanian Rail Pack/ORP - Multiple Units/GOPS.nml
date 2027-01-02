@@ -23281,6 +23281,220 @@ item(FEAT_TRAINS, Item_ElectricTiltTrain_Liv0, ElectricTiltTrain_ID_Liv0) {
 }
 
 //ID
+const CAF_CivityRRF_ID = 17500;
+//introduction_date
+const CAF_CivityRRF_IntroDate = date(2028, 1, 1);
+//speed
+const CAF_CivityRRF_Speed = 130;
+//cost_factor
+const CAF_CivityRRF_CostFactor = 37;
+//running_cost_factor
+const CAF_CivityRRF_RunningCostFactor = 92;
+//Cargo Capacity
+const CAF_CivityRRF_CargoCapacity = 105;
+//power
+const CAF_CivityRRF_Power_Diesel = 750;
+const CAF_CivityRRF_Power_DC = 750;
+//weight
+const CAF_CivityRRF_Weight = 57;
+//length
+const CAF_CivityRRF_Length = 8;
+
+//Pantographs
+spriteset(spriteset_CAF_CivityRRF_Panto_Purchase,   "gfx/CAF_CivityRRF_Pantographs.png") {template_purchase_88mu(7, 21)}
+spriteset(spriteset_CAF_CivityRRF_PantoDown,   "gfx/CAF_CivityRRF_Pantographs.png") {template_8(7, 39)}
+spriteset(spriteset_CAF_CivityRRF_PantoDown_r,   "gfx/CAF_CivityRRF_Pantographs.png") {template_8_r(7, 39)}
+spriteset(spriteset_CAF_CivityRRF_PantoUp,   "gfx/CAF_CivityRRF_Pantographs.png") {template_8(7, 69)}
+spriteset(spriteset_CAF_CivityRRF_PantoUp_r,   "gfx/CAF_CivityRRF_Pantographs.png") {template_8_r(7, 69)}
+
+//Pantograph Controls
+switch(FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Fw_railtype, tile_powers_railtype("OHLE_DC")) {
+ 0: spriteset_CAF_CivityRRF_PantoDown;
+ 1: spriteset_CAF_CivityRRF_PantoUp;
+}
+
+switch(FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Rw_railtype, tile_powers_railtype("OHLE_DC")) {
+ 0: spriteset_CAF_CivityRRF_PantoDown_r; //might need switching back to just panto down
+ 1: spriteset_CAF_CivityRRF_PantoUp_r;
+}
+
+//Change power output based on rail type
+switch (FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Liv0_power_1, tile_powers_railtype("RAIL")) {
+            1: return CAF_CivityRRF_Power_Diesel;
+        }
+        switch (FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Liv0_power_0, tile_powers_railtype("OHLE_DC")) {
+            1: return CAF_CivityRRF_Power_DC;
+                return switch_CAF_CivityRRF_Liv0_power_1;
+        }
+
+switch (FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Liv0_MUpower_1, tile_powers_railtype("RAIL")) {
+            1: return (CAF_CivityRRF_Power_Diesel * 2);
+        }
+        switch (FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Liv0_MUpower_0, tile_powers_railtype("OHLE_DC")) {
+            1: return (CAF_CivityRRF_Power_DC * 2);
+                return switch_CAF_CivityRRF_Liv0_MUpower_1;
+        }
+
+//Change effects based on railtype
+switch (FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Liv0_effect_spawn_model_and_powered, [tile_powers_railtype("RAIL")]) {
+            1: return VISUAL_EFFECT_DIESEL;
+            return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 3, ENABLE_WAGON_POWER);
+        }
+
+//Power Language File Switch
+switch (FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Liv0_buy_menu_additional_text, [
+                STORE_TEMP(
+                    string(STR_POWER_SOURCE_OHLE_DC)
+                    | ((CAF_CivityRRF_Power_DC * 2) << 16),
+                    0x100
+                ),
+                STORE_TEMP(
+                    string(STR_POWER_SOURCE_DIESEL)
+                    | ((CAF_CivityRRF_Power_Diesel * 2) << 16),
+                    0x101
+                ),
+        ]) {
+            return string(STR_BUY_MENU_ADDITIONAL_TEXT_WRAPPER_TWO_SUBSTR, string(STR_POWER_BY_POWER_SOURCE_TWO_SOURCES), string(STR_INFO_CAF_CIVITYRRF));
+        }
+
+//CAF_CivityRRF_Liv0
+spriteset(spriteset_CAF_CivityRRF_Liv0_purchase,   "gfx/CAF_CivityRRF_Liv0.png") {template_purchase_88mu(7, 21)}
+spriteset(spriteset_CAF_CivityRRF_Liv0_lead,   "gfx/CAF_CivityRRF_Liv0.png") {template_8(7, 39)}
+spriteset(spriteset_CAF_CivityRRF_Liv0_lead_r,   "gfx/CAF_CivityRRF_Liv0.png") {template_8_r(7, 39)}
+spriteset(spriteset_CAF_CivityRRF_Liv0_Trailer,   "gfx/CAF_CivityRRF_Liv0.png") {template_8_repeat(7, 69)}
+spriteset(spriteset_CAF_CivityRRF_Liv0_Diner,   "gfx/CAF_CivityRRF_Liv0.png") {template_8(7, 99)}
+
+switch(FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Liv0_Dinerposition, position_in_vehid_chain - position_in_vehid_chain_from_end){
+    0..1:	spriteset_CAF_CivityRRF_Liv0_Diner;
+    spriteset_CAF_CivityRRF_Liv0_Trailer;
+}
+
+//Purchase Stack
+switch (FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Liv0_PurchaseStack, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_CAF_CivityRRF_Liv0_purchase;
+	1: spriteset_CAF_CivityRRF_Panto_Purchase;
+}
+
+//C Lead
+switch (FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Liv0_LeadStack, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: spriteset_CAF_CivityRRF_Liv0_lead;
+	1: switch_CAF_CivityRRF_Fw_railtype;
+}
+
+//Pantograph cars
+//Swap normal & _r cars to swap pantograph arrangements
+switch (FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Liv0_PantoCarStack_r, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: switch_CAF_CivityRRF_Liv0_Dinerposition;
+	1: switch_CAF_CivityRRF_Rw_railtype;
+}
+
+switch (FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Liv0_PantoCarStack, [
+    STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100),
+    getbits(extra_callback_info1, 8, 8)
+    ]) {
+    0: switch_CAF_CivityRRF_Liv0_Dinerposition;
+	1: switch_CAF_CivityRRF_Fw_railtype;
+}
+
+/* Midcars */
+        // Penultipantos
+        switch (FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Liv0_pantos_large_forwards, position_in_vehid_chain ) {                
+                0:  switch_CAF_CivityRRF_Liv0_PantoCarStack;
+                switch_CAF_CivityRRF_Liv0_PantoCarStack_r;          
+            }
+        switch (FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Liv0_forwards_length_large, (position_in_vehid_chain == 0) || (position_in_vehid_chain_from_end == 0 )) {                
+                1:  switch_CAF_CivityRRF_Liv0_pantos_large_forwards;
+                switch_CAF_CivityRRF_Liv0_Dinerposition;        
+            }
+        // Panto in Middle
+        switch (FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Liv0_forwards_length_small, (position_in_vehid_chain == position_in_vehid_chain_from_end ) || (position_in_vehid_chain - 1 == position_in_vehid_chain_from_end) ) {                
+                0:  switch_CAF_CivityRRF_Liv0_Dinerposition;
+                switch_CAF_CivityRRF_Liv0_PantoCarStack;                
+            }
+    switch (FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Liv0_midcars, num_vehs_in_vehid_chain ) {
+            0..3: switch_CAF_CivityRRF_Liv0_forwards_length_small;
+            switch_CAF_CivityRRF_Liv0_forwards_length_large;
+        }
+
+//End Car Controls
+switch(FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Liv0_panto_flipcheck, vehicle_is_flipped){
+    0 : spriteset_CAF_CivityRRF_Liv0_lead;        //Not flipped, give Panto
+    return switch_CAF_CivityRRF_Liv0_LeadStack;    //Flipped, no panto
+}
+
+switch(FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Liv0_endcars, position_in_vehid_chain){
+    0: spriteset_CAF_CivityRRF_Liv0_lead; //We need a pantograph, guaranteed
+    return switch_CAF_CivityRRF_Liv0_panto_flipcheck; //More Checks
+}
+
+const CAF_CivityRRF_ID_Liv0 = (CAF_CivityRRF_ID + Liv0_ID);
+
+item(FEAT_TRAINS, Item_CAF_CivityRRF_Liv0, CAF_CivityRRF_ID_Liv0) {
+    property {
+        sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_TILT,TRAIN_FLAG_MU,TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK); // <- Train Flag MU needed here
+		track_type:                     RAIL;
+		running_cost_base:              RUNNING_COST_ELECTRIC;
+        engine_class:                   ENGINE_CLASS_DIESEL;
+        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];
+		visual_effect_and_powered: 		VISUAL_EFFECT_ELECTRIC;
+
+        name:                           string(STR_NAME_CAF_CIVITYRRF);
+		
+		refit_cost:                     0;
+        dual_headed:                    1;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		vehicle_life:                   50;
+		tractive_effort_coefficient:	0.3;
+		
+        introduction_date:              CAF_CivityRRF_IntroDate;		
+		length:                         CAF_CivityRRF_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							CAF_CivityRRF_Speed km/h;
+		cost_factor:					(CAF_CivityRRF_CostFactor * 2);
+		running_cost_factor:			(CAF_CivityRRF_RunningCostFactor * 2);
+		cargo_capacity: 				(CAF_CivityRRF_CargoCapacity / param_capacity_mod);
+		power:							CAF_CivityRRF_Power_Diesel;
+		weight:							CAF_CivityRRF_Weight ton;
+
+//        variant_group: 					Item_CAF_CivityRRF_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+    }
+    graphics {
+        default: 						switch_CAF_CivityRRF_Liv0_endcars;
+        purchase: 						switch_CAF_CivityRRF_Liv0_PurchaseStack;
+        power: 							switch_CAF_CivityRRF_Liv0_MUpower_0;
+        visual_effect_and_powered: 		switch_CAF_CivityRRF_Liv0_effect_spawn_model_and_powered;
+        additional_text: 				switch_CAF_CivityRRF_Liv0_buy_menu_additional_text;
+    }
+    livery_override (Item_MU_Trailer){
+        default:						switch_CAF_CivityRRF_Liv0_midcars;
+        length:							CAF_CivityRRF_Length;
+        cargo_capacity:                 [CAF_CivityRRF_CargoCapacity / param_capacity_mod];
+        power:                          switch_CAF_CivityRRF_Liv0_power_0;
+		weight:                        	CAF_CivityRRF_Weight;
+		running_cost_factor:            CAF_CivityRRF_RunningCostFactor;
+}
+}
+
+//ID
 const Comeng_ThaiXPT_ID = 30100;
 //introduction_date
 const Comeng_ThaiXPT_IntroDate = date(1988, 1, 1);
