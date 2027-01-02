@@ -149,6 +149,9 @@ STR_INFO_BOMBARDIER_VLOCITY:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GO
 STR_NAME_BOMBARDIER_VLOCITY_BG:Bombardier VLocity
 STR_INFO_BOMBARDIER_VLOCITY_BG:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Broad Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}Victorian VLocity DMUs.
 
+STR_NAME_ALSTOM_ADRADS:Alstom ADR/ADS Class
+STR_INFO_ALSTOM_ADRADS:{BLACK}Role: {GOLD}Intercity {}{BLACK}Formation: {GOLD}Multiple-Unit {}{BLACK}Gauge: {GOLD}Narrow Gauge {}{BLACK}Power: {BROWN}Diesel {}{BLACK}Based on: {GOLD}Transwa Australind DMUs.
+
 
 
 STR_NAME_XPTINTERURBAN:Comeng Interurban HST

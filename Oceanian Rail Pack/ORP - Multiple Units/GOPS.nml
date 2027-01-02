@@ -5509,7 +5509,93 @@ item(FEAT_TRAINS, Item_Bombardier_Vlocity_Liv0_BG, Bombardier_Vlocity_ID_Liv0_BG
 }
 }
 
-sort(FEAT_TRAINS, [Item_Bombardier_Vlocity_Liv0_BG, Item_Comeng_Prospector_Liv0]);
+//ID
+const Alstom_ADRADS_ID = 8560;
+//introduction_date
+const Alstom_ADRADS_IntroDate = date(2026, 1, 1);
+//speed
+const Alstom_ADRADS_Speed = 145;
+//cost_factor
+const Alstom_ADRADS_CostFactor = 37;
+//running_cost_factor
+const Alstom_ADRADS_RunningCostFactor = 91;
+//Cargo Capacity
+const Alstom_ADRADS_CargoCapacity = 104;
+//power
+const Alstom_ADRADS_Power = 520;
+//weight
+const Alstom_ADRADS_Weight = 48;
+//length
+const Alstom_ADRADS_Length = 8;
+
+//Alstom_ADRADS_Liv0
+spriteset(spriteset_Alstom_ADRADS_Liv0_purchase,   "gfx/Alstom_ADRADS_Liv0.png") {template_purchase_88mu(7, 21)}
+spriteset(spriteset_Alstom_ADRADS_Liv0_lead,   "gfx/Alstom_ADRADS_Liv0.png") {template_8(7, 39)}
+spriteset(spriteset_Alstom_ADRADS_Liv0_Trailer,   "gfx/Alstom_ADRADS_Liv0.png") {template_8(7, 69)}
+spriteset(spriteset_Alstom_ADRADS_Liv0_Trailer_r,   "gfx/Alstom_ADRADS_Liv0.png") {template_8_r(7, 69)}
+
+ random_switch(FEAT_TRAINS, SELF, switch_Alstom_ADRADS_Liv0_Trailer_Random){
+    1 : spriteset_Alstom_ADRADS_Liv0_Trailer;
+    1 : spriteset_Alstom_ADRADS_Liv0_Trailer_r;
+}
+
+const Alstom_ADRADS_ID_Liv0 = (Alstom_ADRADS_ID + Liv0_ID );
+
+item(FEAT_TRAINS, Item_Alstom_ADRADS_Liv0, Alstom_ADRADS_ID_Liv0) {
+    property {
+        sprite_id:                      SPRITE_ID_NEW_TRAIN;
+		misc_flags:                     bitmask(TRAIN_FLAG_MU,TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK); // <- Train Flag MU needed here
+		track_type:                     NG_RAIL;
+		running_cost_base:              RUNNING_COST_ELECTRIC;
+        engine_class:                   ENGINE_CLASS_DIESEL;
+        ai_special_flag:                AI_FLAG_PASSENGER;
+		bitmask_vehicle_info:           0;
+	
+		climates_available:             (param_RealDisable == 0) ? ALL_CLIMATES : NO_CLIMATE;
+		refittable_cargo_classes:       CC_PASSENGERS;
+		default_cargo_type:				PASS;
+		cargo_allow_refit:              [PASS, TOUR];
+		visual_effect_and_powered: 		VISUAL_EFFECT_DIESEL;
+
+        name:                           string(STR_NAME_ALSTOM_ADRADS);
+		
+		refit_cost:                     0;
+        dual_headed:                    1;
+        air_drag_coefficient:           0.08;
+        model_life:                     30;
+		vehicle_life:                   50;
+		tractive_effort_coefficient:	0.3;
+		
+        introduction_date:              Alstom_ADRADS_IntroDate;		
+		length:                         Alstom_ADRADS_Length;
+		
+		loading_speed:					SD_Intercity_LoadingSpeed;
+		speed:							Alstom_ADRADS_Speed km/h;
+		cost_factor:					(Alstom_ADRADS_CostFactor * 2);
+		running_cost_factor:			(Alstom_ADRADS_RunningCostFactor * 2);
+		cargo_capacity: 				(Alstom_ADRADS_CargoCapacity / param_capacity_mod);
+		power:							(Alstom_ADRADS_Power * 2);
+		weight:							Alstom_ADRADS_Weight ton;
+
+//        variant_group: 					Item_Alstom_ADRADS_Liv0;
+//        extra_flags:  					bitmask (VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_RELIABILITY);
+    }
+    graphics {
+        default: 						spriteset_Alstom_ADRADS_Liv0_lead;
+        purchase: 						spriteset_Alstom_ADRADS_Liv0_purchase;
+        additional_text: 				string(STR_INFO_ALSTOM_ADRADS);
+    }
+    livery_override (Item_MU_Trailer){
+        default: 						switch_Alstom_ADRADS_Liv0_Trailer_Random ;
+        length: 						Alstom_ADRADS_Length;
+        cargo_capacity:                 (Alstom_ADRADS_CargoCapacity / param_capacity_mod);
+        power:                          Alstom_ADRADS_Power;
+		weight:                        	Alstom_ADRADS_Weight;
+		running_cost_factor:            Alstom_ADRADS_RunningCostFactor;
+}
+}
+
+sort(FEAT_TRAINS, [Item_Alstom_ADRADS_Liv0, Item_Comeng_Prospector_Liv0]);
 
 //ID
 const Comeng_Prospector_ID = 50;
@@ -23285,7 +23371,7 @@ const CAF_CivityRRF_ID = 17500;
 //introduction_date
 const CAF_CivityRRF_IntroDate = date(2028, 1, 1);
 //speed
-const CAF_CivityRRF_Speed = 130;
+const CAF_CivityRRF_Speed = 160;
 //cost_factor
 const CAF_CivityRRF_CostFactor = 37;
 //running_cost_factor
@@ -23336,9 +23422,9 @@ switch (FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Liv0_MUpower_1, tile_powers_rail
         }
 
 //Change effects based on railtype
-switch (FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Liv0_effect_spawn_model_and_powered, [tile_powers_railtype("RAIL")]) {
-            1: return VISUAL_EFFECT_DIESEL;
-            return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 3, ENABLE_WAGON_POWER);
+switch (FEAT_TRAINS, SELF, switch_CAF_CivityRRF_Liv0_effect_spawn_model_and_powered, [tile_powers_railtype("OHLE_DC")]) {
+            1: return visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 3, ENABLE_WAGON_POWER);
+            return VISUAL_EFFECT_DIESEL;
         }
 
 //Power Language File Switch
@@ -23441,7 +23527,7 @@ const CAF_CivityRRF_ID_Liv0 = (CAF_CivityRRF_ID + Liv0_ID);
 item(FEAT_TRAINS, Item_CAF_CivityRRF_Liv0, CAF_CivityRRF_ID_Liv0) {
     property {
         sprite_id:                      SPRITE_ID_NEW_TRAIN;
-		misc_flags:                     bitmask(TRAIN_FLAG_TILT,TRAIN_FLAG_MU,TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK); // <- Train Flag MU needed here
+		misc_flags:                     bitmask(TRAIN_FLAG_MU, TRAIN_FLAG_2CC, TRAIN_FLAG_SPRITE_STACK); // <- Train Flag MU needed here
 		track_type:                     RAIL;
 		running_cost_base:              RUNNING_COST_ELECTRIC;
         engine_class:                   ENGINE_CLASS_DIESEL;
@@ -23452,7 +23538,7 @@ item(FEAT_TRAINS, Item_CAF_CivityRRF_Liv0, CAF_CivityRRF_ID_Liv0) {
 		refittable_cargo_classes:       CC_PASSENGERS;
 		default_cargo_type:				PASS;
 		cargo_allow_refit:              [PASS, TOUR];
-		visual_effect_and_powered: 		VISUAL_EFFECT_ELECTRIC;
+		visual_effect_and_powered: 		VISUAL_EFFECT_DIESEL;
 
         name:                           string(STR_NAME_CAF_CIVITYRRF);
 		
